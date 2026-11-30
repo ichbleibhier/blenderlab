@@ -164,6 +164,27 @@ def beats_check(beats, fps=30, frames=300, max_gap_s=1.5):
 
 
 # ---------------- prompt precheck ----------------
+BRAND_CHEAP = ('glow', 'neon', 'emissi', 'emission', 'bloom', 'halo', 'overlay', 'floating', 'hovering', 'sticker', 'decal', 'plaque', 'name plate', 'nameplate', 'label')
+BRAND_CRAFT = ('engrav', 'deboss', 'emboss', 'etch', 'inlay', 'inlaid', 'stamp', 'gilt', 'gold leaf', 'cast', 'hallmark', 'punch', 'cut into', 'carved')
+
+def brand_crafted(low):
+    """User rule (2026-11-30): if the prompt brands with satisfy.exe, the mark must be physically crafted (engraved, gilt,
+    debossed, cast, inlaid) and never glowing/neon/overlay/floating/plaque. Lines that say "never/no/not ..." are allowed to name them."""
+    lines = [ln for ln in low.splitlines() if 'satisfy.exe' in ln or ln.strip().startswith('- brand')]
+    if not lines:
+        return True
+    def cheap(ln):
+        for w in BRAND_CHEAP:
+            i = ln.find(w)
+            while i != -1:
+                pre = ln[max(0, i - 40):i]
+                if not any(n in pre for n in ('never', 'no ', 'not ', 'without', 'avoid', 'instead of')):
+                    return True
+                i = ln.find(w, i + 1)
+        return False
+    return any(any(w in ln for w in BRAND_CRAFT) for ln in lines) and not any(cheap(ln) for ln in lines)
+
+
 def precheck(text, fps_default=30):
     t = text; low = t.lower()
     fps = int(m.group(1)) if (m := re.search(r'(\d{2})\s*fps', low)) else fps_default
@@ -187,6 +208,7 @@ def precheck(text, fps_default=30):
         '10_feasible_tier_benchmark': bool(re.search(r'\bt[123]\b', low)) and has('benchmark'),
         '11_carried_forward_learning': has('carried-forward learning'),
         '12_original_and_honest': not any(w in low for w in BLOCKLIST) and has('original'),
+        '13_brand_crafted': brand_crafted(low),
     }
     floor = {'1080x1920': '1080x1920' in low.replace('×', 'x'), '30fps': '30 fps' in low or '30fps' in low, 'cycles': 'cycles' in low,
              'denoise': 'denois' in low, 'locked_camera': 'locked' in low}

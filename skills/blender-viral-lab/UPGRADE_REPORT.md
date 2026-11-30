@@ -150,3 +150,13 @@ User-facing date: 2026-11-28. Package identity retained; 100 original research r
 - Honeycomb completed report and browser prototype audit appended to historical notes.
 
 Run tests: python tests/test_upgrade.py
+
+## V28.1 (2026-11-30): crafted brand marks
+
+User rule: "I don't like it when it puts a cheap glowy text that says it; make it fancy, engraved or something like that", applied to every scene including ones in progress.
+- `references/organic-branding.md`: new craftsmanship standard (never glow/neon/emissive/floating/overlay/plaque; engraved, gilt, debossed, cast or inlaid; refined font, tracking, sizes, placement).
+- `references/user-profile.md`: branding row now says crafted, never cheap.
+- `references/photoreal-gate.md`: check 20 brand craftsmanship (automatic FAIL for glow or floating text).
+- `references/prompt-template.md` + `SKILL.md` quality floor: brand line requires method, part, depth and font.
+- `scripts/concept_lab.py`: precheck check 13 `brand_crafted` (flags glow/neon/emissive/overlay/plaque near the brand; "never ..." phrasing allowed). Test added in `tests/test_v28.py`.
+- `factory/tools/satlib.py`: `brand_font()`, `brand_text()`, `engrave_brand(style=engraved|gilt|deboss|inlay|raised)` (boolean EXACT cut with bevelled walls + fill), plus `colour_field()` arrives with the next design run. Rendered test of all five styles on bpy 4.2.0.
