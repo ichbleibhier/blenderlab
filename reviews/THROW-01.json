@@ -1,0 +1,22 @@
+{
+  "id": "THROW-01",
+  "decision": "approve",
+  "overall": 6,
+  "rating": 6,
+  "dims": {
+    "photoreal": 7,
+    "satisfying": 7,
+    "payoff": 4,
+    "sound": 2
+  },
+  "liked": [
+    "Photoreal",
+    "Great lighting",
+    "Perfect loop"
+  ],
+  "disliked": [],
+  "note": "Sound isn’t good, doesn’t sound like clay it’s too harsh of a noise",
+  "at": "2026-11-30T12:21:17.734Z",
+  "via": "phone",
+  "schema": 2
+}
