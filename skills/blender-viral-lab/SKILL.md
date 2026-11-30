@@ -105,7 +105,7 @@ Quality is set by the final render settings and the art direction, not by how ma
 - Locked camera by default. Subject fills 70–85% of the frame width. Respect platform UI safe zones.
 - Action on frame 1, a visible change every 0.5–1.5 s, an earned payoff with a hold or a seamless loop.
 - Pleasant, sparse, event-synced Foley with a distinct sound per phase. Never harsh synthetic tones.
-- Branding only when chosen, physical and subtle, spelled exactly.
+- Branding only when chosen, physical and subtle, spelled exactly, and **crafted**: engraved, gilt, debossed or inlaid into a real part with a refined font; never glowing, neon, floating, overlay or plaque text ([organic-branding.md](references/organic-branding.md), gate check 20).
 - If the hardware or budget can't meet this floor, deliver labelled previews and the source, and explain the blocker. Never silently downgrade.
 
 ## Efficiency ladder (cheapest reliable realisation first)

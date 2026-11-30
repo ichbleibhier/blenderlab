@@ -137,6 +137,12 @@ class ConceptEngine(unittest.TestCase):
         late = [dict(good[0], frame=10)] + good[1:]
         self.assertFalse(cl.beats_check(late, 30, 270)['checks']['action_on_frame_1'])
 
+    def test_brand_must_be_crafted(self):
+        self.assertFalse(cl.brand_crafted('- brand: "satisfy.exe" glowing neon text floating above the tray'))
+        self.assertFalse(cl.brand_crafted('- brand: "satisfy.exe" on a brass name plaque'))
+        self.assertTrue(cl.brand_crafted('- brand: "satisfy.exe" engraved 0.3 mm into the brass collar, dark fill; never glow, overlay or plaque'))
+        self.assertTrue(cl.brand_crafted('no brand in this prompt'))
+
     def test_sample_prompt_prechecks(self):
         p = ROOT / 'examples' / 'v28-sample' / 'PROMPT.md'
         r = cl.precheck(p.read_text()); self.assertTrue(r['ok'], r)

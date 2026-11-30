@@ -13,9 +13,9 @@ import math, json, os, sys, struct, pathlib, hashlib, urllib.request
 import numpy as np
 try:
     import bpy, bmesh
-    from mathutils import Vector, Matrix
+    from mathutils import Vector, Matrix, Euler
 except ImportError:          # outside Blender: the pure-math T1 builders and loop helpers below stay usable (tests, planning)
-    bpy = bmesh = Vector = Matrix = None
+    bpy = bmesh = Vector = Matrix = Euler = None
 
 # ---------------- context ----------------
 class Ctx:
@@ -792,3 +792,78 @@ def build_emboss_slab(c, size=(0.12, 0.12, 0.02), res=160, stamp_fn=rosette_stam
     add_mesh_cache(c, ob, name, frames)
     sol = ob.modifiers.new('thickness', 'SOLIDIFY'); sol.thickness = sz; sol.offset = -1
     return ob
+
+
+# =====================================================================================================
+# Crafted brand mark (user rule 2026-11-30: "no cheap glowy text, make it fancy, engraved"). See organic-branding.md.
+# Use this for every "satisfy.exe" mark: never emissive, floating, overlay or plaque text.
+# =====================================================================================================
+BRAND_FONTS = (  # refined faces available on the user's Windows PC first, then Linux fallbacks; Bfont only as a last resort
+    r'C:\Windows\Fonts\constan.ttf', r'C:\Windows\Fonts\georgia.ttf', r'C:\Windows\Fonts\pala.ttf', r'C:\Windows\Fonts\bahnschrift.ttf',
+    '/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', '/usr/share/fonts/truetype/liberation/LiberationSerif-Regular.ttf',
+    '/usr/share/fonts/dejavu/DejaVuSerif.ttf')
+
+def brand_font(c=None):
+    for p in BRAND_FONTS:
+        if os.path.exists(p):
+            try:
+                f = bpy.data.fonts.load(p, check_existing=True)
+                if c is not None: c.asset_log['brand_font'] = os.path.basename(p)
+                return f
+            except Exception:
+                pass
+    if c is not None: c.asset_log['brand_font'] = 'Bfont (no refined system font found)'
+    return None
+
+def brand_text(name, body, size, thickness, mat=None, font=None, tracking=0.04, bevel=0.0):
+    """Mesh text centred on its origin, letters in local XY, `thickness` total along local Z (centred)."""
+    cu = bpy.data.curves.new(name, 'FONT'); cu.body = body; cu.size = size; cu.extrude = thickness / 2
+    cu.align_x = 'CENTER'; cu.align_y = 'CENTER'; cu.space_character = 1.0 + tracking
+    if font is not None: cu.font = font
+    if bevel: cu.bevel_depth = bevel; cu.bevel_resolution = 2
+    o = bpy.data.objects.new(name, cu); bpy.context.scene.collection.objects.link(o)
+    dg = bpy.context.evaluated_depsgraph_get()
+    me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
+    bpy.data.objects.remove(o); bpy.data.curves.remove(cu)
+    return link(name, me, mat)
+
+BRAND_STYLES = ('engraved', 'gilt', 'deboss', 'inlay', 'raised')
+
+def engrave_brand(c, target, loc, rot, size=0.0035, depth=0.0003, style='engraved', fill_mat=None, body='satisfy.exe',
+                  tracking=0.04, parent=None):
+    """Cut/stamp/cast the brand into a real part.
+    target: the object whose surface carries the mark (boolean DIFFERENCE, EXACT solver) - not used for 'raised'.
+    loc, rot: world location ON the surface and Euler rotation whose local +Z is the surface's outward normal
+              (letters read along local +X). size: cap-ish height in metres (2.5-5 mm typical). depth: cut depth.
+    style: engraved (dark oxidised fill), gilt (gold-leaf fill), deboss (no fill: shadow carries it, for clay/leather),
+           inlay (flush brass), raised (cast letters with bevelled edges, target's own material).
+    Returns (cutter_or_letters, fill_or_None)."""
+    assert style in BRAND_STYLES, style
+    font = brand_font(c)
+    Mx = Matrix.Translation(Vector(loc)) @ Euler(rot).to_matrix().to_4x4()
+    nrm = (Euler(rot).to_matrix() @ Vector((0, 0, 1))).normalized()
+    if style == 'raised':
+        mat = target.active_material if target is not None and target.active_material else fill_mat
+        t = brand_text('Brand_Raised', body, size, depth, mat, font, tracking, bevel=depth * 0.25)
+        t.matrix_world = Matrix.Translation(nrm * (depth / 2)) @ Mx
+        if parent: t.parent = parent; t.matrix_parent_inverse = parent.matrix_world.inverted()
+        return t, None
+    cut = brand_text('Brand_Cutter', body, size, depth * 2, None, font, tracking, bevel=depth * 0.22)   # V-ish walls
+    cut.matrix_world = Mx
+    cut.hide_render = True; cut.hide_viewport = True; cut.display_type = 'WIRE'
+    bo = target.modifiers.new('brand_engrave', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut
+    try: bo.solver = 'EXACT'
+    except Exception: pass
+    if parent: cut.parent = parent; cut.matrix_parent_inverse = parent.matrix_world.inverted()
+    if style == 'deboss':
+        return cut, None
+    if fill_mat is None:
+        fill_mat = {'engraved': lambda: mat_simple('Etch_Brand_Fill', '#1A140C', 0.5, metal=0.2),
+                    'gilt': lambda: mat_metal('Etch_Brand_Gilt', '#D4AF5A', rough=(0.24, 0.34), aniso=0.0, recess_hex='#8A6A2A'),
+                    'inlay': lambda: mat_metal('Etch_Brand_Inlay', BRASS, rough=(0.18, 0.26), aniso=0.0)}[style]()
+    recess = {'engraved': 0.35, 'gilt': 0.15, 'inlay': 0.02}[style] * depth
+    ft = max(depth - recess - depth * 0.05, depth * 0.3)
+    fill = brand_text('Brand_Fill', body, size * 0.985, ft, fill_mat, font, tracking)
+    fill.matrix_world = Matrix.Translation(-nrm * (recess + ft / 2)) @ Mx
+    if parent: fill.parent = parent; fill.matrix_parent_inverse = parent.matrix_world.inverted()
+    return cut, fill

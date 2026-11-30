@@ -32,7 +32,7 @@ OBJECTIVE
 <one sentence: action + visual reward + duration + platforms + experiment ID + what a silent viewer understands>
 
 VISUAL DESIGN / BRAND
-- Brand: <none | "satisfy.exe" subtle: physical placement, size, when visible>
+- Brand: <none | "satisfy.exe" subtle and crafted: method (engraved + fill / gilt / debossed / cast / inlay), part, depth mm, font, cap height mm, when visible; never glow, neon, overlay, floating or plaque>
 - HERO <NAME>: <dimensions mm>, <material params>, <imperfections>
 - <MECHANISM NAME>: <dimensions>, <material>, <how it moves>
 - SET: <surface + PBR source>, framing fraction

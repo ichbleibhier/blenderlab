@@ -35,8 +35,9 @@ The user's standing complaint: renders were praised as photoreal too easily. Fro
 | 12 | Denoise/noise | grain, blotchy denoise | adequate samples + denoiser; check crops |
 | 18 | Hero/background contrast (measured) | brass hero melting into a brass-toned room; chrome on peach | `concept_lab.py contrast --image hero.png --hero x,y,w,h --bg x,y,w,h` on the half-res hero frame must PASS the contrast rule (visual-appeal-rules.md §5): luminance ≥ 3:1, or hue ≥ 100° apart with chroma ≥ 0.06 and ≥ 1.25:1 plus a visible rim. Fix the background first |
 | 19 | Phone-size readability | payoff unreadable when the frame is 360 px wide; label, wire or layer lines vanish | downscale the hero frame to 360×640 and look: the payoff, the action and the brand (if chosen) must read; every key feature ≥ 8 px at 1080 wide (`concept_lab.py phone`); nothing important in the bottom 20 % or right 15 % |
+| 20 | Brand craftsmanship | glowing/neon/emissive "satisfy.exe", floating text, sticker/decal/overlay look, default font, big plaque | the mark is cut, stamped, cast or inlaid into a real part (satlib `engrave_brand`), refined font with tracking, depth visible in the cut-edge highlight, < 3 % of frame, readable at full res in the payoff hold; any glow or floating text is an automatic FAIL |
 
-Checks 18–19 are part of the gate: a frame that looks real but fails contrast or phone readability is still **FAIL**.
+Checks 18–20 are part of the gate: a frame that looks real but fails contrast, phone readability or brand craftsmanship is still **FAIL**.
 
 ## Reporting template (to the user)
 "**Realism verdict: FAIL** — (1) clay reads as plastic: too glossy/saturated; (2) …. Fixing: …." then later "**PASS** at half-res on frame N (remaining known compromise: …)". Keep it short and honest. The user explicitly wants harsh standards.

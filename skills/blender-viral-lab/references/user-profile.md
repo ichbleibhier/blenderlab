@@ -8,7 +8,7 @@ Single source of truth distilled from every real test and conversation so far (d
 | Item | Value | Source |
 |---|---|---|
 | Platforms | TikTok + YouTube Shorts (keep cohorts separate) | MARBLE-SUNSET-01, STRATA-01 |
-| Branding | name **satisfy.exe** (exact lowercase), subtle, physically integrated | STRATA-01 intake |
+| Branding | name **satisfy.exe** (exact lowercase), subtle, physically integrated; **crafted, never cheap**: engraved / gilt / debossed / inlaid into a real part with a refined font, never glowing, neon, floating, overlay or plaque text (organic-branding.md, craftsmanship standard) | STRATA-01 intake; user 2026-11-30 "I don't like cheap glowy text, make it fancy, engraved" |
 | Compute | own PC: RTX 3060 **12 GB** — measured ~14 s/frame at final settings on STRATA-01 (OptiX); first run +2 min kernel compile (nvidia-smi 2026-11-29, driver 610.88), Ryzen 5 5600X, 32 GB DDR4, Windows | STRATA-01 run |
 | Blender | **C:\blender\blender.exe, 4.2.1 LTS** (not in Program Files; that folder holds only a stub). Use it; don't install 4.5 unless asked | STRATA-01 run |
 | Shell | Claude Code on Windows uses Git Bash: backslash paths in double quotes break; use PowerShell tool or /c/... paths | STRATA-01 run |
