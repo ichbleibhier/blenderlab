@@ -34,15 +34,20 @@ def hm(s):
 def fmt(mins):
     mins %= 1440; return f'{mins // 60:02d}:{mins % 60:02d}'
 
+def ai_label(job):
+    f = P.ROOT / 'reviews' / f'{job}.json'
+    try: return json.loads(f.read_text(encoding='utf-8')).get('ai_label', True) is not False
+    except (OSError, ValueError): return True
+
 def caption_for(job, platform):
     meta_p = P.ROOT / 'jobs' / job / 'job.json'
     meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
     tags = meta.get('hashtags', ['#satisfying'])
     title = (meta.get('caption') or meta.get('title') or job).strip()
-    disc = P.schedule().get('disclosure', '')
+    disc = P.schedule().get('disclosure', '') if ai_label(job) else ''
     if platform == 'youtube':
-        return f'{title} #Shorts', f"{title}\n\n{' '.join(tags)} #Shorts\n\n{disc}", [t.lstrip('#') for t in tags] + ['Shorts']
-    return title, f"{title} {' '.join(tags)}\n{disc}", []
+        return f'{title} #Shorts', f"{title}\n\n{' '.join(tags)} #Shorts" + (f"\n\n{disc}" if disc else ''), [t.lstrip('#') for t in tags] + ['Shorts']
+    return title, f"{title} {' '.join(tags)}" + (f"\n{disc}" if disc else ''), []
 
 def post_due(now=None):
     now = now or P.now()
@@ -72,7 +77,7 @@ def post_due(now=None):
             try:
                 if platform == 'youtube':
                     title, desc, tags = caption_for(job, 'youtube')
-                    vid = P.yt_upload(mp4, title, desc, tags, sched.get('youtube_privacy', 'public'))
+                    vid = P.yt_upload(mp4, title, desc, tags, sched.get('youtube_privacy', 'public'), synthetic=ai_label(job))
                     note = 'uploaded'
                 else:
                     vid = P.tt_inbox_upload(mp4)

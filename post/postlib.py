@@ -119,11 +119,11 @@ def yt_token():
         save_json(SECRETS / 'youtube_token.json', tok)
     return tok['access_token']
 
-def yt_upload(mp4, title, description, tags, privacy='public'):
+def yt_upload(mp4, title, description, tags, privacy='public', synthetic=True):
     """Resumable upload. Returns video id. Marks the video as containing synthetic (CGI) media."""
     tokn = yt_token()
     meta = {'snippet': {'title': title[:100], 'description': description[:4900], 'tags': tags[:15], 'categoryId': '24'},
-            'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': True}}
+            'status': {'privacyStatus': privacy, 'selfDeclaredMadeForKids': False, 'containsSyntheticMedia': bool(synthetic)}}
     size = os.path.getsize(mp4)
     st, r, h = http('POST', 'https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', meta,
                     {'Authorization': f'Bearer {tokn}', 'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': str(size)})

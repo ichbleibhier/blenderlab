@@ -71,6 +71,30 @@
   .panel .row button { flex:1; border:0; border-radius:8px; padding:13px; font-weight:600; }
   .primary { background:var(--lichen); color:var(--lichen-ink); }
   .ghost { background:var(--stone-3); color:var(--bark); }
+
+  .tabs { display:flex; gap:4px; }
+  .tabbtn { background:none; border:1px solid transparent; color:var(--bark-dim); border-radius:6px; padding:5px 9px; font:500 12px "IBM Plex Mono",ui-monospace,monospace; }
+  .tabbtn.on { border-color:var(--line); color:var(--bark); background:var(--stone-2); }
+  .tabbtn .n { color:var(--lichen); margin-left:4px; }
+  .capbox { background:var(--stone-2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0 2px; }
+  .capbox pre { margin:0 0 8px; white-space:pre-wrap; font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--bark); }
+  .copy { background:var(--stone-3); color:var(--bark); border:1px solid var(--line); border-radius:6px; padding:7px 10px; font:500 12px "IBM Plex Mono",ui-monospace,monospace; }
+  .switch { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 2px; }
+  .switch small { display:block; color:var(--bark-dim); font-size:12px; }
+  .toggle { position:relative; width:46px; height:26px; flex:none; border-radius:13px; border:1px solid var(--line); background:var(--stone-3); }
+  .toggle::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--bark-dim); transition:left .15s; }
+  .toggle.on { background:rgba(185,194,74,.25); border-color:var(--lichen); }
+  .toggle.on::after { left:23px; background:var(--lichen); }
+  .hist { list-style:none; margin:4px 0 0; padding:0; }
+  .hist li { display:grid; grid-template-columns:54px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .hist img, .hist .ph { width:54px; height:96px; object-fit:cover; border-radius:6px; background:var(--stone-3); border:1px solid var(--line); }
+  .hist .t { font-weight:600; font-size:15px; } .hist .s { color:var(--bark-dim); font:12px "IBM Plex Mono",ui-monospace,monospace; margin-top:2px; }
+  .badge { font:600 11px "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.05em; padding:4px 7px; border-radius:4px; }
+  .badge.b-approve { color:var(--lichen); border:1px solid var(--lichen); background:none; } .badge.b-reject { color:var(--rust); border:1px solid var(--rust); background:none; }
+  .back { background:none; border:0; color:var(--lichen); font:500 13px "IBM Plex Mono",ui-monospace,monospace; padding:4px 0 8px; }
+  .chosen { outline:2px solid var(--bark); outline-offset:2px; }
+  .nopreview { height:min(46vh,112vw); aspect-ratio:9/16; margin:0 auto; display:grid; place-items:center; color:var(--bark-dim); font:12px "IBM Plex Mono",ui-monospace,monospace; border:1px dashed var(--line); border-radius:10px; }
+  @media (prefers-reduced-motion: reduce) { .toggle::after { transition:none; } }
   .toast { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 24px); transform:translateX(-50%); background:var(--stone-3); color:var(--bark); border:1px solid var(--line); padding:9px 14px; border-radius:6px; font:12px "IBM Plex Mono",ui-monospace,monospace; opacity:0; transition:opacity .2s; pointer-events:none; }
   .toast.show { opacity:1; }
   @media (prefers-reduced-motion: reduce) { .toast { transition:none; } }
@@ -80,7 +104,7 @@
 <header>
   <div class="brand">satisfy<span>.exe</span></div>
   <div style="display:flex;gap:6px;align-items:center">
-    <span class="pill" id="count">…</span>
+    <nav class="tabs"><button class="tabbtn on" id="tabReview">Review<span class="n" id="count"></span></button><button class="tabbtn" id="tabHist">History</button></nav>
     <button class="iconbtn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
   </div>
 </header>
@@ -99,100 +123,151 @@
 <script>
 const OWNER = 'ichbleibhier', REPO = 'blenderlab', BRANCH = 'main';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const DISCLOSURE = 'CGI animation (AI-assisted).';
+const MUTE = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M16 9.5l4.5 5M20.5 9.5l-4.5 5'/></svg>`, LOUD = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/></svg>`;
 const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
-let items = [], reviewed = new Set(), current = null, rating = null;
 const POS = ['Photoreal','Super satisfying','Love the materials','Great lighting','Great sound','Perfect loop','Want more like this'];
-const QUICK_POS = ['Photoreal','Super satisfying','Want more like this'], QUICK_NEG = ['Looks CGI','Boring','Loop jumps'];
 const NEG = ['Looks CGI','Boring','Too dark','Too busy','Too slow','Too fast','Weird object','Bad sound','Loop jumps','Bad framing'];
+const QUICK_POS = ['Photoreal','Super satisfying','Want more like this'], QUICK_NEG = ['Looks CGI','Boring','Loop jumps'];
 const DIMS = [['photoreal','Photoreal'],['satisfying','Satisfying'],['motion','Motion'],['hook','Hook (1st sec)'],['payoff','Payoff / ending'],
               ['originality','Originality'],['lighting','Lighting'],['sound','Sound'],['loop','Loop smoothness']];
-let tags = new Set(), dims = {};
-
+let items = [], reviews = {}, view = 'review', form = null, skipped = new Set();
 
 function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
 function headers(){ const t=store.get('gh_token'); const h={'Accept':'application/vnd.github+json'}; if(t) h.Authorization='Bearer '+t; return h; }
 function b64(str){ return btoa(unescape(encodeURIComponent(str))); }
+function unb64(str){ return decodeURIComponent(escape(atob(str.replace(/\n/g,'')))); }
+function byId(id){ return items.find(i => i.id === id) || {id, title:id, caption:'', hashtags:[]}; }
+function captionFor(item, ai){ return `${item.caption || item.title || item.id} ${(item.hashtags||[]).join(' ')}`.trim() + (ai ? `\n${DISCLOSURE}` : ''); }
 
-async function load(){
-  try {
-    const r = await fetch('previews/index.json?ts='+Date.now(), {cache:'no-store'});
-    items = r.ok ? await r.json() : [];
-  } catch(e){ items = []; }
+async function loadReviews(){
   try {
     const r = await fetch(`${API}/contents/reviews?ref=${BRANCH}&ts=${Date.now()}`, {headers:headers(), cache:'no-store'});
-    if (r.ok) (await r.json()).forEach(f => reviewed.add(f.name.replace(/\.json$/,'')));
+    if (!r.ok) return;
+    const files = (await r.json()).filter(f => f.name.endsWith('.json'));
+    await Promise.all(files.map(async f => {
+      const id = f.name.replace(/\.json$/,'');
+      if (reviews[id] && reviews[id]._sha === f.sha) return;
+      try {
+        const g = await fetch(`${API}/contents/reviews/${f.name}?ref=${BRANCH}`, {headers:headers(), cache:'no-store'});
+        if (g.ok){ const j = await g.json(); reviews[id] = {...JSON.parse(unb64(j.content)), _sha: j.sha}; }
+      } catch(e){}
+    }));
   } catch(e){}
-  JSON.parse(store.get('local_reviewed')||'[]').forEach(id => reviewed.add(id));
-  render();
+}
+async function load(){
+  try { const r = await fetch('previews/index.json?ts='+Date.now(), {cache:'no-store'}); items = r.ok ? await r.json() : []; } catch(e){ items = []; }
+  await loadReviews();
+  route();
+}
+function pending(){
+  return items.filter(i => !reviews[i.id])
+    .sort((a,b) => (skipped.has(a.id) - skipped.has(b.id)) || (b.created||'').localeCompare(a.created||''));
+}
+function route(){
+  const n = pending().length; $('#count').textContent = n ? n : '';
+  $('#tabReview').classList.toggle('on', view === 'review'); $('#tabHist').classList.toggle('on', view !== 'review');
+  if (view === 'review'){ const p = pending(); p.length ? renderForm(p[0], null) : renderEmpty(); }
+  else if (view === 'history') renderHistory();
+}
+function renderEmpty(){ $('#main').innerHTML = `<div class="empty"><b>All caught up</b>New videos appear here as soon as your PC finishes them.</div>`; }
+
+function renderHistory(){
+  const ids = Object.keys(reviews).sort((a,b) => (reviews[b].edited_at||reviews[b].at||'').localeCompare(reviews[a].edited_at||reviews[a].at||''));
+  if (!ids.length){ $('#main').innerHTML = `<div class="empty"><b>No reviews yet</b>Approved and rejected videos will be listed here.</div>`; return; }
+  $('#main').innerHTML = `<ul class="hist">${ids.map(id => {
+    const r = reviews[id], it = byId(id);
+    const thumb = it.poster ? `<img src="${esc(it.poster)}" alt="">` : `<div class="ph"></div>`;
+    return `<li data-id="${esc(id)}">${thumb}<div><div class="t">${esc(it.title||id)}</div>
+      <div class="s">${esc(id)} · ${r.overall ? r.overall+'/10' : 'no score'} · ${esc((r.at||'').slice(0,10))}${r.ai_label === false ? ' · no AI label' : ''}</div></div>
+      <span class="badge b-${r.decision}">${r.decision === 'approve' ? 'APPROVED' : 'REJECTED'}</span></li>`;
+  }).join('')}</ul>`;
+  document.querySelectorAll('.hist li').forEach(li => li.onclick = () => { view = 'edit'; renderForm(byId(li.dataset.id), reviews[li.dataset.id]); window.scrollTo(0,0); });
 }
 
-function pending(){ return items.filter(i => !reviewed.has(i.id)).sort((a,b)=> (b.created||'').localeCompare(a.created||'')); }
-
-function render(){
-  const list = pending();
-  $('#count').textContent = list.length ? `${list.length} to review` : 'all caught up';
-  if (!list.length){ $('#main').innerHTML = `<div class="empty"><b>All caught up</b>New videos appear here as soon as your PC finishes them.</div>`; return; }
-  current = list[0]; rating = null;
+function renderForm(item, prev){
+  const editing = !!prev;
+  form = { item, prev, rating: prev?.overall ?? null,
+           tags: new Set([...(prev?.liked||[]).map(x=>'+'+x), ...(prev?.disliked||[]).map(x=>'-'+x)]),
+           dims: {...(prev?.dims||{})}, ai: prev ? prev.ai_label !== false : true };
+  const tagBtn = (x, kind) => { const k = (kind==='pos'?'+':'-') + x;
+    return `<button class="tag ${kind}${form.tags.has(k)?' on':''}" data-t="${esc(k)}">${esc(x)}</button>`; };
+  const media = item.mp4
+    ? `<div class="video"><video id="v" src="${esc(item.mp4)}" poster="${esc(item.poster||'')}" playsinline autoplay muted loop></video>
+       <button class="sound" id="sound">${MUTE}<span>sound off</span></button></div>`
+    : `<div class="nopreview">preview no longer on the site</div>`;
   $('#main').innerHTML = `
-    <div class="video"><video id="v" src="${current.mp4}" poster="${current.poster||''}" playsinline autoplay muted loop></video>
-      <button class="sound" id="sound"><svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M16 9.5l4.5 5M20.5 9.5l-4.5 5'/></svg><span>sound off</span></button></div>
-    <h1>${current.title||current.id}</h1>
-    <p class="cap"><span class="mono">${current.id}</span> · ${(current.caption||'')}</p>
+    ${editing ? `<button class="back" id="back">‹ History</button>` : ''}
+    ${media}
+    <h1>${esc(item.title||item.id)}</h1>
+    <p class="cap"><span class="mono">${esc(item.id)}</span>${editing ? ` · currently ${prev.decision === 'approve' ? 'approved' : 'rejected'}` : ''}</p>
+    <div class="capbox"><pre id="capText">${esc(captionFor(item, form.ai))}</pre><button class="copy" id="copyCap">Copy caption + hashtags</button></div>
+    <div class="switch"><div>AI label<small>Adds the AI disclosure to the caption and YouTube's synthetic-content flag. Platforms require it for realistic AI-made content.</small></div>
+      <button class="toggle${form.ai?' on':''}" id="ai" role="switch" aria-checked="${form.ai}" aria-label="AI label"></button></div>
     <div class="label">Overall</div>
-    <div class="rating">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
-    <div class="tags">${QUICK_POS.map(x=>`<button class="tag pos" data-t="+${x}">${x}</button>`).join('')}${QUICK_NEG.map(x=>`<button class="tag neg" data-t="-${x}">${x}</button>`).join('')}</div>
+    <div class="rating">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" class="${form.rating===n?'on':''}">${n}</button>`).join('')}</div>
+    <div class="tags">${QUICK_POS.map(x=>tagBtn(x,'pos')).join('')}${QUICK_NEG.map(x=>tagBtn(x,'neg')).join('')}</div>
     <button class="more" id="more">More detail ▸</button>
     <div class="dims" id="dims">
-      <div class="tags">${POS.filter(x=>!QUICK_POS.includes(x)).map(x=>`<button class="tag pos" data-t="+${x}">${x}</button>`).join('')}${NEG.filter(x=>!QUICK_NEG.includes(x)).map(x=>`<button class="tag neg" data-t="-${x}">${x}</button>`).join('')}</div>${DIMS.map(([k,l])=>`<div class="dim"><span>${l}</span><input type="range" min="1" max="10" step="1" value="5" data-k="${k}"><output id="o_${k}">–</output></div>`).join('')}</div>
-    <textarea id="note" placeholder="Note in your own words (optional)"></textarea>
-    <button class="skip" id="skip">Decide later</button>
-    <div class="actions"><button class="reject" id="rej">Reject</button><button class="approve" id="app">Approve</button></div>`;
+      <div class="tags">${POS.filter(x=>!QUICK_POS.includes(x)).map(x=>tagBtn(x,'pos')).join('')}${NEG.filter(x=>!QUICK_NEG.includes(x)).map(x=>tagBtn(x,'neg')).join('')}</div>
+      ${DIMS.map(([k,l])=>`<div class="dim"><span>${l}</span><input type="range" min="1" max="10" step="1" value="${form.dims[k]??5}" data-k="${k}" class="${form.dims[k]!=null?'set':''}"><output id="o_${k}">${form.dims[k]??'–'}</output></div>`).join('')}
+    </div>
+    <textarea id="note" placeholder="Note in your own words (optional)">${esc(prev?.note||'')}</textarea>
+    ${editing ? '' : `<button class="skip" id="skip">Decide later</button>`}
+    <div class="actions"><button class="reject${prev?.decision==='reject'?' chosen':''}" id="rej">${editing?'Save: reject':'Reject'}</button><button class="approve${prev?.decision==='approve'?' chosen':''}" id="app">${editing?'Save: approve':'Approve'}</button></div>`;
   const v = $('#v');
-  $('#sound').onclick = () => { v.muted = !v.muted; $('#sound').innerHTML = v.muted ? `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M16 9.5l4.5 5M20.5 9.5l-4.5 5'/></svg><span>sound off</span>` : `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/></svg><span>sound on</span>`; v.play(); };
-  document.querySelectorAll('.rating button').forEach(b => b.onclick = () => {
-    rating = +b.dataset.n; document.querySelectorAll('.rating button').forEach(x => x.classList.toggle('on', +x.dataset.n === rating)); });
-  tags = new Set(); dims = {};
-  document.querySelectorAll('.tag').forEach(b => b.onclick = () => { const k=b.dataset.t; tags.has(k)?tags.delete(k):tags.add(k); b.classList.toggle('on'); });
+  if (v) $('#sound').onclick = () => { v.muted = !v.muted; $('#sound').innerHTML = v.muted ? `${MUTE}<span>sound off</span>` : `${LOUD}<span>sound on</span>`; v.play(); };
+  if (editing) $('#back').onclick = () => { view = 'history'; route(); };
+  $('#copyCap').onclick = async () => { try { await navigator.clipboard.writeText($('#capText').textContent); toast('Caption copied'); } catch(e){ toast('Long-press the text to copy'); } };
+  $('#ai').onclick = () => { form.ai = !form.ai; $('#ai').classList.toggle('on', form.ai); $('#ai').setAttribute('aria-checked', form.ai); $('#capText').textContent = captionFor(item, form.ai); };
+  document.querySelectorAll('.rating button').forEach(b => b.onclick = () => { form.rating = +b.dataset.n; document.querySelectorAll('.rating button').forEach(x => x.classList.toggle('on', +x.dataset.n === form.rating)); });
+  document.querySelectorAll('.tag').forEach(b => b.onclick = () => { const k=b.dataset.t; form.tags.has(k)?form.tags.delete(k):form.tags.add(k); b.classList.toggle('on'); });
   $('#more').onclick = () => { const d=$('#dims'); d.classList.toggle('open'); $('#more').textContent = d.classList.contains('open') ? 'Less detail ▾' : 'More detail ▸'; };
-  document.querySelectorAll('.dim input').forEach(inp => inp.oninput = () => { inp.classList.add('set'); dims[inp.dataset.k] = +inp.value; $('#o_'+inp.dataset.k).textContent = inp.value; });
-  $('#app').onclick = () => decide('approve');
-  $('#rej').onclick = () => decide('reject');
-  $('#skip').onclick = () => { items.push(items.splice(items.indexOf(current),1)[0]); current.created = '0'; render(); };
+  document.querySelectorAll('.dim input').forEach(inp => inp.oninput = () => { inp.classList.add('set'); form.dims[inp.dataset.k] = +inp.value; $('#o_'+inp.dataset.k).textContent = inp.value; });
+  $('#app').onclick = () => save('approve');
+  $('#rej').onclick = () => save('reject');
+  if (!editing) $('#skip').onclick = () => { skipped.add(item.id); route(); };
 }
 
-async function decide(decision){
+async function save(decision){
   if (!store.get('gh_token')){ openSettings(); toast('Connect GitHub first'); return; }
-  const row = { id: current.id, decision, overall: rating, rating,
-    dims: Object.keys(dims).length ? dims : null,
-    liked: [...tags].filter(x=>x[0]==='+').map(x=>x.slice(1)),
-    disliked: [...tags].filter(x=>x[0]==='-').map(x=>x.slice(1)),
-    note: ($('#note').value||'').trim() || null, at: new Date().toISOString(), via: 'phone', schema: 2 };
-  const path = `reviews/${current.id}.json`;
-  let sha;
-  try { const g = await fetch(`${API}/contents/${path}?ref=${BRANCH}`, {headers:headers()}); if (g.ok) sha = (await g.json()).sha; } catch(e){}
-  const body = { message: `review: ${current.id} ${decision}${rating?` ${rating}/10`:''}`, content: b64(JSON.stringify(row, null, 2)), branch: BRANCH };
+  const {item, prev} = form;
+  const row = { id: item.id, decision, overall: form.rating, rating: form.rating,
+    dims: Object.keys(form.dims).length ? form.dims : null,
+    liked: [...form.tags].filter(x=>x[0]==='+').map(x=>x.slice(1)),
+    disliked: [...form.tags].filter(x=>x[0]==='-').map(x=>x.slice(1)),
+    note: ($('#note').value||'').trim() || null, ai_label: form.ai,
+    at: prev?.at || new Date().toISOString(), edited_at: prev ? new Date().toISOString() : null, via: 'phone', schema: 3 };
+  const path = `reviews/${item.id}.json`;
+  let sha = prev?._sha;
+  try { const g = await fetch(`${API}/contents/${path}?ref=${BRANCH}`, {headers:headers(), cache:'no-store'}); if (g.ok) sha = (await g.json()).sha; } catch(e){}
+  const body = { message: `review${prev?' edit':''}: ${item.id} ${decision}${form.rating?` ${form.rating}/10`:''}`, content: b64(JSON.stringify(row, null, 2)), branch: BRANCH };
   if (sha) body.sha = sha;
   const r = await fetch(`${API}/contents/${path}`, {method:'PUT', headers:{...headers(),'Content-Type':'application/json'}, body: JSON.stringify(body)});
   if (!r.ok){ toast(r.status === 401 || r.status === 403 ? 'Token rejected: check its permissions' : 'Could not save, try again'); return; }
-  reviewed.add(current.id);
-  const loc = JSON.parse(store.get('local_reviewed')||'[]'); loc.push(current.id); store.set('local_reviewed', JSON.stringify(loc.slice(-300)));
-  toast(decision === 'approve' ? 'Approved, queued for posting' : 'Rejected');
-  render();
+  const j = await r.json(); reviews[item.id] = {...row, _sha: j.content && j.content.sha};
+  toast(prev ? 'Review updated' : decision === 'approve' ? 'Approved, queued for posting' : 'Rejected');
+  if (prev) view = 'history';
+  route();
 }
 
 function openSettings(){ $('#token').value = store.get('gh_token')||''; $('#settings').classList.add('open'); }
 $('#openSettings').onclick = openSettings;
 $('#closeSettings').onclick = () => $('#settings').classList.remove('open');
 $('#saveToken').onclick = () => { store.set('gh_token', $('#token').value.trim()); $('#settings').classList.remove('open'); toast('Connected'); load(); };
-document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+$('#tabReview').onclick = () => { view = 'review'; route(); };
+$('#tabHist').onclick = () => { view = 'history'; route(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view !== 'edit') load(); });
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 const qs = new URLSearchParams(location.search);
 if (qs.get('code') && (qs.get('state')||'').startsWith('tiktok')) {
-  document.querySelector('#main').innerHTML = `<div class="empty"><b>TikTok code</b>Copy this and paste it into the setup window on your PC.<br><br>
-    <textarea readonly style="height:90px">${qs.get('code')}</textarea><br><br><button class="primary" style="border:0;border-radius:12px;padding:12px 18px;font-weight:600"
-    onclick="navigator.clipboard.writeText('${qs.get('code').replace(/'/g,'')}');this.textContent='Copied'">Copy code</button></div>`;
+  const code = qs.get('code');
+  $('#main').innerHTML = `<div class="empty"><b>TikTok code</b>Copy this and paste it into the setup window on your PC.<br><br><textarea readonly style="height:90px">${esc(code)}</textarea><br><br><button class="copy" id="cc">Copy code</button></div>`;
+  $('#cc').onclick = () => { navigator.clipboard.writeText(code); $('#cc').textContent = 'Copied'; };
 } else { load(); }
+
 </script>
 </body>
 </html>

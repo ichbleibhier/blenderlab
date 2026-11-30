@@ -1,6 +1,6 @@
 // Minimal service worker: caches the app shell so the home-screen app opens instantly.
 // Videos and data are always fetched fresh from the network.
-const SHELL = 'shell-v1';
+const SHELL = 'shell-v2';
 self.addEventListener('install', e => e.waitUntil(caches.open(SHELL).then(c => c.addAll(['./', 'index.html', 'manifest.webmanifest', 'icon-192.png']))));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
