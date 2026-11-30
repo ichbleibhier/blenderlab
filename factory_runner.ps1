@@ -86,6 +86,8 @@ while ($true) {
       Say ("[{0}] FAILED ({1}/{2}): {3}" -f $id, $fails, $MaxFails, $_.Exception.Message)
     }
   }
+  # catch-up: publish any finished video that is not on the phone site yet (e.g. rendered by an older runner)
+  try { & $Py (Join-Path $PSScriptRoot "post\publish.py") | ForEach-Object { Write-Host $_ } } catch { }
   if ($Once) { break }
   if (-not $did) { Say "Nothing new to render. Checking again in $IdleMinutes min (create a STOP file to quit)."; Start-Sleep -Seconds ($IdleMinutes * 60) }
 }

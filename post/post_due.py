@@ -143,6 +143,10 @@ def optimize():
 
 if __name__ == '__main__':
     pull()
+    try:                                   # self-healing: any finished video missing from the phone site gets published
+        import publish; publish.main([])
+    except Exception as e:
+        P.log(f'phone publish catch-up failed (will retry next run): {e}')
     post_due()
     try:
         collect_stats(); optimize()
