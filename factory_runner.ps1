@@ -3,6 +3,7 @@
 # Started by RUN_FACTORY.bat. Safe to close at any time: rerun to resume (finished frames are kept).
 param([string]$Blender = "", [switch]$Once, [int]$IdleMinutes = 30, [int]$MaxFails = 2)
 $ErrorActionPreference = "Continue"
+$env:PYTHONUNBUFFERED = "1"     # show Blender progress lines live (piped stdout is otherwise buffered)
 Set-Location -Path $PSScriptRoot
 New-Item -ItemType Directory -Force work, output | Out-Null
 $Log = Join-Path $PSScriptRoot "factory.log"

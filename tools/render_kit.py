@@ -236,19 +236,22 @@ def cmd_render(a, benchmark=False):
     man = load_manifest(out)
     man.update({'profile': a.profile, 'settings': fpdata, 'gpu': gpu})
     todo = [f for f in frames if not frame_ok(out, f, man, fp, PROFILES[a.profile]['res'])]
-    print(f'VLAB: {len(frames) - len(todo)} frames verified, {len(todo)} to render, profile={a.profile} backend={gpu["backend"]}')
+    print(f'VLAB: {len(frames) - len(todo)} frames verified, {len(todo)} to render, profile={a.profile} backend={gpu["backend"]}', flush=True)
     for i, f in enumerate(todo, 1):
         p = frame_path(out, f)
         dt = render_one(scene, f, p)
+        done_t = sum(man.get('frames', {}).get(str(x), {}).get('seconds', 0) for x in todo[:i - 1]) + dt
+        eta = done_t / i * (len(todo) - i) / 60
+        print(f'VLAB frame {f} ({i}/{len(todo)}) {dt:.1f}s  ETA {eta:.0f} min', flush=True)
         man.setdefault('frames', {})[str(f)] = {'sha256': sha256(p), 'size': list(png_size(p) or []), 'seconds': round(dt, 2),
                                                 'fingerprint': fp, 'at': datetime.datetime.now(datetime.timezone.utc).isoformat()}
         if i % a.batch == 0 or i == len(todo):
             save_manifest(out, man)
             done = sum(1 for x in frames if str(x) in man['frames'])
-            print(f'VLAB checkpoint: {done}/{len(frames)} frames, last {dt:.1f}s')
+            print(f'VLAB checkpoint: {done}/{len(frames)} frames saved', flush=True)
     save_manifest(out, man)
     v = verify(out, frames, PROFILES[a.profile]['res'])
-    print('VLAB_VERIFY=' + json.dumps({k: v[k] for k in ('checked', 'ok', 'consistent_settings')} | {'problems': v['problems'][:10]}))
+    print(flush=True); print('VLAB_VERIFY=' + json.dumps({k: v[k] for k in ('checked', 'ok', 'consistent_settings')} | {'problems': v['problems'][:10]}))
 
 
 def main(argv):
