@@ -1,0 +1,3267 @@
+{
+ "_about": "Format library for blender-viral-lab V28, parsed from the user's \"Satisfying 3D Animation Reference Atlas\" (30 Nov 2026), sections 3-18. Fields are the atlas text verbatim (whitespace-normalised). Where an atlas entry omits a field, derived_fields names it and the value is the family default from atlas section 20 (lighting rigs 20.1, sound map 20.3, loop techniques 20.4) or null. atlas_ids link to atlas-evidence.jsonl (from the entry's \"Atlas analogues\" plus the reference catalogue's format tags). Mechanics only: never copy a reference scene.",
+ "families": {
+  "1": "Soft-body & squish",
+  "2": "Clay, dough, sand & plastic deformation",
+  "3": "Slicing, cutting & cross-section reveals",
+  "4": "Hydraulic press, crushing & compression",
+  "5": "Precision fit, perfect loops & tolerance",
+  "6": "Rigid-body packing, marble runs, dominoes &",
+  "7": "Particles, grains & strands",
+  "8": "Fluids & viscosity",
+  "9": "Music & synchronisation",
+  "10": "Hypnotic & mathematical",
+  "11": "Morphs, unfolding & transformations",
+  "12": "Cloth, inflatables & membranes",
+  "13": "Ball simulations, races & 2D-physics shorts in 3D",
+  "14": "Destruction & fracture",
+  "15": "Machine ASMR & craft processes",
+  "16": "Interactive challenges & assembly"
+ },
+ "formats": [
+  {
+   "format_id": "1.1",
+   "name": "Jelly cube poke",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A translucent jelly cube sits on a polished surface; a precise tool (glass rod, steel stylus, brass dowel) presses into it, the cube dimples, wobbles, and springs back with damped oscillation.",
+   "why_it_satisfies": "Pure tactile empathy: the viewer feels the resistance and the rebound. The jiggle after release is a micro-reward that repeats.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "0.0 s: stylus already 2 cm above the cube, descending.",
+    "0.6 s: contact; dimple forms, light refracts through the dent.",
+    "1.8 s: release, wobble (3 decaying oscillations at ~3 Hz).",
+    "3.0 s: second poke at a corner — corner folds.",
+    "5.0 s: four-pin poke tool, four dimples at once.",
+    "7.5 s: flat palm-press plate squashes the cube to 60% height; sides bulge.",
+    "9.5 s: plate lifts with a suction pop; cube jiggles back.",
+    "11–12 s: settles into exact frame-1 pose as the stylus re-enters frame."
+   ],
+   "look_materials": "Amber or rose-quartz jelly with SSS and internal suspended bubbles; dark walnut board; single spotlight from upper back so the jelly glows from behind (rim + transmission). 85 mm lens, 20° down-angle.",
+   "named_light": "single spotlight",
+   "foley": "Wet soft tap on contact; low squelch on press; bright suction pop on release; a faint bubbly wobble under the jiggle.",
+   "cheapest_build": "Cube 6 cm, subdivided to ~20k verts. Cloth sim: pressure 2–4, shrink 0, tension/compression 5–15, bending 0.5, self-collision on, quality 10. Tools are animated colliders with thickness 1 mm. Or Mesh Deform on a 2k-vert proxy sim for speed. Bake 360 frames, reuse.",
+   "loop": "End with the cube at rest and the stylus at its frame-1 height; damping chosen so motion is <0.1 mm by frame N.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2: sim bake minutes; SSS + transmission raises render time ~1.5× over opaque.",
+   "pitfalls": "Cube reads as plastic if roughness is uniform — add faint surface ripple and a few dust specks. Over-stiff = rigid; over-soft = melting. Avoid candy-saturated colours (user dislikes candy look).",
+   "twists": "Jelly with suspended gold leaf that shifts on deformation; a cube containing a smaller cube of a different softness; a jelly sphere pressed by a crafted brass seal that leaves an emboss which slowly heals.",
+   "user_history": null,
+   "atlas_ids": [
+    41,
+    44
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "1.2",
+   "name": "Soft cube through a grate",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A soft object is pushed or falls through a grid, slots or a honeycomb; it extrudes into fingers or hexagonal prisms and reforms below.",
+   "why_it_satisfies": "Watching a whole become many and then whole again; the extrusions are a visible measure of softness. Strong \"will it fit?\" tension.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "0.0 s: cube resting on grate, piston already descending.",
+    "1.0 s: first fingers poke through underneath.",
+    "3.0–6.0 s: fingers lengthen; camera sees both sides via a mirror below the grate or a glass grate.",
+    "6.5 s: last of the cube passes; fingers dangle.",
+    "7.5 s: fingers drop onto a tray, merge back into a cube (cohesion).",
+    "10.0 s: tray slides back to the top position (conveyor loop).",
+    "12–14 s: next identical cube in frame-1 position."
+   ],
+   "look_materials": "Honey-gold jelly or soft matte silicone; grate in mirror-polished steel with rounded edges (user likes mirror steel); blind-slat sun shadows across the set.",
+   "named_light": "blind-slat sun",
+   "foley": "Creak of compression; a series of soft \"pfft\" squeezes as each finger emerges; a plop as the mass lands.",
+   "cheapest_build": "True topology change is hard; fake it with a high-res FLIP high-viscosity fluid (T3) or, cheaper, a cloth/softbody cube plus per-hole Geometry Nodes extrusion driven by the piston depth (T1/T2). For reform, blend to a remeshed metaball.",
+   "loop": "Conveyor: grate and piston return while a new cube enters, identical to frame 1.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T2",
+   "cost_note": "T2 (procedural fingers) or T3 (viscous fluid).",
+   "pitfalls": "Volume not conserved (fingers too long for the cube's volume) breaks belief — compute finger length from displaced volume. Sharp grate edges make it read as slicing.",
+   "twists": "Hexagonal honeycomb grate that leaves a perfect honeycomb tile; a grate shaped like a letter that spells something subtle (\"satisfy.exe\" branding option); two- colour layered cube showing swirled fingers.",
+   "user_history": null,
+   "atlas_ids": [
+    15,
+    26,
+    59
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "1.3",
+   "name": "Softness ladder (comparison)",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "The same shape is dropped or pressed in a row of 4–6 variants from rigid to ultra-soft, labelled by a physical tag or engraved plate (e.g. \"1–5\"). Each deforms more than the last.",
+   "why_it_satisfies": "Prediction plus escalation: viewers anticipate the next level and wait for the softest. Comparisons are among the most repeated soft-body formats.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "One variant per ~2.2 s; drop/press, react, settle, next. The final, softest one gets a twist (it splashes into a puddle that then reforms the shape)."
+   ],
+   "look_materials": "Identical moulds side by side or one plinth with a carousel bringing each in. Engraved brass tags instead of on-screen text. Window light + bounce card.",
+   "named_light": "window + bounce card",
+   "foley": "Pitch descends as softness rises: hard clack → thud → squish → splat → slurp.",
+   "cheapest_build": "One cloth/softbody setup with parameters per instance (stiffness and pressure stepped log-scale). Bake each separately; instance via collections.",
+   "loop": "Carousel rotates a full turn; or the softest reforms and the line resets to the hardest.",
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "On-screen text labels are tiny on phones — use physical tags. Don't use recognisable characters as the shape (atlas notes Minecraft/Pikachu-style shapes; avoid).",
+   "twists": "Ladder by material, not softness (glass, rubber, jelly, mochi, foam); ladder by temperature (wax at rising temperatures); press heights stepping so the last press is the deepest.",
+   "user_history": null,
+   "atlas_ids": [
+    3,
+    12,
+    41,
+    44,
+    97
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "1.4",
+   "name": "Stress-ball / squishy squeeze",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A mesh-net stress ball, a gel bead ball or a foam shape is squeezed by a mechanical clamp (never a CG hand — hands fail photorealism cheaply); gel bulges through the mesh, then slowly recovers.",
+   "why_it_satisfies": "Bulges through a net combine squish with pattern; slow-rising foam recovery is meditative.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Squeeze in 0–2 s, hold bulge 2–4 s with light gliding over the beads, release 4–5 s, slow rebound 5–9 s, second squeeze from another axis 9–11 s, reset."
+   ],
+   "look_materials": "Translucent gel with interior glitter; matte nylon net with fibre detail; walnut and brass clamp with visible screw thread (crafted tool).",
+   "named_light": "single spotlight",
+   "foley": "Rubbery creak; tiny bead pops; slow-rebound hiss.",
+   "cheapest_build": "Inner gel as cloth with pressure; net as a separate cloth with high tension, or a Geometry Nodes curve net following the gel surface with a shrinkwrap offset. Bulges emerge naturally if the net is stiffer than the gel.",
+   "loop": "Rebound completes to frame-1 shape; clamp returns.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "Interpenetration between net and gel; increase collision quality and use a 0.5 mm collision distance.",
+   "twists": "A net woven in a hexagonal pattern so the bulges form a honeycomb; a two-layer squishy where the inner colour shows only under pressure.",
+   "user_history": null,
+   "atlas_ids": [
+    32
+   ],
+   "derived_fields": [
+    "named_light"
+   ]
+  },
+  {
+   "format_id": "1.5",
+   "name": "Soft drop onto obstacles",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A soft sphere or cube falls onto pins, rods, spikes (blunt, rounded) or stairs, wrapping around them and sliding off.",
+   "why_it_satisfies": "The suspense of the fall and the shape-wrapping reveal the obstacle's geometry in the soft body, like a mould.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Already falling on frame 1; impact 0.5 s; drape and wrap 0.5–3 s; slow slide- through between rods 3–7 s; lands on a soft tray 7.5 s; elevator returns it 8–12 s."
+   ],
+   "look_materials": "Matte silicone or glossy jelly; rounded brass rods (the skill's research notes favour rounded obstacles for readability); spotlight from above casting rod shadows on the body.",
+   "named_light": "single spotlight",
+   "foley": "Heavy soft thud; slow squeezing creaks as it passes; plop.",
+   "cheapest_build": "Cloth with pressure; rods as colliders with 3–5 mm thickness outer. Bake at higher substeps (10–15) for fast impact.",
+   "loop": "Hidden lift or conveyor returns the body to its start; or a second identical body enters as the first exits.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "Sharp spikes read as violent; keep obstacles rounded. Floaty fall if scale is wrong: a 10 cm body should fall 30 cm in ~0.25 s.",
+   "twists": "Obstacles arranged as a pin-art field that retracts; a Galton board of soft balls producing a bell curve of jelly.",
+   "user_history": null,
+   "atlas_ids": [
+    3,
+    25,
+    31,
+    38,
+    39
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "1.6",
+   "name": "Jelly stack wobble",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "Stacked jelly layers (different colours/densities) on a plate are tapped or the plate is jolted; the stack wobbles with phase-shifted layers.",
+   "why_it_satisfies": "Hypnotic phase offsets; the wobble is an anticipation-free reward that can repeat several times per video.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Tap at 0.0 s (plate already moving); wobble 0–3 s; second, bigger tap 3.5 s; slice by a thin wire at 6 s revealing layers; halves wobble apart then rejoin (reset) 8–10 s."
+   ],
+   "look_materials": "Panna-cotta-like layers, macro depth of field (f/4 at 85 mm), soft window light; avoid food styling that reads like a recipe ad.",
+   "named_light": "window + bounce card",
+   "foley": "Gentle wet wobble, glassy plate tap, wire zip.",
+   "cheapest_build": "Cheapest: shape keys + a damped sine driver per layer with increasing phase lag (T1). Better: cloth with pressure, layers as separate pinned objects.",
+   "loop": "Damped sine with integer cycles; rejoin ends at frame 1.",
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1 (analytic) or T2.",
+   "pitfalls": "Analytic wobble that doesn't conserve volume looks like scaling — apply scale on X/Y inversely to Z.",
+   "twists": "Layers containing suspended objects that reveal on slice; a tower of jelly cubes acting as a pendulum wave.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "1.7",
+   "name": "Suction cup & sticky peel",
+   "family": 1,
+   "family_name": "Soft-body & squish",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A soft suction cup, gel pad or sticky slab is pressed onto glass and pulled off, stretching before it releases with a pop.",
+   "why_it_satisfies": "Tension build and release; the pop is one of the user's favourite sounds (requested on Honeycomb).",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Press at 0 s; seal visible through glass (contact patch spreading) 0.5–1.5 s; pull begins 2 s; stretch with thinning neck 2–4 s; pop 4.2 s; repeat with array of cups releasing in sequence 5–9 s; reset."
+   ],
+   "look_materials": "Shot from beneath a glass table so the contact patch is the hero; translucent silicone; soft overhead box light.",
+   "named_light": "single spotlight",
+   "foley": "Wet seal squish; rising creak; crisp suction pop; cascade of pops at different pitches.",
+   "cheapest_build": "Contact patch as an animated mask on the glass (T1); stretch via a cloth sim with pinned base group released at pop frame, or a hook-driven lattice (T1).",
+   "loop": "Cups re-press in the same order as frame 1.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": "Without a visible patch the press is invisible; refraction through glass needs correct IOR 1.5 and a thin bevel.",
+   "twists": "Cups arranged so release order plays a melody (crossover with Family 9); a honeycomb gel sheet peeled off an embossed tile, leaving a pattern.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "2.1",
+   "name": "Clay emboss stamp",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A crafted stamp (brass, steel or carved walnut) presses into a slab of clay or polymer, lifts with a suction pop, and leaves a crisp relief: honeycomb, guilloché rosette, waves, a subtle wordmark.",
+   "why_it_satisfies": "Instant before/after with a sharp pattern revealed by lifting; the pop on release.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Stamp mid-descent at 0 s; contact 0.4 s with clay bulging around edges; hold 0.4–1.2 s; lift 1.2–2 s with pop and thin clay strands; light rakes the relief 2–3 s; second stamp (different pattern, different sound) 4–6 s; third rolling stamp (cylinder) 7–9 s; scraper resets surface 10–12 s."
+   ],
+   "look_materials": "Terracotta or blue-grey stoneware clay, slightly damp sheen; grazing spotlight at 10– 15° so relief casts long shadows; mirror-steel stamp head with a walnut handle.",
+   "named_light": "single spotlight",
+   "foley": "Dense press thud; wet suction pop; rolling crackle for the cylinder; long smooth scrape for the reset.",
+   "cheapest_build": "Clay slab 1M+ polys only in the stamp area (adaptive subdivision in Cycles experimental, or high-res grid). Dynamic Paint canvas with displace output and the stamp's pattern as a brush image, or GN: sample stamp height map in stamp space, take min over time in a Simulation Zone. Bulge: smooth falloff ring around the stamp footprint.",
+   "loop": "The scraper or a roller flattens the slab to frame-1 state; stamp returns to start height.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2 (displacement-heavy but deterministic).",
+   "pitfalls": "Pattern too perfect: add micro-tears at relief edges and a few clay crumbs. Stamp passing through clay without bulge reads as CG.",
+   "twists": "Interlocking stamps that tile into a bigger image; a stamp that leaves a negative which a second stamp fills perfectly (precision crossover); subtle \"satisfy.exe\" maker's mark as the last stamp.",
+   "user_history": "User history: Honeycomb liked",
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "2.2",
+   "name": "Kinetic sand cutting",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A block of tightly packed kinetic sand is cut into slices or cubes by a blade, wire or cookie-cutter; slices peel off and crumble softly.",
+   "why_it_satisfies": "Crumble texture plus clean cut faces; long-standing staple of the satisfying feed.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Blade already entering at 0 s; first slice falls 1 s; crumble cascade 1–2 s; grid cutter descends 3 s; lift reveals 16 cubes 5 s; cubes pushed over one by one 6–11 s (rhythm); scraper gathers and re-compresses 11–14 s."
+   ],
+   "look_materials": "Layered sand colours (natural tones, not neon), fine grain normal + displacement; stone countertop; leaf-dapple light.",
+   "named_light": "leaf dapple",
+   "foley": "Soft gritty shhk for cuts; tiny crumbles; muffled tips as cubes fall.",
+   "cheapest_build": "Block as boolean-cut solid with a crumble shader at the cut faces; slices as rigid bodies that break at impact into pre-fractured chunks (Cell Fracture) plus a particle grain spray. Or fully particle-based with a Molecular/FLIP granular addon (T3).",
+   "loop": "Re-compression in a mould to frame-1 block.",
+   "loop_method": "hand-off",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "Cut faces too smooth or slices behaving like wood. Grains must be sub-millimetre and fall in clumps.",
+   "twists": "Hidden coloured core revealed in a cross-section (a spiral or concentric rings); sand cast into a shape by a crafted mould then sliced.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "2.3",
+   "name": "Extrusion press",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Clay, dough or soft metal is pushed through a die (star, hexagon, multi-hole) and emerges as long profiled strands that coil or get cut into segments.",
+   "why_it_satisfies": "Continuous flow with a perfect cross-section; the cut segments create rhythm.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Plunger moving at frame 1; profile emerges 0.5 s; strand lengthens and coils on a turntable 1–6 s; rotary knife chops segments in rhythm 6–10 s; die rotates to next profile 10–12 s."
+   ],
+   "look_materials": "Brass die with engraved profile; glossy dough or matte clay; spotlight from above.",
+   "named_light": "single spotlight",
+   "foley": "Steady low push (shaped, not a drone: pulse it), knife ticks, soft drop of segments.",
+   "cheapest_build": "Curve with the die profile as bevel object, length animated (T1); coil via a curve path on the turntable; segments as instanced copies. No sim needed.",
+   "loop": "Die rotation by 1/n turn returns to an identical die profile; strand length cycles.",
+   "loop_method": "hand-off",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Strand surface too clean: add drag lines along the strand from die imperfections.",
+   "twists": "Multi-colour co-extrusion forming a cane pattern (like millefiori) revealed when sliced; die that morphs continuously.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "2.4",
+   "name": "Dough roll & lattice",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "Dough sheeted by a roller, cut into strips by a pastry wheel, woven into a lattice, crimped.",
+   "why_it_satisfies": "Craft progression with a woven pattern payoff.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Roller mid-pass 0 s; sheet thins 0–2 s; pastry wheel cuts strips 2–5 s; strips lift and weave 5–11 s (one strip per beat); crimper seals edge 11–13 s; dusting of flour reset 13–15 s."
+   ],
+   "look_materials": "Warm window light; marble slab with flour dusting; brass pastry wheel.",
+   "named_light": "window + bounce card",
+   "foley": "Soft rolling thrum, wheel ticks, dough flops, crimp clicks.",
+   "cheapest_build": "Strips as curves with cloth-like bend via Curve modifier along animated paths (T1); sheet thinning as shape key.",
+   "loop": "Lattice lifts off and a fresh sheet appears beneath (hand-off).",
+   "loop_method": "hand-off",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Food-ad look; keep it craft, not recipe. Avoid hands.",
+   "twists": "Weave in clay or leather instead of dough; strips in two contrasting materials.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "2.5",
+   "name": "Pottery throwing (jigger & jolley)",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A clay lump on a spinning wheel is shaped by a template tool into a vessel; slip sheens, trimming ribbons spiral off.",
+   "why_it_satisfies": "Continuous transformation with spinning hypnosis; trimming ribbons are tactile gold.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Wheel spinning and template descending at 0 s; lump centring 0–2 s; template pulls walls 2–7 s; trimming tool spirals ribbons 7–11 s; wire cut under the base 11– 12.5 s; vessel lifts on a bat, new lump drops (hand-off) 12.5–15 s."
+   ],
+   "look_materials": "User-verified direction: spun-aluminium wheel, UV-attached scanned clay, mirror- steel template (THROW-01 v2). Spotlight with blind slats.",
+   "named_light": "blind-slat sun",
+   "foley": "Wet whirr pulses (not continuous), ribbon peel crackles, wire zing.",
+   "cheapest_build": "Lathe-style profile animation: the vessel is a Screw/revolve of an animated profile curve (T1). Clay texture must be mapped in a rotating frame so it moves with the clay. Ribbons as curve instances with Curve modifier spirals.",
+   "loop": "Hand-off to a new identical lump.",
+   "loop_method": "hand-off",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Stretched textures (rejected in THROW v1); plate without texture; tool that is not \"cool\".",
+   "twists": "Template with a hidden profile that produces an unexpected vessel shape; translucent porcelain lit from inside.",
+   "user_history": "User history: THROW-01",
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "2.6",
+   "name": "Pin-art press",
+   "family": 2,
+   "family_name": "Clay, dough, sand & plastic deformation",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A field of hundreds of steel pins is pressed by an object from below or above, capturing its 3D shape; the pins release in a wave.",
+   "why_it_satisfies": "Mass synchronised motion revealing a hidden shape; wave release is hypnotic.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Object rising into pins at 0 s; shape forms 0–3 s; hold with light raking 3–4 s; object swaps (via turntable underneath) to a second shape 4–7 s; pins release in a diagonal wave 8–10 s; flat field 10–12 s."
+   ],
+   "look_materials": "Mirror-steel pins with domed heads, black anodised frame; single hard spotlight so pin heads glint.",
+   "named_light": "single spotlight",
+   "foley": "Cascading metallic ticks (randomised, panned across the field); soft rattle on release.",
+   "cheapest_build": "Geometry Nodes: grid of instances, each pin's height = max(raycast to hidden object, rest) (T1). Wave release: offset by distance along a direction.",
+   "loop": "Flat field equals frame-1 state; object below re-enters.",
+   "loop_method": "hand-off",
+   "cost_tier": "T1",
+   "cost_note": "T1 (instances); glossy pins need clamped indirect to avoid fireflies.",
+   "pitfalls": "Too many tiny glints → noise; use 3–5 mm pins and a blurred HDRI. User history: PINART-01 built, not yet rated.",
+   "twists": "Two-sided pin field so the shape appears in relief and intaglio; pins with coloured tips that form an image when raised.",
+   "user_history": null,
+   "atlas_ids": [
+    78
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "3.1",
+   "name": "Layered strata slice",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A block made of compressed coloured layers is cut by a taut wire or blade; the halves part to reveal swirled, folded strata.",
+   "why_it_satisfies": "The interior is a surprise and a pattern at once; wire slicing is precise.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Press compressing layered sheets at 0 s (STRATA-01 structure); block forms 0–4 s; wire descends 4–6 s with a different sound; halves fall apart 6–7 s; raking light sweeps the face 7–10 s; halves slide back together and press lifts (reset) 10–14 s."
+   ],
+   "look_materials": "Muted mineral palette (ochre, slate, cream, rust); wire 1.6 mm (user feedback: thin parts must read); blind-slat sun.",
+   "named_light": "blind-slat sun",
+   "foley": "Press: dense thump; wire: high taut zing; halves: soft clay part with suction; reset: low slide.",
+   "cheapest_build": "User's tested template: point-cache deformation of layered sheets, boolean wire cut, CC0 textures, blind-slat sun rig (examples/strata-01 in the skill).",
+   "loop": "Rejoin + press lift.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2; measured ~14 s/frame final on the 3060 for STRATA-01.",
+   "pitfalls": "Wire too thin to read; same sound for press and wire.",
+   "twists": "Strata that form a landscape silhouette when cut; strata of different materials (clay, wax, resin).",
+   "user_history": "User history: STRATA-01 look-dev rated \"really good\"",
+   "atlas_ids": [
+    30,
+    50
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "3.2",
+   "name": "Soap & wax carving",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A block of soap or wax is shaved with a curved blade; ribbons curl off; cubes are cut from a grid-scored surface and crumble.",
+   "why_it_satisfies": "Curling ribbons and the crumbly-cube \"pop\" are long-running satisfying staples.",
+   "beat_map_seconds": "13 s",
+   "beat_map": [
+    "Blade mid-shave 0 s; ribbon curls 0–2 s; second, third ribbons in rhythm 2–5 s; grid knife scores 5–7 s; cubes pop out row by row 7–11 s; plane re-shaves flat 11–13 s."
+   ],
+   "look_materials": "Pastel soap with subtle translucency, scored lines catching light; walnut-handled kanna-style blade (user's PLANE v2 direction).",
+   "named_light": "blind-slat sun",
+   "foley": "Waxy shhhk shave, crisp cube pops, flick of ribbons.",
+   "cheapest_build": "Ribbons: curve with width profile, rolled by a curl driver along length (T1). Block surface lowered via shape key per pass.",
+   "loop": "Shave count multiple of block height; plane re-flattens.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Ribbons with no thickness variation look like paper.",
+   "twists": "Soap with an embedded gradient so each ribbon is a different colour; ribbons collected into a rosette.",
+   "user_history": "User history: PLANE-01 built",
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "3.3",
+   "name": "Not-what-it-seems slice",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A familiar-looking object is sliced and the interior is unexpected: a stone that is layered glass, an egg made of concentric metal rings, a geode of gears.",
+   "why_it_satisfies": "Surprise, the main driver of the inside-reveal genre.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Blade descending on frame 1; cut 1 s; halves fall 1.5 s; light rakes interior 2– 5 s; second cut perpendicular 5–7 s; quarter falls showing 3D interior 7–8 s; reassemble 8– 10 s."
+   ],
+   "look_materials": "Macro product photography: black velvet, rim light, 100 mm lens.",
+   "named_light": "rim + backlight",
+   "foley": "Different blade sound per material; crystal ting for glass interiors.",
+   "cheapest_build": "Object-space procedural interior volumes; cap meshes from boolean.",
+   "loop": "Magnetic reassembly snap.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2 (glass interiors with caustics off).",
+   "pitfalls": "Avoid realistic-food \"cakeify\" mimicry and any brand products.",
+   "twists": "An interior that continues the outside pattern in 3D (marble veining); a nested series where each slice reveals a smaller object.",
+   "user_history": null,
+   "atlas_ids": [
+    6,
+    9
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "3.4",
+   "name": "Wire cutter through block",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A harp of parallel wires descends through a block (cheese-harp style), producing dozens of perfect slabs that fan out.",
+   "why_it_satisfies": "Many simultaneous perfect cuts; the fan-out is a domino-like cascade.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Harp entering at 0 s; through 0–2 s; slabs fan 2–4 s; harp rotates 90° and recuts 4–7 s into sticks; sticks roll into a tray 7–10 s."
+   ],
+   "look_materials": "Brushed steel harp with turned brass tuning pegs; clay or wax block.",
+   "named_light": "blind-slat sun",
+   "foley": "Multi-wire chord-like zing (tune the wires to a chord — musical crossover).",
+   "cheapest_build": "Array of boolean cutters; slabs as rigid bodies with low restitution.",
+   "loop": "Tray tips back into a mould forming the block.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": "Wires tuned so each cut plays a note; curved wires producing wave- shaped slabs.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light"
+   ]
+  },
+  {
+   "format_id": "3.5",
+   "name": "Scanner / laser slice",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A plane of light (laser sheet) passes through an object and everything above it vanishes or transforms, showing a moving cross-section.",
+   "why_it_satisfies": "A clean visual MRI: the section animates continuously and reveals hidden geometry.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Sheet already moving down at frame 1; cross-section animates 0–7 s; object rebuilds upward 7–10 s (reverse loop)."
+   ],
+   "look_materials": "Dark set, emissive section edge with soft bloom (subtle), glossy object.",
+   "named_light": "blind-slat sun",
+   "foley": "Soft scanning tick per mm; a chime when a hidden feature appears.",
+   "cheapest_build": "Boolean with an animated cutter, or shader-based clipping via object-space Z threshold plus emissive cap (T1).",
+   "loop": "Rebuild upward.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light"
+   ]
+  },
+  {
+   "format_id": "3.6",
+   "name": "Onion-skin peel",
+   "family": 3,
+   "family_name": "Slicing, cutting & cross-section reveals",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "Concentric shells of a sphere peel away one by one, each a different material, until a core remains.",
+   "why_it_satisfies": "Count-down structure (viewers predict remaining layers) and material variety.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "One shell every 1.5 s (8 shells), each with a different peel mechanic (crack, unzip, melt, unfold); core glints at 12 s."
+   ],
+   "look_materials": "Spotlight in dark room; each shell a premium material.",
+   "named_light": "single spotlight",
+   "foley": "Distinct per material, ascending in pitch.",
+   "cheapest_build": "Nested spheres; peel via shape keys or cell fracture keyed.",
+   "loop": "Shells re-close in reverse order as a quick zipper.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "4.1",
+   "name": "Press vs soft object",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A soft, pressurised object (jelly sphere, foam block, gel-filled ball) is flattened into a disc that spreads, bulges or bursts its skin.",
+   "why_it_satisfies": "Maximum deformation with a clear limit; the spreading puddle shape is a payoff.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Ram already descending at 0 s; contact 0.6 s with gauge flick; bulge 0.6–3 s; skin stretches thin, translucency increases 3–5 s; optional burst with a contained gel flow 5–6 s or ram stops at 2 mm; ram lifts with suction pop 7–9 s; object reinflates (non- burst variant) 9–12 s."
+   ],
+   "look_materials": "Hard spotlight + practical red pressure-gauge glow; dark garage concrete with oil stains for imperfection.",
+   "named_light": "single spotlight",
+   "foley": "Hydraulic hiss pulses (short, not continuous), deep rubber groan, suction pop, gauge tick.",
+   "cheapest_build": "Cloth with pressure, collider ram; burst via split along a pre-cut seam + low- res FLIP gel (T3) — or skip burst and loop with reinflation (T2).",
+   "loop": "Reinflation to frame-1 shape.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2 (no burst), T3 (burst).",
+   "pitfalls": "Gel that looks like water: raise viscosity, add thick SSS. Floaty reinflation: ease-out with slight overshoot.",
+   "twists": "A gel sphere containing ball bearings that pattern the flattened disc; a press with a honeycomb plate producing extruded hex fingers (crossover 1.2).",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "4.2",
+   "name": "Press vs layered object",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A stack of materials (wax discs, clay sheets, coloured foam, paper) is compressed; layers fold and marble, then the result is sliced (crossover 3.1).",
+   "why_it_satisfies": "Two payoffs: the squash and the reveal.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Press at 0 s; squash 0–4 s with side bulge; ram up 4–5 s; wire slice 6–8 s; reveal 8–11 s; rejoin & re-stack reset 11–15 s."
+   ],
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "squelch, filtered crack with tinkle tail, suction pop",
+   "cheapest_build": "See STRATA-01: layered sheets with point-cache deformation.",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": "Layers pre-printed with a stripe pattern that becomes a chevron when squashed; translucent layers lit from behind.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "4.3",
+   "name": "Press vs brittle object",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Glass sphere, ceramic cup, sugar crystal or crayon bundle under the press: tension builds, then sudden fracture into many pieces that settle.",
+   "why_it_satisfies": "Tension then release; fracture patterns are visually rich.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Ram descending at 0 s; contact 1 s; micro-cracks spread 1–3 s (texture- driven crack mask animating); shatter 3.3 s; debris settle 3.3–6 s; sweeper wipes debris into a chute 6–8 s; new identical object rises from below 8–10 s."
+   ],
+   "look_materials": "Rim-lit glass on black; caustics off (fake with a light gobo).",
+   "named_light": "rim + backlight",
+   "foley": "Creak/tick of stress, sharp but soft-limited crack (not painful), tinkle of settling shards.",
+   "cheapest_build": "Cell Fracture pre-fractured mesh with rigid body constraints (breaking threshold) activated by the ram; crack mask on the intact surface before fracture.",
+   "loop": "Chute + elevator hand-off.",
+   "loop_method": "hand-off",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "Voronoi fracture looks uniform — use recursive fracture near the contact point. Very loud transients break the user's audio rule.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "4.4",
+   "name": "Roller crush",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Objects on a conveyor pass between two rollers and come out flattened into sheets, ribbons or embossed tiles.",
+   "why_it_satisfies": "Conveyor rhythm, input/output comparison, continuous loop by nature.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "One object every 2 s; each flattened variant different (soft ball → disc, clay cube → ribbon, foil ball → sheet); rollers embossed so outputs carry a pattern."
+   ],
+   "look_materials": "Polished steel rollers with knurled ends; conveyor in matte rubber; blind-slat light.",
+   "named_light": "blind-slat sun",
+   "foley": "Rolling thrum per object, distinct squeeze per material, soft flop out.",
+   "cheapest_build": "Analytic: object's Z scale driven by its X position through the nip, volume- preserved in Y; embossing via a displacement texture that \"turns on\" after the nip (T1).",
+   "loop": "Conveyor by definition.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "4.5",
+   "name": "Vise squeeze",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A bench vise slowly closes on an object from the sides: a soft cylinder bulges, a spring stack compresses, a foam letterform squeezes.",
+   "why_it_satisfies": "Slower and more intimate than the press; the screw rotation gives a ratchet rhythm.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Handle turning at 0 s; jaws contact 0.8 s; each half-turn = a beat with a ratchet click; object bulges in steps; release spins handle back."
+   ],
+   "look_materials": "Machinist vise in cast iron, brass jaw pads; shop window light.",
+   "named_light": "window + bounce card",
+   "foley": "Ratchet clicks, screw friction, soft groan of the object.",
+   "cheapest_build": "Lattice deformer stepped per half-turn (T1) or cloth sim (T2).",
+   "loop": "Release returns jaws and object.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": []
+  },
+  {
+   "format_id": "4.6",
+   "name": "Press into a mould",
+   "family": 4,
+   "family_name": "Hydraulic press, crushing & compression",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "The press drives soft material into a mould (gear, coin, shell, honeycomb); the mould opens to release a crisp moulded part.",
+   "why_it_satisfies": "Squash plus a precise new form: chaos to order.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Ram descending onto clay at 0 s; material flows into cavities 1–4 s (visible through glass side of the mould); ram lifts 5 s; mould halves open 6–7 s; part ejected 7–8 s; part placed beside previous parts forming a row 8–12 s."
+   ],
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "squelch, filtered crack with tinkle tail, suction pop",
+   "cheapest_build": "Shape-key blend from blob to moulded part, masked by a glass cavity; flash (excess material) on the parting line for realism.",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": "Successive parts interlock into a mechanism that runs at the end (assembly payoff).",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "5.1",
+   "name": "Shape through the hole",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "precision",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A shape sorter: a shape descends toward a plate with one matching hole; it rotates to align and slides through perfectly. Variants: increasingly complex shapes, the hole changes, or the shape is the hole of the next plate.",
+   "why_it_satisfies": "Clear goal, precision, completion; viewers anticipate the alignment.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Shape falling and spinning at 0 s; rotation snaps to alignment 0.8 s; slides through 1.2 s with a clean click; next plate with a stranger hole 2.5 s; 5 plates total, each ~2 s; final shape lands in a nest that is its exact negative."
+   ],
+   "look_materials": "Stacked plates of different materials (walnut, brass, frosted glass, marble, steel) on a vertical axis; spotlight from top; plates cast shadows on each other.",
+   "named_light": "single spotlight",
+   "foley": "Whoosh-free; soft wooden/metal clicks rising in pitch per plate; final soft seat thunk.",
+   "cheapest_build": "Single empty parent drives descent; child rotation keyed per plate; plates as boolean-cut solids (T1).",
+   "loop": "Nest lifts back to top, becoming plate 1 (hand-off), or vertical conveyor of plates.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Alignment rotation too fast to read; hold doubt 3–6 frames.",
+   "twists": "The shape is a key, plates are lock wards; the hole is drawn by a laser one frame before arrival.",
+   "user_history": null,
+   "atlas_ids": [
+    42,
+    46,
+    49,
+    55
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "5.2",
+   "name": "Impossible fit",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "precision",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "An object that seems too big squeezes through a gap by rotating into its only valid orientation (like a sofa through a door), or a perfect cube passes through a hole in a same-size cube (Prince Rupert's cube).",
+   "why_it_satisfies": "Surprise that it works; mathematical delight.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Approach 0–1.5 s; apparent collision and stop 1.5–2 s; complex rotation 2– 5 s; pass 5–6.5 s; reverse pass through second gate 6.5–10 s."
+   ],
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "dry wood/metal seat clicks (pitch-varied), soft contact",
+   "cheapest_build": "Solve the path offline (or use known geometric solutions), key it; boolean for the hole.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    5,
+    42,
+    46,
+    48
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "5.3",
+   "name": "Gear mesh & mechanism",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "precision"
+   ],
+   "mechanism": "Gears, cams and linkages mesh perfectly; teeth align; a crafted mechanism runs (orrery, escapement, gear train) with a clear output motion.",
+   "why_it_satisfies": "Mechanical perfection and cause-effect chains; ASMR clockwork.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Mechanism already running at 0 s; a missing gear slides in and meshes at 2 s, starting the second stage; third stage at 5 s; output (a hand, a flag, a bell) at 8 s; disengage reset 10–12 s."
+   ],
+   "look_materials": "Brass and steel, visible jewel bearings, glass case; spotlight with shaped reflection strip on gear faces.",
+   "named_light": "softbox + shaped strip",
+   "foley": "Ticking escapement, meshing whirr pulses, a final bell.",
+   "cheapest_build": "Drivers for gear ratios (rotation = -input × teeth_in/teeth_out); involute gear add-on or GN gear generator.",
+   "loop": "Choose total rotation so every gear returns to an identical tooth phase: integer revolutions of the LCM.",
+   "loop_method": "hand-off",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Teeth intersecting due to wrong phase — set phase offsets per gear. User wants visible mechanisms: this is a strong fit.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    81
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "5.4",
+   "name": "Sliding tolerance (gauge block / piston)",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "precision",
+   "secondary_keys": [],
+   "mechanism": "A precision-ground piston slowly sinks into a cylinder on an air cushion; gauge blocks wring together; a glass stopper seals.",
+   "why_it_satisfies": "Slow, frictionless motion with a tiny visible gap; the air-cushion descent is hypnotic.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Piston hovering at entry at 0 s; slow sink 0–8 s with a faint hiss; seat at 8 s; flipped cylinder (rotate 180°) and repeat 9–12 s."
+   ],
+   "look_materials": "Mirror steel, a microscopic oil film rainbow; macro lens with shallow DOF.",
+   "named_light": "single spotlight",
+   "foley": "Faint air hiss that rises in pitch as it seats; soft final kiss.",
+   "cheapest_build": "Keyframed with ease-out curve; anisotropic shader for ground finish.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "5.5",
+   "name": "Infinite conveyor fit",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "precision"
+   ],
+   "mechanism": "A belt carries parts into a matching receiver one after another (cubes into a tray, discs into a tube, tiles into a grid), forever.",
+   "why_it_satisfies": "Endless completion; natural loop.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "One fit every 0.8–1.2 s, with a variation every fifth (rotation needed, colour change, a two-part fit)."
+   ],
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "dry wood/metal seat clicks (pitch-varied), soft contact",
+   "cheapest_build": "Instances along a path with modulo timing; receiver fills via instance count driven by frame.",
+   "loop": "Modulo by definition; make duration an integer multiple of the period.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    28,
+    67,
+    68,
+    76,
+    77,
+    82,
+    96
+   ],
+   "derived_fields": [
+    "named_light",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "5.6",
+   "name": "Ring stack & nesting",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "Concentric rings or nested bowls drop onto a spindle or into each other, each settling with a spin; Russian-doll nesting.",
+   "why_it_satisfies": "Predictable order and perfect nesting; spinning-settle wobble (Euler's disc effect) is mesmerising.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Ring falling at 0 s; settle wobble 0.5–2 s with rising frequency; next ring every 1.5 s; last ring completes a pattern (colour gradient or engraved image across rings)."
+   ],
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "Rising-frequency rattle that ends in a ring tone (sounds great, very satisfying).",
+   "cheapest_build": "Analytic Euler-disc wobble: tilt angle decays as frequency rises (T1).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "5.7",
+   "name": "Screw thread & bolt",
+   "family": 5,
+   "family_name": "Precision fit, perfect loops & tolerance",
+   "category_key": "precision",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A nut spins down a bolt by gravity, or a threaded lid screws onto a jar perfectly, or a bolt threads through several nuts in a column.",
+   "why_it_satisfies": "Rotation converting to descent is hypnotic; the final seat is a click.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Nut spinning down at 0 s; spin rate audible; seat 4 s; next nut 4.5 s; at 8 s the column flips and nuts spin back down (gravity loop)."
+   ],
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "dry wood/metal seat clicks (pitch-varied), soft contact",
+   "cheapest_build": "Helix driver: z = pitch × rotation / 2π; actual thread geometry (GN or add- on) for close-ups.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": "Nuts of different metals with different spin sounds; a transparent bolt showing the thread engagement.",
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "6.1",
+   "name": "Marble run",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "Marbles roll through a crafted track: spirals, lifts, drops, switches, funnels, finally into a collector.",
+   "why_it_satisfies": "Continuous journey with predictable-but-varied beats; anticipation at every junction.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Marble mid-roll at 0 s; each track element is a beat (~1–1.5 s): spiral, drop, switchback, funnel spin, wooden xylophone run, lift; 3 marbles staggered so beats overlap; collector reaches the elevator at 15 s."
+   ],
+   "look_materials": "Walnut and maple track with brass rails, glass marbles with coloured cores; leaf- dapple light (window with plants out of shot).",
+   "named_light": "leaf dapple",
+   "foley": "Rolling rumble that changes per surface (wood, brass, glass), clacks on drops, funnel whirr rising in pitch.",
+   "cheapest_build": "Analytic: marbles follow curve paths with speed from energy conservation (v = √(2gΔh)), rotation = distance / radius (T1). Use rigid body only for collector pile.",
+   "loop": "Elevator returns each marble to the start; stagger such that frame N+1 matches.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Marbles sliding (rotation not matching distance) is instantly fake. Track with no supports reads as floating — design coherent supports (user: no odd pillars).",
+   "twists": "A run that writes a word or shape with its track when seen from the locked camera; marbles that change colour by passing through dye funnels.",
+   "user_history": null,
+   "atlas_ids": [
+    24,
+    35,
+    57
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "6.2",
+   "name": "Ball fill to pattern (mosaic reveal)",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "Hundreds of coloured balls pour into a clear vertical box or a tray; when settled they form an image (sunset, gradient, logo-free geometric pattern).",
+   "why_it_satisfies": "Chaos to order; the reveal moment when the image becomes readable.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Pour starts at 0 s; at ~40% fill the pattern is ambiguous; 70% viewers start to read it; 100% fill at 10 s; light shifts across 10–12 s; floor opens and balls drain (reset) 12–14 s."
+   ],
+   "look_materials": "Glossy ceramic beads or glass marbles; clear acrylic box with edge highlights; spotlight + backlight.",
+   "named_light": "single spotlight",
+   "foley": "Rain-like pour that thickens then thins; final soft settle; drain rush.",
+   "cheapest_build": "Sim with rigid bodies (5–10k), bake, read final positions, map the target image to each ball by its final XY, apply colour attribute to the whole sim (T2).",
+   "loop": "Drain to empty = frame 1 empty box with the pour starting.",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T2",
+   "cost_note": "T2 (bake 10–40 min; render with instanced spheres is fast).",
+   "pitfalls": "Too low resolution: the image needs ~40×70 balls minimum to read on a phone.",
+   "twists": "The image is only readable through a lens in the box; two images depending on fill level.",
+   "user_history": null,
+   "atlas_ids": [
+    2,
+    34,
+    56,
+    58,
+    84,
+    95
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "6.3",
+   "name": "Domino cascade",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A designed domino chain: spirals, splits, stairs, a wall that falls into an image, a growing-size domino chain where each is 1.5× the previous.",
+   "why_it_satisfies": "Unstoppable chain reaction; rhythmic clicks; the final reveal.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "First tile already tipping at 0 s; each structure element ~2 s; branching at 5 s doubles the rhythm; final wall of 200 tiles falls to reveal a printed image on the backs."
+   ],
+   "look_materials": "Matte lacquered wood dominoes with chamfered edges, walnut floor; low grazing sun.",
+   "named_light": "leaf dapple",
+   "foley": "Click trains whose tempo is the visual speed; deeper clicks for larger dominoes.",
+   "cheapest_build": "Rigid body works well (restitution 0.1, friction 0.6, substeps 20). Or analytic: each tile's fall time = index × interval, rotation eased (T1), which is deterministic and loops easily.",
+   "loop": "Tiles stand back up in reverse as a wave (magic reset) or a slow pan of a never- ending track (camera locked, track moves).",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light"
+   ]
+  },
+  {
+   "format_id": "6.4",
+   "name": "Chain reaction (Rube Goldberg)",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "A sequence of different mechanisms triggers one another: a ball rolls, tips a lever, releases a pendulum, which strikes dominoes, which pull a string...",
+   "why_it_satisfies": "Cause-and-effect suspense; every element is a new mini-payoff.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "8–10 elements at 1.5–2 s each; ends in a satisfying micro-action (a match lights a candle, a stamp presses a seal, a bell rings)."
+   ],
+   "look_materials": "Workshop tabletop of crafted brass, wood, glass parts; warm practical lamp in frame.",
+   "named_light": "leaf dapple",
+   "foley": "Each element its own timbre (essential here).",
+   "cheapest_build": "Hybrid: keyframe each element, physics only for parts that tumble. Plan in events.json first.",
+   "loop": "The last action resets the first (circular machine).",
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    92
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "6.5",
+   "name": "Tetris-style packing",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "precision",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "Irregular pieces drop into a container and fill it perfectly with no gaps; the last piece is the most satisfying.",
+   "why_it_satisfies": "Completion and precision; the near-full state builds tension for the last gap.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "One piece every 0.8–1.2 s, rotating to fit; final piece at 10 s with doubt- pause; full box lid slides on 11 s; tip out reset."
+   ],
+   "look_materials": "Wooden blocks with different grains, or stone tiles; overhead-angled camera so the gaps read.",
+   "named_light": "leaf dapple",
+   "foley": "Wood-on-wood clocks; final seat deeper.",
+   "cheapest_build": "Pre-solved packing; keyframed drops (T1).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    2,
+    21,
+    33
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "6.6",
+   "name": "Coin & token stacking",
+   "family": 6,
+   "family_name": "Rigid-body packing, marble runs, dominoes &",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Coins or discs drop onto stacks in sequence, building towers into a skyline or bar chart; or a coin spiral funnel.",
+   "why_it_satisfies": "Neat stacks, metallic sounds, rhythm.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "A disc lands every 0.3 s (fast rhythm), stacks grow in a wave; at 7 s stacks topple gently into a tray; reset."
+   ],
+   "look_materials": "Use original token designs (never real currency); brass, copper, steel discs with milled edges.",
+   "named_light": "leaf dapple",
+   "foley": "Bright clinks with pitch variation; cascade when toppling.",
+   "cheapest_build": "Analytic drops; settle wobble as damped tilt.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    8
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "7.1",
+   "name": "Hourglass & sand flow",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "Sand flows through a crafted hourglass or a sequence of funnels, piling into cones that avalanche.",
+   "why_it_satisfies": "Continuous flow, time made visible; small avalanches are micro-events.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Flow already running; cone grows with avalanches every ~1.5 s; at 8 s hourglass rotates 180° on a brass frame (the loop mechanism); flow restarts."
+   ],
+   "look_materials": "Fine sand with occasional darker grains; hand-blown glass with bubbles and slight distortion; spotlight from behind for glow.",
+   "named_light": "single spotlight",
+   "foley": "Gentle hiss with a soft gravelly texture; avalanche shushes; frame clunk on rotation.",
+   "cheapest_build": "Pile as an animated height-field (cone growth + avalanche slips) with a thin surface particle layer for flow (T1/T2).",
+   "loop": "Rotation symmetric; the frame after rotation equals frame 1.",
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    100
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "7.2",
+   "name": "Colour grain pour (sand art)",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "adaptation"
+   ],
+   "mechanism": "Layers of coloured grains pour into a narrow glass frame; a tool pokes the glass edge creating mountain-like layered patterns.",
+   "why_it_satisfies": "Generative patterns emerging in real time.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Each colour pour is a beat; at 9 s a stylus pokes, causing V-shaped dips; frame flips to restart."
+   ],
+   "look_materials": null,
+   "named_light": "leaf dapple",
+   "foley": "filtered grain hiss with texture",
+   "cheapest_build": "2.5D: height-field per layer stacked; poke deformation via falloff (T1). Grains via a texture with parallax + edge particles.",
+   "loop": null,
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    91
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "7.3",
+   "name": "Bead curtain & chain fountain",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A bead chain pours out of a jar, forming the self-siphoning \"chain fountain\" arc; or bead curtains ripple when a ball passes through.",
+   "why_it_satisfies": "Counter-intuitive physics; flowing metallic sound.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Chain already rising out of the jar; arc forms 0–2 s; steady arc 2–7 s; tail whips out 7–8 s; second jar refill reset."
+   ],
+   "look_materials": null,
+   "named_light": "leaf dapple",
+   "foley": "filtered grain hiss with texture",
+   "cheapest_build": "Instances along a curve whose shape follows the known catenary-like arc; animate parameter along length (T1).",
+   "loop": null,
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "7.4",
+   "name": "Strand comb & hair grooming",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A comb passes through dense strands (fur, threads, grass, fibre-optic bundle), separating and smoothing them.",
+   "why_it_satisfies": "Order from tangles; grooming ASMR.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Comb mid-pass at 0 s; each pass reveals more order and shine; final pass reveals a colour gradient or a pattern combed into the fibres."
+   ],
+   "look_materials": "Fibre with anisotropic sheen (Principled Hair BSDF); rim light.",
+   "named_light": "rim + backlight",
+   "foley": "Soft swish with fine crackle.",
+   "cheapest_build": "Hair curves; comb deformation via GN (curves pushed away from comb teeth, then relaxed to a combed direction field) (T1/T2).",
+   "loop": null,
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T2",
+   "cost_note": "T2 (hair rendering).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    18,
+    36,
+    45
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "7.5",
+   "name": "Ball pit fill & drain",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A container fills with thousands of small spheres from multiple spouts; colours mix; a drain swirls them out.",
+   "why_it_satisfies": "Abundance; vortex drain is hypnotic.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "leaf dapple",
+   "foley": "filtered grain hiss with texture",
+   "cheapest_build": "Rigid body or GN particle sim; vortex as a force field; instance spheres (T2).",
+   "loop": null,
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    27,
+    40,
+    52,
+    69,
+    70
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "7.6",
+   "name": "Magnetic filings & ferrofluid",
+   "family": 7,
+   "family_name": "Particles, grains & strands",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "Iron filings align to a moving magnet, forming field lines; ferrofluid spikes rise and dance.",
+   "why_it_satisfies": "Invisible forces made visible; spikes are alien and tactile.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Magnet already moving under the plate; field lines reorganise each time a second magnet appears; ferrofluid spikes rise at 6 s into a crown; magnet withdraws and spikes collapse."
+   ],
+   "look_materials": "Glossy black ferrofluid with sharp highlights, on a mirror-polished dish; softbox with a shaped strip reflection.",
+   "named_light": "softbox + shaped strip",
+   "foley": "Soft metallic sizzle on filings; low hum is forbidden (harsh) — use gentle ticks and slurps for spikes.",
+   "cheapest_build": "Filings: instances oriented along an analytic dipole field (T1). Ferrofluid: displacement of a metaball/remesh surface with a spike pattern driven by distance to magnet (T1).",
+   "loop": null,
+   "loop_method": "rotation symmetry",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    52
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "8.1",
+   "name": "Honey drizzle & liquid rope coiling",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A thick stream falls from a dipper onto a surface and coils into a neat stack before slumping.",
+   "why_it_satisfies": "Liquid rope coiling is a beautiful, regular instability; the slow fold is meditative.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Stream already falling at 0 s; coiling builds a stack 0–4 s; dipper moves, writing a ribbon trail 4–7 s; stream thins and breaks with a bead 7–8 s; puddle slowly levels (reset) 8–10 s."
+   ],
+   "look_materials": "Amber honey with dense absorption, backlit by a warm spotlight; wooden dipper with grooves; slate surface.",
+   "named_light": "blind-slat sun",
+   "foley": "Soft sticky plips; quiet folding sound; final bead drop.",
+   "cheapest_build": "Analytic coil: stream as a curve with radius taper, its tip tracing a helix whose radius/period match coiling theory; coils as accumulated curve instances, slumping via GN smoothing over time (T1). FLIP only for the final puddle levelling (or a displacement fade).",
+   "loop": "Puddle levels to frame-1 state; drizzle restarts at the same phase.",
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1 (analytic) vs T3 (FLIP).",
+   "pitfalls": "Too-clear honey looks like glass. Coil period too fast = water.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    11,
+    23,
+    64,
+    85
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "8.2",
+   "name": "Viscosity comparison race",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hybrid"
+   ],
+   "mechanism": "Several liquids (water → oil → syrup → honey → tar → \"impossible\" super- viscous) released simultaneously down ramps or through funnels; viewers watch which arrives last.",
+   "why_it_satisfies": "Comparison + race + prediction.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "All released at 0 s; water arrives 1.5 s; then each liquid ~2 s apart; slowest has a twist (it climbs back up — Weissenberg-like rod climbing — or bounces)."
+   ],
+   "look_materials": "Glass ramps with engraved level marks; liquids with distinct colours and opacities; window light.",
+   "named_light": "window + bounce card",
+   "foley": "Splash → glug → slurp → slow creak; arrival chime per lane.",
+   "cheapest_build": "Separate FLIP domains per lane with stepped viscosity (T3), or analytic blob slides with shape keys (T1/T2).",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T2–T3",
+   "cost_note": "T2–T3.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    11,
+    13,
+    23,
+    99
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "8.3",
+   "name": "Paint pour & swirl (fluid art)",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "adaptation",
+    "hypnotic"
+   ],
+   "mechanism": "Coloured paints poured into a cup, flipped onto a canvas, lifted; cells form; or paint dropped on a spinning disc creates spirals.",
+   "why_it_satisfies": "Generative colour patterns emerging; the \"cells\" reveal.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Pour already on canvas; cup lift at 2 s reveals swirl; tilt spreads 3–8 s; cells pop open 8–11 s; squeegee wipe reset."
+   ],
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "plips, glugs, folds (no rushing-water bed)",
+   "cheapest_build": "2D: paint as a texture advected in a GN Simulation Zone (flow field), surface displacement for thickness; cells as noise-thresholded spots that grow (T1/T2). Full 3D sim not needed.",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "8.4",
+   "name": "Liquid metal",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "Mercury-like liquid metal beads merge, split, flow through channels, or form a sphere that splashes into a mould.",
+   "why_it_satisfies": "Mirror surface + fluid motion is uncanny and premium.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Beads sliding at 0 s; merging events every 1 s with satisfying snaps; mould fill at 8 s; cast object ejects and melts back (reset)."
+   ],
+   "look_materials": "Perfect mirror metallic (roughness 0.02–0.05) reflecting a luxury HDRI with bokeh — this is where the HDRI choice matters most.",
+   "named_light": "rim + backlight",
+   "foley": "Heavy wet blips, merge plops.",
+   "cheapest_build": "Metaballs or GN points-to-volume-to-mesh with smooth blending (T1). Surface tension look comes from the smooth blend radius.",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T1",
+   "cost_note": "T1 (mirror surfaces render fast without caustics).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "8.5",
+   "name": "Chocolate / glaze coating",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "An object passes under a curtain of glaze (enrober) and comes out perfectly coated; drips form and are cut off; or a mirror glaze is poured over a dome.",
+   "why_it_satisfies": "Smooth total coverage; drip trimming is a crisp beat.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Object entering the curtain at 0 s; coverage 0–2 s; vibrating belt shakes off excess 2–4 s; drip trimmed 4–5 s; next object (conveyor)."
+   ],
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "plips, glugs, folds (no rushing-water bed)",
+   "cheapest_build": "Coating as a shell with a dissolve mask moving along the object (T1); curtain as an animated sheet with displacement; drips as curve instances.",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "Food-ad look; abstract the objects (geometric forms) to keep it a satisfying- process video.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    85
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "8.6",
+   "name": "Colour drop in water",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "Ink or dye drops into clear water and blooms into tendrils and vortex rings.",
+   "why_it_satisfies": "Organic, slow, mesmerising; vortex rings are hypnotic.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Drop hits on frame 1; vortex ring descends 0–3 s; second colour 3 s; tendrils intertwine 3–8 s; tank drains clear (reset)."
+   ],
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "plips, glugs, folds (no rushing-water bed)",
+   "cheapest_build": "Volume via Mantaflow smoke with low buoyancy, or a GN curl-noise- advected point cloud converted to volume (T2–T3).",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T3",
+   "cost_note": "T3 (volumes in a glass tank are expensive with refraction).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "8.7",
+   "name": "Pour into shape",
+   "family": 8,
+   "family_name": "Fluids & viscosity",
+   "category_key": "precision",
+   "secondary_keys": [
+    "traditional"
+   ],
+   "mechanism": "Liquid poured into a transparent mould fills it exactly, revealing the shape as it rises; then the mould opens and the solidified object stands.",
+   "why_it_satisfies": "Filling to the brim with zero overflow is pure precision satisfaction.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Pour running at 0 s; level rises 0–7 s, filling every detail; last drop at exact brim 7 s (doubt pause); mould halves open 8–9 s; object set beside its siblings."
+   ],
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "plips, glugs, folds (no rushing-water bed)",
+   "cheapest_build": "Fill level as a boolean-intersection of the mould cavity with a rising plane; meniscus via a bevelled edge; stream as a curve (T1).",
+   "loop": null,
+   "loop_method": "cache crossfade",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    7
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "9.1",
+   "name": "Ball hits key melody",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "Balls bounce from one tuned key or bar to the next, each impact playing a note of an original melody.",
+   "why_it_satisfies": "Audio-visual sync; prediction of the next note; replay to catch details.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "First impact on frame 1; melody of 24–40 notes; a second ball enters at the chorus to add harmony; ends on the tonic as the balls drop into a cup."
+   ],
+   "look_materials": "Rosewood bars with brass resonator tubes; steel ball bearings; spotlight with soft falloff.",
+   "named_light": "single spotlight",
+   "foley": "The melody itself; very short ball-landing ticks underneath.",
+   "cheapest_build": "Script: for each note, place the bar for its pitch; solve parabola between consecutive bars; key ball positions per frame (T1).",
+   "loop": "Melody ends where it began; balls reappear from the cup via a lift.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    43,
+    53,
+    54,
+    79,
+    87
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "9.2",
+   "name": "Marimba / music machine",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "traditional"
+   ],
+   "mechanism": "A crafted machine with a hopper releases marbles that fall onto bars, play the melody and recirculate via a lift (inspired by the general idea of marble music machines, not any specific build).",
+   "why_it_satisfies": "Mechanical precision + music + a visible circulation loop.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Machine already running; hopper gates open in rhythm; channels split for chords; a key change shifts the gates at 8 s."
+   ],
+   "look_materials": "Walnut frame, brass gates and rails, glass marbles; workshop light.",
+   "named_light": "single spotlight",
+   "foley": "tonal: marimba, kalimba, felt piano, glass, pentatonic",
+   "cheapest_build": "Same solver as 9.1 plus keyed gates and a lift with modulo timing.",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    65,
+    80,
+    92
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "9.3",
+   "name": "Polyrhythm pendulums / orbits",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "A set of pendulums, orbiting balls or rotating arms with different periods trigger a sound when crossing a line; patterns drift in and out of phase and realign.",
+   "why_it_satisfies": "Emergent rhythm and the realignment payoff (everything syncs at the end).",
+   "beat_map_seconds": "20 s",
+   "beat_map": [
+    "Periods chosen so all realign at exactly T (e.g. arm n completes n+20 cycles in T)."
+   ],
+   "look_materials": "Concentric brass arcs, glowing contact line, black stone.",
+   "named_light": "single spotlight",
+   "foley": "tonal: marimba, kalimba, felt piano, glass, pentatonic",
+   "cheapest_build": "Drivers on rotation: θ_n = 2π(n+k)t/T (T1). Sound events at crossings computed in a script.",
+   "loop": "Perfect by construction.",
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    16,
+    29
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "9.4",
+   "name": "Drum machine marbles",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "Marbles drop onto drums, cymbals, woodblocks and shakers in a groove pattern.",
+   "why_it_satisfies": "Groove; different materials = different timbres made visible.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "tonal: marimba, kalimba, felt piano, glass, pentatonic",
+   "cheapest_build": "As 9.1, with drum membranes deforming on hit (shape key) and cymbals wobbling.",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    54
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "9.5",
+   "name": "Xylophone staircase",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "A ball descends a spiral staircase of tuned steps, each step a note, accelerating into a glissando.",
+   "why_it_satisfies": "Escalation and pitch descent; the staircase is architectural and beautiful.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "tonal: marimba, kalimba, felt piano, glass, pentatonic",
+   "cheapest_build": "Helix staircase with instanced steps; ball path analytic (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    72,
+    80
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "9.6",
+   "name": "Bell tree & chimes cascade",
+   "family": 9,
+   "family_name": "Music & synchronisation",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "A cascade of nested bells, tubular chimes or crystal glasses struck in sequence by a moving element (a spinning arm, a falling bead chain).",
+   "why_it_satisfies": "Shimmering high-register sound; sweeping motion.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Crystal glasses with water levels (tuning visible); rim light making glass glow.",
+   "named_light": "rim + backlight",
+   "foley": "Gentle glass tones — keep transients soft, no piercing highs.",
+   "cheapest_build": "Keyed striker on a path; glass shader with volume absorption for water.",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2 (glass).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "10.1",
+   "name": "Pendulum wave",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "15–24 pendulums of slightly different lengths swing together, drift into travelling waves, snake patterns and chaos, then realign.",
+   "why_it_satisfies": "Order → complexity → order; the realignment is the payoff.",
+   "beat_map_seconds": "20–30 s",
+   "beat_map": [
+    "All aligned and swinging at frame 1; pattern phases are beats (two rows, three rows, snake, apparent chaos); realign at T. A 60 s cycle is classic; compress to 20 s by choosing periods Θ_n = T/(N+n)."
+   ],
+   "look_materials": "Polished steel balls on thin dark threads (thick enough to read: ≥1 mm at phone size), walnut frame; top light with long shadows on a stone base — shadows double the pattern.",
+   "named_light": "gallery spot",
+   "foley": "Soft tick when each ball passes centre (very quiet) or a gentle tone per pendulum (pentatonic, so any combination is consonant).",
+   "cheapest_build": "Drivers: angle = A cos(2π t/Θ_n) (T1).",
+   "loop": "Exact by period choice.",
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light"
+   ]
+  },
+  {
+   "format_id": "10.2",
+   "name": "Kinetic sculpture",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "A sculptural object of many identical elements (blades, rings, slats, petals) that move in coordinated waves: wind sculptures, helix-twisting slats, breathing spheres (Hoberman-like expanding structures).",
+   "why_it_satisfies": "Illusions of fluid motion from rigid parts; luxury-object appeal.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "In motion at frame 1; at 5 s a second motion layer is added; at 10 s the structure collapses into a compact form and expands again."
+   ],
+   "look_materials": "Brushed stainless steel and brass, gallery plinth, gallery spotlight.",
+   "named_light": "gallery spot",
+   "foley": "tonal chimes, soft ticks",
+   "cheapest_build": "GN instances with rotation = f(index, time) (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    16
+   ],
+   "derived_fields": [
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "10.3",
+   "name": "Spiral & Fibonacci growth",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "Elements are added one by one at the golden angle, forming a sunflower/pinecone spiral; or a shell grows logarithmically.",
+   "why_it_satisfies": "Natural pattern emerging from a simple rule; recognisable from nature.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Seeds pop out every 0.05 s accelerating; spiral arms emerge visually at ~3 s; complete at 9 s; seeds pop back in reverse spiral (reset) 9–12 s."
+   ],
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "tonal chimes, soft ticks",
+   "cheapest_build": "GN: point i at (√i r, i·137.508°), scale in by time.",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    17,
+    63
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "10.4",
+   "name": "Harmonograph / Lissajous drawing",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "adaptation"
+   ],
+   "mechanism": "A pendulum-driven pen draws decaying Lissajous curves; a sand pendulum draws patterns in sand.",
+   "why_it_satisfies": "Watching a drawing appear by itself; complexity from simple motion.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Pen moving at frame 1; drawing builds; at 10 s the paper rolls forward (conveyor loop) and a fresh pattern begins."
+   ],
+   "look_materials": "Brass pendulums, ink on heavy cotton paper (texture!), or sand trails on a dark tray.",
+   "named_light": "gallery spot",
+   "foley": "Soft pen scratch or sand hiss, varying with speed.",
+   "cheapest_build": "Curve built from damped sinusoids; reveal by bevel end factor; sand trail as displacement painted by the pen tip (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    75
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "10.5",
+   "name": "Impossible geometry",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "Objects that only work from the locked camera angle: Penrose stairs with a rolling ball, an impossible triangle that rotates, Escher-like loops.",
+   "why_it_satisfies": "Cognitive pleasure; replay to figure it out.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Ball rolling down endless stairs at frame 1; at 5 s a second ball climbs; at 8 s the structure rotates slightly to reveal the trick, then snaps back."
+   ],
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "tonal chimes, soft ticks",
+   "cheapest_build": "Forced perspective with an orthographic or long-lens camera; geometry disconnected in 3D aligned in view.",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": "The reveal breaks the locked-camera rule if done with camera motion — rotate the object, not the camera.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "10.6",
+   "name": "Ring wave & ripple fields",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [],
+   "mechanism": "A grid of hundreds of cubes, cylinders or rings rises and falls in radial or interference waves; colour or material changes ride the wave.",
+   "why_it_satisfies": "Mass synchronised motion; interference patterns.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "Wave from centre at frame 1; second source at 4 s creates interference; patterns morph into a spiral at 8 s; settle to flat."
+   ],
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "tonal chimes, soft ticks",
+   "cheapest_build": "GN grid instances, z = Σ A sin(k r_i - ωt) with envelope (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    67,
+    78
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "10.7",
+   "name": "Zoetrope (3D animation turntable)",
+   "family": 10,
+   "family_name": "Hypnotic & mathematical",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A physical zoetrope: a turntable of sculptures in successive poses that, with a strobe effect (frame-synced rotation), appears animated.",
+   "why_it_satisfies": "A magic trick that is also a crafted object.",
+   "beat_map_seconds": null,
+   "beat_map": [
+    "Rotation per frame = 360°/n, so each frame shows the next pose in place; a slight phase shift reveals the turntable itself momentarily."
+   ],
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "tonal chimes, soft ticks",
+   "cheapest_build": "n poses instanced around the ring; rotation stepped per frame (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "11.1",
+   "name": "Shape morph loop",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A solid transforms cube → sphere → torus → star → cube with each transition a different mechanism (melt, fold, extrude, twist).",
+   "why_it_satisfies": "Continuous transformation; viewers wait for the next form.",
+   "beat_map_seconds": "12 s",
+   "beat_map": [
+    "4 transitions of 3 s: 2 s transform + 1 s hold with light sweep."
+   ],
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "seat clicks, paper/fold rustle, soft latch",
+   "cheapest_build": "GN volume-based blend (SDF lerp) for melts; boolean/extrude for others (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": "Atlas: morphs family",
+   "atlas_ids": [
+    1,
+    19,
+    22,
+    88,
+    89,
+    93,
+    98
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "11.2",
+   "name": "Origami fold & unfold",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "hypnotic",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "A flat sheet folds itself along crease lines into a crane, box or tessellation and unfolds back.",
+   "why_it_satisfies": "Flat-to-3D surprise; precision creases.",
+   "beat_map_seconds": "14 s",
+   "beat_map": [
+    "Fold already beginning at frame 1; each fold a beat with a crisp paper sound; finished form at 9 s holds; unfolds fast (reset)."
+   ],
+   "look_materials": "Heavy washi paper with fibres, translucent in backlight; raking window light to show creases.",
+   "named_light": "window + bounce card",
+   "foley": "seat clicks, paper/fold rustle, soft latch",
+   "cheapest_build": "Rigid-origami: faces as separate rigid parts with hinge drivers; or shape-key per fold (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "11.3",
+   "name": "Voxel build & dissolve",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "assembly",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "An object assembles from thousands of tiny cubes flying in or falling into place, then dissolves into a sandstorm of cubes that re-forms a different object.",
+   "why_it_satisfies": "Chaos-to-order with huge counts.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "seat clicks, paper/fold rustle, soft latch",
+   "cheapest_build": "GN: voxelise target (points on volume grid), animate from scattered positions with staggered delays (T1). Render with instanced cubes with bevels.",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    71
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "11.4",
+   "name": "Transforming object",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "assembly",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A plain block opens, slides and rotates panels to become a tool, a vehicle, a lamp or a building, revealing internal mechanisms.",
+   "why_it_satisfies": "Engineering delight; hidden complexity.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Panel already sliding at frame 1; 8–10 discrete mechanical moves; final functional moment (lamp lights, wheels spin)."
+   ],
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "seat clicks, paper/fold rustle, soft latch",
+   "cheapest_build": "Hierarchy of hinges/sliders with keyframes; mechanical constraints (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "11.5",
+   "name": "Puzzle box opening",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "precision",
+   "secondary_keys": [
+    "assembly"
+   ],
+   "mechanism": "A wooden puzzle box (secret-move box) opens through a sequence of slides, revealing a small reward inside.",
+   "why_it_satisfies": "Sequence and secrets; strong \"how?\" replay.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Marquetry wood patterns (yosegi-like inspiration, original pattern), oiled finish, warm spotlight.",
+   "named_light": "single spotlight",
+   "foley": "Wooden clicks of different pitches per panel; final soft lid lift.",
+   "cheapest_build": "Keyframed panels with precise offsets (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "11.6",
+   "name": "Material metamorphosis",
+   "family": 11,
+   "family_name": "Morphs, unfolding & transformations",
+   "category_key": "experimental",
+   "secondary_keys": [],
+   "mechanism": "One object passes through material states: ice melts to water, water freezes to crystal, crystal shatters to sand, sand fuses to glass.",
+   "why_it_satisfies": "Each state is a different texture; the cycle is a loop.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "seat clicks, paper/fold rustle, soft latch",
+   "cheapest_build": "Shader mix by a moving mask + geometry swap at the hidden moment of each transition (T1–T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2 (glass/ice).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    1
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "12.1",
+   "name": "Vacuum seal",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "An object in a plastic bag; the air is pumped out and the film shrink-wraps tightly around it, revealing its shape with crisp wrinkles.",
+   "why_it_satisfies": "Tightening; the reveal of the shape; the final \"click\" of the seal.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Pump running at frame 1; film collapses 0–4 s; wrinkles sharpen 4–6 s; seal bar clamps 6.5 s; air released and bag relaxes (reset)."
+   ],
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "squelch, membrane creak, soft pop",
+   "cheapest_build": "Cloth with negative pressure; object as collider (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "12.2",
+   "name": "Balloon inflate & pop",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A balloon or bubble inflates through a constraint (a grid, a ring, a mould) and takes its shape, then pops or deflates.",
+   "why_it_satisfies": "Growth with tension; the shape-fill.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "squelch, membrane creak, soft pop",
+   "cheapest_build": "Cloth with increasing pressure (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": "Loud pops break the user's audio rule; prefer slow deflate with a squeaky sigh, or a soft muffled pop.",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "12.3",
+   "name": "Cloth drape reveal",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A silk sheet falls over a hidden object, revealing its form; then slides off to reveal the object itself.",
+   "why_it_satisfies": "Mystery and reveal; silk flow.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "squelch, membrane creak, soft pop",
+   "cheapest_build": "Cloth over collider (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    4,
+    10,
+    37,
+    94
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "12.4",
+   "name": "Cloth through a ring",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "precision"
+   ],
+   "mechanism": "A silk scarf is pulled through a small ring, compressing and expanding; or cloth falls through a series of rings and funnels.",
+   "why_it_satisfies": "\"Will it fit?\" with soft materials.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "squelch, membrane creak, soft pop",
+   "cheapest_build": "Cloth with a pinned group animated through a collider ring (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "12.5",
+   "name": "Bubble wrap & membrane press",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A roller presses across bubble wrap or a sheet of domes, popping or inverting each in sequence.",
+   "why_it_satisfies": "Satisfying sequential pops (very well known) and rhythm.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "Soft pops with pitch variation (not loud).",
+   "cheapest_build": "Instanced bubbles with a shape-key collapse triggered by roller distance (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "12.6",
+   "name": "Knit & weave",
+   "family": 12,
+   "family_name": "Cloth, inflatables & membranes",
+   "category_key": "assembly",
+   "secondary_keys": [
+    "traditional"
+   ],
+   "mechanism": "Yarn is knitted or woven row by row into a pattern.",
+   "why_it_satisfies": "Textile craft; rhythmic stitches; pattern emergence.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "window + bounce card",
+   "foley": "squelch, membrane creak, soft pop",
+   "cheapest_build": "GN: knit stitch curve instanced on a grid, revealed row by row with a moving yarn feed (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2 (fibre shading).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "13.1",
+   "name": "Escape the rings",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "adaptation",
+   "secondary_keys": [
+    "hybrid"
+   ],
+   "mechanism": "A ball bounces inside concentric rotating rings, each with a gap; when it passes a gap the ring shatters or dissolves; the ball works outward.",
+   "why_it_satisfies": "Clear goal, near-misses, escalating progress; each ring break is a payoff.",
+   "beat_map_seconds": "20 s",
+   "beat_map": [
+    "Ball already moving; ring breaks every 1–2 s, accelerating; last ring at ~18 s; ball rolls off the board."
+   ],
+   "look_materials": "Rings as polished brass hoops on a slate table, glass ball, ring breaks as clean fracture into pieces that slide away; top-down 45° locked camera.",
+   "named_light": "blind-slat sun",
+   "foley": "Bounce notes walking up a scale; ring break chime.",
+   "cheapest_build": "2D sim in Python (reflection off circles, gap test by angle), then instance. Break: pre-fractured ring pieces released with keyed velocities (T1).",
+   "loop": "Rings re-assemble inward from the edges, ball returns to centre.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "T1.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    17,
+    60,
+    61,
+    86
+   ],
+   "derived_fields": []
+  },
+  {
+   "format_id": "13.2",
+   "name": "The growing ball",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "adaptation",
+   "secondary_keys": [],
+   "mechanism": "A ball inside a circle grows a little with each bounce until it fills the container.",
+   "why_it_satisfies": "Inevitable progress; tension as space runs out; final fill.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Soap-bubble or jelly sphere growing inside a glass dome; or a clay ball accreting layers on each impact (texture shows layers).",
+   "named_light": "single spotlight",
+   "foley": "tonal hits, soft contact",
+   "cheapest_build": "2D sim with radius increment per collision (T1).",
+   "loop": "Final fill pops softly; tiny ball reappears at centre.",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "2D sim with radius increment per collision (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    34,
+    51
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "13.3",
+   "name": "Marble race with eliminations",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "hybrid",
+   "secondary_keys": [],
+   "mechanism": "Coloured marbles race down a course with obstacles; the last one each lap is eliminated; one winner.",
+   "why_it_satisfies": "Picking a favourite (parasocial investment), suspense, comments — a known engagement driver.",
+   "beat_map_seconds": "30–45 s",
+   "beat_map": [
+    "8 marbles; elimination every ~4 s; final duel; winner in a cup."
+   ],
+   "look_materials": "Crafted wooden/brass course; marbles distinguishable by material and colour, not names of real teams or countries' flags (avoid political/licensing issues).",
+   "named_light": "single spotlight",
+   "foley": "tonal hits, soft contact",
+   "cheapest_build": "Rigid body sim with seeded variation; pick a seed whose outcome is dramatic (close finish). Re-simulate until a seed gives a good race — cheap at low res.",
+   "loop": "Winner returns to the start gate, others re-enter (looping is hard; acceptable to end on winner + reset lift).",
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "T1–T2.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "13.4",
+   "name": "Which colour wins (territory battle)",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "adaptation",
+   "secondary_keys": [
+    "hybrid"
+   ],
+   "mechanism": "Balls of different colours bounce around a grid, painting tiles; colours fight for territory; counts tick.",
+   "why_it_satisfies": "Competition, picking a side, changing leader.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Tiles as physical flip-tiles (two-sided wooden tiles that flip and click) — a premium physical rendition of a 2D genre.",
+   "named_light": "single spotlight",
+   "foley": "Each flip a wooden click; leader change a chime.",
+   "cheapest_build": "2D sim; tile flips as keyed rotations triggered by events (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "2D sim; tile flips as keyed rotations triggered by events (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "13.5",
+   "name": "Bounce count / every ball hits the dot",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "adaptation",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "Many balls launched with slightly different angles; the question is whether they all hit a target or how many bounces before something happens.",
+   "why_it_satisfies": "Prediction and mathematical surprise.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "single spotlight",
+   "foley": "tonal hits, soft contact",
+   "cheapest_build": "Compute trajectories analytically (billiards in a circle are elegant); render as steel bearings on a glass board.",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "Compute trajectories analytically (billiards in a circle are elegant); render as steel bearings on a glass board.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    51,
+    73,
+    83,
+    90
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley",
+    "cost_tier"
+   ]
+  },
+  {
+   "format_id": "13.6",
+   "name": "Spiral & maze escape",
+   "family": 13,
+   "family_name": "Ball simulations, races & 2D-physics shorts in 3D",
+   "category_key": "adaptation",
+   "secondary_keys": [
+    "precision"
+   ],
+   "mechanism": "A ball navigates a rotating spiral or maze, which rotates under gravity, guiding it to the exit.",
+   "why_it_satisfies": "Navigation progress; near-misses.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Labyrinth tilt-maze in walnut with brass edges and a steel ball (crafted toy aesthetic).",
+   "named_light": "single spotlight",
+   "foley": "tonal hits, soft contact",
+   "cheapest_build": "Keyframed tilt + rigid body ball, or analytic path (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "Keyframed tilt + rigid body ball, or analytic path (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    62,
+    74
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "14.1",
+   "name": "Glass & crystal shatter",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A glass sphere, pane or sculpture breaks into shards in slow motion.",
+   "why_it_satisfies": "Sparkle and tension release.",
+   "beat_map_seconds": "10 s",
+   "beat_map": [
+    "Impact at 0.3 s; slow-mo shatter 0.3–4 s; shards settle 4–6 s; reverse reassembly (magnetic snap) 6–10 s."
+   ],
+   "look_materials": "Rim and backlight to make edges glow; dark background; caustics off, fake sparkle with small emissive highlights only where physically plausible.",
+   "named_light": "rim + backlight",
+   "foley": "Soft crystalline crack (filtered, not piercing), tinkling cascade.",
+   "cheapest_build": "Pre-fracture; rigid bodies; reverse uses the same cache played backward with eased timing (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "Pre-fracture; rigid bodies; reverse uses the same cache played backward with eased timing (T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    20
+   ],
+   "derived_fields": [
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "14.2",
+   "name": "Cell-fracture wall / tower",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A wall of blocks or a stone column is hit by a ball and collapses progressively.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "filtered crack/shatter with limited peaks and tinkle tail",
+   "cheapest_build": "Rigid bodies with breaking constraints; tune threshold so it collapses in stages (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "Rigid bodies with breaking constraints; tune threshold so it collapses in stages (T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    14,
+    47
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "14.3",
+   "name": "Shredder & grinder",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Objects fed into rotating blade shafts and reduced to ribbons or granules.",
+   "why_it_satisfies": "Inevitable processing; input/output comparison.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "filtered crack/shatter with limited peaks and tinkle tail",
+   "cheapest_build": "Keyed object descent with progressive boolean removal + ribbon curve emission (T1–T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1–T2",
+   "cost_note": "Keyed object descent with progressive boolean removal + ribbon curve emission (T1–T2).",
+   "pitfalls": "Easily reads as violent or wasteful; use materials like wax, foam, paper, clay, and present the output as useful (granules filling a jar forming a gradient).",
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "14.4",
+   "name": "Wrecking ball / pendulum impact",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A heavy pendulum ball swings into a stacked structure, scattering it.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "filtered crack/shatter with limited peaks and tinkle tail",
+   "cheapest_build": "Rigid bodies; structure as instanced blocks; settle with high friction (T2).",
+   "loop": "Structure rebuilds by reverse cache or a stacker arm (assembly crossover).",
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "Rigid bodies; structure as instanced blocks; settle with high friction (T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    8
+   ],
+   "derived_fields": [
+    "named_light",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "14.5",
+   "name": "Brittle sugar / caramel crack",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A torch-caramelised surface or sugar-glass sheet is tapped and cracks into a mosaic, revealing what's underneath.",
+   "why_it_satisfies": "Crack-tap ASMR; reveal.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "filtered crack/shatter with limited peaks and tinkle tail",
+   "cheapest_build": "Crack mask growing over the surface + displaced shards (T1).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T1",
+   "cost_note": "Crack mask growing over the surface + displaced shards (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "14.6",
+   "name": "Crumble to dust",
+   "family": 14,
+   "family_name": "Destruction & fracture",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "experimental"
+   ],
+   "mechanism": "A sculpted object crumbles from the top into fine dust and sand, which flows away to reveal a smaller object inside, or re-forms.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "rim + backlight",
+   "foley": "filtered crack/shatter with limited peaks and tinkle tail",
+   "cheapest_build": "GN: points sampled from volume, released by a moving threshold plane, simulated with simple gravity/collision in a Simulation Zone (T2).",
+   "loop": null,
+   "loop_method": "reverse-state",
+   "cost_tier": "T2",
+   "cost_note": "GN: points sampled from volume, released by a moving threshold plane, simulated with simple gravity/collision in a Simulation Zone (T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    50
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.1",
+   "name": "CNC milling",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "An end mill carves a block of wood, brass or wax along a toolpath; chips spray; a relief appears.",
+   "why_it_satisfies": "Precise path, visible progress, final reveal when chips are blown off.",
+   "beat_map_seconds": "15 s",
+   "beat_map": [
+    "Tool cutting at frame 1; roughing pass reveals form 0–6 s; finishing pass smooths 6–11 s; air blast clears chips 11–12.5 s; part flips (loop)."
+   ],
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "Motor whine is harsh — replace with a softer cutting texture and chip patter; stepper ticks.",
+   "cheapest_build": "Height-field relief revealed by a time-mask following the tool's path (T1); chips as particles emitted at tool tip.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "Height-field relief revealed by a time-mask following the tool's path (T1); chips as particles emitted at tool tip.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "15.2",
+   "name": "Laser engraving",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "traditional",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A laser head traces a pattern on wood or leather, leaving a darkened, smoking line; a guilloché or mandala emerges.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "Curve reveal mapped to a burn texture (displacement + darkening) + small smoke volume (T1–T2).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1–T2",
+   "cost_note": "Curve reveal mapped to a burn texture (displacement + darkening) + small smoke volume (T1–T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.3",
+   "name": "3D-print layers",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "assembly",
+   "secondary_keys": [
+    "traditional"
+   ],
+   "mechanism": "A nozzle lays filament layer by layer; an object grows; infill patterns visible.",
+   "why_it_satisfies": "Layered growth; seeing internal structure.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "Stack of slice curves revealed sequentially (T1). Finish with the print popping off a flex plate.",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "Stack of slice curves revealed sequentially (T1). Finish with the print popping off a flex plate.",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.4",
+   "name": "Glass blowing",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A molten gather on a blowpipe is turned, blown and shaped with tools into a vessel.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": "Emissive orange core cooling to clear glass; dark studio.",
+   "named_light": "single spotlight",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "Lathe profile animation + emission driven by temperature attribute (T1–T2).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1–T2",
+   "cost_note": "Lathe profile animation + emission driven by temperature attribute (T1–T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.5",
+   "name": "Forging",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "A glowing bar is hammered by a power hammer, drawn out, twisted into a Damascus-like pattern, quenched.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "Hammer strikes are loud — use muffled, deep thuds and a quench hiss kept short.",
+   "cheapest_build": "Shape keys per hammer blow; emission cooling over time; twist via Simple Deform (T1).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "Shape keys per hammer blow; emission cooling over time; twist via Simple Deform (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method"
+   ]
+  },
+  {
+   "format_id": "15.6",
+   "name": "Candle dipping & wax layering",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "traditional",
+   "secondary_keys": [],
+   "mechanism": "Wicks dipped repeatedly in coloured wax, building layers; cut to reveal rings.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "Shell offsets growing per dip (Solidify with animated thickness) (T1).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "Shell offsets growing per dip (Solidify with animated thickness) (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.7",
+   "name": "Wrapping / labelling machine",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "assembly",
+   "secondary_keys": [],
+   "mechanism": "Objects on a conveyor are wrapped in paper or film by folding arms, sealed and stamped.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "Cloth-free: folds as shape keys on paper mesh; arms keyed (T1).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1",
+   "cost_note": "Cloth-free: folds as shape keys on paper mesh; arms keyed (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "15.8",
+   "name": "Knitting / weaving loom machine",
+   "family": 15,
+   "family_name": "Machine ASMR & craft processes",
+   "category_key": "assembly",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A mechanical loom shuttle passes back and forth, the heddles lift, fabric grows with a pattern.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "softbox + shaped strip",
+   "foley": "stepper ticks, soft thuds (never motor whine)",
+   "cheapest_build": "See 12.6; add mechanical loom rig (T1–T2).",
+   "loop": null,
+   "loop_method": "conveyor / modulo",
+   "cost_tier": "T1–T2",
+   "cost_note": "See 12.6; add mechanical loom rig (T1–T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "16.1",
+   "name": "Stop at the time",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "precision",
+   "secondary_keys": [],
+   "mechanism": "A mechanical timer counts; the viewer tries to pause exactly at a target (e.g. 7.80 s); something visual happens at that frame (a part seats).",
+   "why_it_satisfies": "Skill challenge; replays to try again; comments with results.",
+   "beat_map_seconds": null,
+   "beat_map": [
+    "Target stated physically at frame 1 (engraved plate \"STOP AT 7.80\"); counting display; distractions (parts arriving) every second; the exact target frame has a unique state (light flash, perfect alignment)."
+   ],
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": "Counter digits as rotating wheels driven by frame (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "Counter digits as rotating wheels driven by frame (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "16.2",
+   "name": "Pause to align",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "precision",
+   "secondary_keys": [],
+   "mechanism": "Rotating rings, bars or lenses align for exactly one frame; viewer pauses to catch it.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": "Rotations with a single common alignment frame; mark GOOD zone physically (inlaid target) (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "Rotations with a single common alignment frame; mark GOOD zone physically (inlaid target) (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    61
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "16.3",
+   "name": "Count the items",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "hybrid",
+   "secondary_keys": [],
+   "mechanism": "Objects drop into a jar quickly; the viewer counts; the answer is revealed engraved on the lid at the end.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": "Rigid body drops with seeded counts (T1–T2).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1–T2",
+   "cost_note": "Rigid body drops with seeded counts (T1–T2).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [
+    21,
+    27
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "16.4",
+   "name": "Odd one out",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "hybrid",
+   "secondary_keys": [
+    "hypnotic"
+   ],
+   "mechanism": "A field of identical objects in motion where one behaves slightly differently (one pendulum out of phase, one gear with a different tooth count).",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": null,
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": null,
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley",
+    "cost_tier"
+   ]
+  },
+  {
+   "format_id": "16.5",
+   "name": "Build the object (timed assembly)",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "assembly",
+   "secondary_keys": [],
+   "mechanism": "Parts descend and assemble into a crafted object (espresso brewer, watch, kinetic sculpture) against a timer; the final part seats at the target time.",
+   "why_it_satisfies": "Assembly completion + challenge second payoff.",
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": "Exploded-view reverse animation: model the assembly, explode positions, animate back with staggered timing (T1).",
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": "Exploded-view reverse animation: model the assembly, explode positions, animate back with staggered timing (T1).",
+   "pitfalls": null,
+   "twists": null,
+   "user_history": null,
+   "atlas_ids": [],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley"
+   ]
+  },
+  {
+   "format_id": "16.6",
+   "name": "Predict the winner",
+   "family": 16,
+   "family_name": "Interactive challenges & assembly",
+   "category_key": "hybrid",
+   "secondary_keys": [],
+   "mechanism": "Several mechanisms race (a viscosity race, marble race, rotating gear trains); viewers commit to a guess.",
+   "why_it_satisfies": null,
+   "beat_map_seconds": null,
+   "beat_map": null,
+   "look_materials": null,
+   "named_light": "gallery spot",
+   "foley": "seat clicks, soft confirmation chime",
+   "cheapest_build": null,
+   "loop": null,
+   "loop_method": "cyclic math",
+   "cost_tier": "T1",
+   "cost_note": null,
+   "pitfalls": null,
+   "twists": null,
+   "user_history": "See 8.2, 13.3",
+   "atlas_ids": [
+    12,
+    90
+   ],
+   "derived_fields": [
+    "named_light",
+    "loop_method",
+    "foley",
+    "cost_tier"
+   ]
+  }
+ ]
+}

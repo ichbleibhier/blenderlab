@@ -1,0 +1,17 @@
+[
+ {"name": "EMBOSS-ROSETTE: steel stamp presses four guilloche rosettes into stoneware, roller heals it", "format_id": "2.1",
+  "scores": {"tactile_empathy": 5, "hook_1s": 5, "beats_per_second": 4, "payoff_phone": 5, "loop_quality": 4, "contrast": 4, "material_richness": 5, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "Clay pressing is the user's most-liked mechanic (Honeycomb look, STRATA-01 8/10); the heal roller is a reverse-state reset with its own sound; heightfield emboss is a T1 satlib builder."},
+ {"name": "RING-NEST: brass rings spin-settle on a spindle completing an engraved image", "format_id": "5.6",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 4, "payoff_phone": 4, "loop_quality": 4, "contrast": 4, "material_richness": 5, "originality": 4, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Cheap and photoreal, but the payoff (engraving lines up) is small at phone size."},
+ {"name": "AIR-PISTON: precision steel piston sinks on an air cushion, cylinder flips", "format_id": "5.4",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 3, "loop_quality": 5, "contrast": 4, "material_richness": 5, "originality": 3, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Perfect loop, but slow single action: VORTEX-01 taught that photoreal + slow/unclear payoff is 'boring'."},
+ {"name": "POLY-ARMS: twelve brass arms with periods n+20 realign and chime at a light line", "format_id": "9.3",
+  "scores": {"tactile_empathy": 2, "hook_1s": 3, "beats_per_second": 5, "payoff_phone": 4, "loop_quality": 5, "contrast": 4, "material_richness": 5, "originality": 4, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Great rhythm and loop, but nothing to feel: tactile empathy 2 rejects it."},
+ {"name": "PENDULUM-WAVE: 18 steel balls on slate", "format_id": "10.1",
+  "scores": {"tactile_empathy": 2, "hook_1s": 4, "beats_per_second": 4, "payoff_phone": 3, "loop_quality": 5, "contrast": 4, "material_richness": 4, "originality": 2, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Well-known physics demo; low originality and nothing tactile."}
+]

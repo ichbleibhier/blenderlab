@@ -1,0 +1,15 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "wet_press",   "label": "STAMP already pressing rosette A"},
+ {"frame": 22,  "role": "beat",   "phase": "main",   "sound": "suction_pop", "label": "lift A: suction release, imprint A revealed"},
+ {"frame": 42,  "role": "beat",   "phase": "main",   "sound": "wet_press",   "label": "press B"},
+ {"frame": 62,  "role": "beat",   "phase": "main",   "sound": "suction_pop", "label": "lift B"},
+ {"frame": 82,  "role": "beat",   "phase": "main",   "sound": "wet_press",   "label": "press C (deeper, slower: escalation)"},
+ {"frame": 104, "role": "beat",   "phase": "main",   "sound": "suction_pop", "label": "lift C"},
+ {"frame": 124, "role": "beat",   "phase": "main",   "sound": "wet_press",   "label": "press D"},
+ {"frame": 146, "role": "beat",   "phase": "main",   "sound": "suction_pop", "label": "lift D"},
+ {"frame": 166, "role": "beat",   "phase": "brand",  "sound": "brass_tick",  "label": "MARK punch: satisfy.exe maker's mark"},
+ {"frame": 188, "role": "payoff", "phase": "payoff", "sound": "felt_thock",  "label": "STAMP rises out of frame; full 2x2 rosette tile revealed in raking light", "hold_frames": 45},
+ {"frame": 233, "role": "reset",  "phase": "reset",  "sound": "wet_roll",    "label": "ROLLER enters and heals the clay"},
+ {"frame": 262, "role": "beat",   "phase": "reset",  "sound": "wet_roll",    "label": "ROLLER mid-pass: half flat, half patterned"},
+ {"frame": 286, "role": "beat",   "phase": "reset",  "sound": "soft_click",  "label": "ROLLER parks; STAMP descends into frame toward A"}
+]

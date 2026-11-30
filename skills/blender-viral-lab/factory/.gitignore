@@ -1,0 +1,8 @@
+work/
+output/
+.assets_cache/
+STOP
+factory.log
+__pycache__/
+*.blend1
+lookdev/

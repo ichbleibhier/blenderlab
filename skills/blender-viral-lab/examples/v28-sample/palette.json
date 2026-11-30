@@ -1,0 +1,21 @@
+{
+ "hero": "#B07A55",
+ "background": "#1F5A63",
+ "hue_relation": "complementary",
+ "hue_angle_deg": 154.3,
+ "luminance_ratio": 2.13,
+ "chroma": {
+  "hero": 0.085,
+  "background": 0.061
+ },
+ "carried_by": "hue",
+ "ok": true,
+ "requirement": "hue-carried contrast: add a rim/edge light to separate the silhouette",
+ "accent": {
+  "hex": "#C9A45C",
+  "ratio_vs_background": 3.31,
+  "hue_vs_hero_deg": 27.8
+ },
+ "line": "PALETTE CHECK: hero #B07A55 vs background #1F5A63: complementary (154°), luminance 2.13:1, chroma 0.085/0.061 → PASS (hue-carried)",
+ "verdict": "PASS"
+}

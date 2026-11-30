@@ -1,0 +1,46 @@
+{
+ "press_start": [
+  "press",
+  -9
+ ],
+ "press_roll": [
+  "press",
+  -16
+ ],
+ "row_release": [
+  "pop",
+  -9
+ ],
+ "cartouche_press": [
+  "press",
+  -8
+ ],
+ "settle_click": [
+  "click",
+  -14
+ ],
+ "lift_glide": [
+  "glide",
+  -15
+ ],
+ "wire_contact": [
+  "wire_pluck",
+  -13
+ ],
+ "wire_slice": [
+  "wire_slice",
+  -14
+ ],
+ "cut_complete": [
+  "thud",
+  -14
+ ],
+ "slab_slide": [
+  "glide",
+  -11
+ ],
+ "slide_stop": [
+  "thud",
+  -10
+ ]
+}
