@@ -10,14 +10,30 @@ import sys, os, json, time, secrets, webbrowser, subprocess, pathlib, urllib.par
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import postlib as P
 
+import re as _re
+def clean(s):
+    return _re.sub(r'[\x00-\x1f\x7f\s]+', '', s or '')
+
+def ask(q, optional=True):
+    """Read a pasted value. Ignores stray line breaks / control characters; an empty answer asks once more
+    before skipping, so a paste that starts with a newline can't silently skip the step."""
+    v = clean(input(q))
+    if not v and optional:
+        v = clean(input('   (nothing received: paste again, or press Enter to skip this step): '))
+    return v
+
 def yes(q):
-    return input(q + ' [y/n]: ').strip().lower().startswith('y')
+    while True:
+        v = clean(input(q + ' [y/n]: ')).lower()
+        if v in ('y', 'yes'): return True
+        if v in ('n', 'no', ''): return False
+        print('   please type y or n')
 
 def step_github():
     print('\n1) GitHub token for the phone review site')
     print('   github.com -> Settings -> Developer settings -> Fine-grained tokens -> Generate new token')
     print('   Repository access: Only select repositories -> blenderlab.  Permissions: Contents = Read and write.')
-    tok = input('   Paste token (Enter to skip): ').strip()
+    tok = ask('   Paste token (Enter to skip): ')
     if not tok: return
     st, r, _ = P.http('GET', 'https://api.github.com/repos/ichbleibhier/blenderlab', headers={'Authorization': f'Bearer {tok}'})
     if st != 200 or not r.get('permissions', {}).get('push', False):
@@ -41,7 +57,7 @@ def step_youtube():
     print('   b) APIs & Services -> Library -> enable "YouTube Data API v3"')
     print('   c) OAuth consent screen -> External -> add yourself as a Test user')
     print('   d) Credentials -> Create credentials -> OAuth client ID -> Desktop app -> Download JSON')
-    path = input('   Path to the downloaded JSON (Enter to skip): ').strip().strip('"')
+    path = input('   Path to the downloaded JSON (Enter to skip): ').strip().strip('"').strip()
     if not path: return
     shutil.copy(path, P.SECRETS / 'youtube_client_secret.json')
     c = P.yt_client()
@@ -81,9 +97,10 @@ def step_tiktok():
     print('   a) developers.tiktok.com -> Manage apps -> Connect an app (platform: Web)')
     print('   b) Add products: Login Kit + Content Posting API (enable "Upload")')
     print('   c) Redirect URI:  https://ichbleibhier.github.io/blenderlab/   Scopes: user.info.basic, video.upload, video.list')
-    key = input('   Client key (Enter to skip): ').strip()
+    key = ask('   Client key (Enter to skip): ')
     if not key: return
-    sec = input('   Client secret: ').strip()
+    sec = ask('   Client secret: ', optional=False)
+    while not sec: sec = ask('   Client secret (required): ', optional=False)
     redirect = 'https://ichbleibhier.github.io/blenderlab/'
     P.save_json(P.SECRETS / 'tiktok_client.json', {'client_key': key, 'client_secret': sec, 'redirect_uri': redirect})
     state = 'tiktok-' + secrets.token_hex(4)
@@ -92,6 +109,7 @@ def step_tiktok():
     print('   Opening TikTok sign-in. After you approve, your review site shows a code: copy it.')
     webbrowser.open(url)
     code = input('   Paste the code (or the whole address-bar URL): ').strip()
+    while not code.strip(): code = input('   Paste the code: ').strip()
     if code.startswith('http'):
         code = urllib.parse.parse_qs(urllib.parse.urlparse(code).query).get('code', [''])[0]
     code = urllib.parse.unquote(code)
@@ -115,7 +133,11 @@ def step_scheduler():
 
 if __name__ == '__main__':
     print('satisfy.exe posting setup. Press Enter to skip any step; re-run any time.')
-    for step in (step_github, step_ntfy, step_youtube, step_tiktok, step_scheduler):
+    steps = {'1': step_github, '2': step_ntfy, '3': step_youtube, '4': step_tiktok, '5': step_scheduler}
+    print('   1 GitHub token   2 Phone notifications   3 YouTube   4 TikTok   5 Background poster')
+    pick = clean(input('   Run which step? (Enter = all, or a number like 4): '))
+    chosen = [steps[c] for c in pick if c in steps] or list(steps.values())
+    for step in chosen:
         try: step()
         except KeyboardInterrupt: print('\n   skipped')
         except Exception as e: print(f'   step failed: {e}')
