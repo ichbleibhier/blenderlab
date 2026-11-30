@@ -197,3 +197,17 @@ def tt_recent_videos():
     st, r, _ = http('POST', 'https://open.tiktokapis.com/v2/video/list/?fields=id,title,create_time,view_count,like_count,share_count',
                     {'max_count': 20}, {'Authorization': f'Bearer {tokn}'})
     return (r.get('data') or {}).get('videos', [])
+
+
+def tt_status(publish_id):
+    """Ask TikTok what happened to an upload: PROCESSING_UPLOAD, SEND_TO_USER_INBOX (= success, check your TikTok inbox),
+    PUBLISH_COMPLETE or FAILED (+ fail_reason)."""
+    tokn = tt_token()
+    st, r, _ = http('POST', 'https://open.tiktokapis.com/v2/post/publish/status/fetch/', {'publish_id': publish_id},
+                    {'Authorization': f'Bearer {tokn}'})
+    return st, r
+
+def tt_user():
+    tokn = tt_token()
+    st, r, _ = http('GET', 'https://open.tiktokapis.com/v2/user/info/?fields=open_id,display_name', headers={'Authorization': f'Bearer {tokn}'})
+    return st, r

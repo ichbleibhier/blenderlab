@@ -54,7 +54,10 @@ def post_due(now=None):
     queue = approved()
     for platform, slots in sched['slots'].items():
         if platform == 'youtube' and not (P.SECRETS / 'youtube_token.json').exists() and not P.DRY: continue
-        if platform == 'tiktok' and not (P.SECRETS / 'tiktok_token.json').exists() and not P.DRY: continue
+        if platform == 'tiktok' and not (P.SECRETS / 'tiktok_token.json').exists() and not P.DRY:
+            if any(now.hour * 60 + now.minute >= hm(s['time']) for s in slots):
+                P.log('tiktok: NOT CONNECTED, skipping. Run SETUP_POSTING.bat and choose step 4.')
+            continue
         count_today = sum(1 for p in posts if p['platform'] == platform and p['date'] == today)
         for si, slot in enumerate(slots[: sched.get('posts_per_day', 2)]):
             use_trial = slot.get('trial') is not None and slot.get('alternate', False)
@@ -74,6 +77,17 @@ def post_due(now=None):
                 else:
                     vid = P.tt_inbox_upload(mp4)
                     note = 'sent to TikTok inbox: open TikTok, paste caption, post'
+                    if not P.DRY:
+                        import time as _t
+                        for _ in range(12):                 # up to ~1 min: report what TikTok did with it
+                            _t.sleep(5)
+                            st_, r_ = P.tt_status(vid)
+                            d_ = (r_ or {}).get('data') or {}
+                            stat = d_.get('status')
+                            if stat in ('SEND_TO_USER_INBOX', 'PUBLISH_COMPLETE', 'FAILED'): break
+                        note += f' | TikTok status: {stat or st_} {d_.get("fail_reason") or ""} {(r_ or {}).get("error", {}).get("message", "")}'.rstrip()
+                        if stat == 'FAILED':
+                            raise RuntimeError(f'TikTok processing failed: {d_.get("fail_reason")}')
                     (P.OUTPUT / job / 'tiktok_caption.txt').write_text(caption_for(job, 'tiktok')[1], encoding='utf-8')
                 row = {'platform': platform, 'id': job, 'video_id': vid, 'slot_index': si, 'slot_time': t_str,
                        'trial': use_trial, 'date': today, 'at': P.iso(now)}
