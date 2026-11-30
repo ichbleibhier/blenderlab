@@ -6,3 +6,6 @@ factory.log
 __pycache__/
 *.blend1
 lookdev/
+post/secrets/
+post/state/
+work/_site/

@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>satisfy.exe review</title>
+<meta name="theme-color" content="#0f1012">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Review">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<style>
+  :root { --bg:#0f1012; --card:#17181b; --line:#26282c; --text:#ecebe8; --muted:#8d8b86; --gold:#c9a45c; --ok:#5fb07a; --no:#d1645a; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--bg); color:var(--text); font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif; }
+  body { padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px); max-width:520px; margin:0 auto; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 0 8px; }
+  .brand { font-weight:600; letter-spacing:.02em; }
+  .brand span { color:var(--gold); }
+  .pill { font-size:13px; color:var(--muted); border:1px solid var(--line); border-radius:999px; padding:4px 10px; }
+  .iconbtn { background:none; border:0; color:var(--muted); font-size:22px; padding:6px; }
+  .video { position:relative; height:min(50vh, 118vw); aspect-ratio:9/16; max-width:100%; margin:0 auto; border-radius:18px; overflow:hidden; background:#000; }
+  video { width:100%; height:100%; object-fit:contain; display:block; background:#000; }
+  .sound { position:absolute; right:10px; bottom:10px; background:rgba(0,0,0,.55); color:#fff; border:0; border-radius:999px; padding:8px 12px; font-size:14px; }
+  h1 { font-size:17px; margin:10px 0 0; font-weight:600; }
+  .cap { color:var(--muted); font-size:13px; margin:0 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .rating { display:grid; grid-template-columns:repeat(10,1fr); gap:5px; margin:8px 0; }
+  .rating button { background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:10px; padding:9px 0; font-size:15px; }
+  .rating button.on { background:var(--gold); color:#111; border-color:var(--gold); font-weight:600; }
+  textarea { width:100%; background:var(--card); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:10px 12px; font:inherit; resize:none; height:44px; }
+  .actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+  .actions button { border:0; border-radius:14px; padding:16px; font-size:17px; font-weight:600; }
+  .reject { background:#2a1d1c; color:var(--no); }
+  .approve { background:var(--ok); color:#0d1a11; }
+  .skip { display:block; margin:10px auto 0; background:none; border:0; color:var(--muted); font-size:14px; }
+  .empty { text-align:center; color:var(--muted); padding:80px 10px; }
+  .empty b { color:var(--text); display:block; font-size:18px; margin-bottom:6px; }
+  .sheet { position:fixed; inset:0; background:rgba(0,0,0,.6); display:none; align-items:flex-end; }
+  .sheet.open { display:flex; }
+  .panel { background:var(--card); width:100%; max-width:520px; margin:0 auto; border-radius:18px 18px 0 0; padding:18px 16px calc(env(safe-area-inset-bottom) + 18px); }
+  .panel h2 { font-size:17px; margin:0 0 8px; }
+  .panel p { color:var(--muted); font-size:14px; margin:6px 0 12px; }
+  .panel input { width:100%; background:var(--bg); border:1px solid var(--line); color:var(--text); border-radius:12px; padding:12px; font:inherit; }
+  .panel .row { display:flex; gap:10px; margin-top:12px; }
+  .panel .row button { flex:1; border:0; border-radius:12px; padding:13px; font-weight:600; }
+  .primary { background:var(--gold); color:#111; }
+  .ghost { background:var(--line); color:var(--text); }
+
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:6px 0 4px; }
+  .tag { background:var(--card); border:1px solid var(--line); color:var(--muted); border-radius:999px; padding:7px 11px; font-size:13px; }
+  .tag.pos.on { background:#1c2a21; border-color:var(--ok); color:var(--ok); }
+  .tag.neg.on { background:#2a1d1c; border-color:var(--no); color:var(--no); }
+  .more { background:none; border:0; color:var(--gold); font-size:14px; padding:8px 0 2px; }
+  .dims { display:none; margin:4px 0 6px; }
+  .dims.open { display:block; }
+  .dim { display:grid; grid-template-columns:110px 1fr 28px; align-items:center; gap:10px; padding:5px 0; font-size:14px; color:var(--muted); }
+  .dim input { width:100%; accent-color:var(--gold); opacity:.3; }
+  .dim input.set { opacity:1; }
+  .dim output { text-align:right; color:var(--text); font-variant-numeric:tabular-nums; }
+  .label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:10px 0 2px; }
+  .toast { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 24px); transform:translateX(-50%); background:#26282c; color:var(--text); padding:10px 16px; border-radius:999px; font-size:14px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">satisfy<span>.exe</span></div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <span class="pill" id="count">…</span>
+    <button class="iconbtn" id="openSettings" aria-label="Settings">⚙︎</button>
+  </div>
+</header>
+<main id="main"><div class="empty"><b>Loading…</b></div></main>
+
+<div class="sheet" id="settings">
+  <div class="panel">
+    <h2>Connect</h2>
+    <p>Paste a GitHub fine-grained token with <b>Contents: Read and write</b> on <b>blenderlab</b> only. It stays on this phone.</p>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="row"><button class="ghost" id="closeSettings">Close</button><button class="primary" id="saveToken">Save</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER = 'ichbleibhier', REPO = 'blenderlab', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const $ = s => document.querySelector(s);
+const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
+let items = [], reviewed = new Set(), current = null, rating = null;
+const POS = ['Photoreal','Super satisfying','Love the materials','Great lighting','Great sound','Perfect loop','Want more like this'];
+const NEG = ['Looks CGI','Boring','Too dark','Too busy','Too slow','Too fast','Weird object','Bad sound','Loop jumps','Bad framing'];
+const DIMS = [['photoreal','Photoreal'],['satisfying','Satisfying'],['motion','Motion'],['hook','Hook (1st sec)'],['payoff','Payoff / ending'],
+              ['originality','Originality'],['lighting','Lighting'],['sound','Sound'],['loop','Loop smoothness']];
+let tags = new Set(), dims = {};
+
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+function headers(){ const t=store.get('gh_token'); const h={'Accept':'application/vnd.github+json'}; if(t) h.Authorization='Bearer '+t; return h; }
+function b64(str){ return btoa(unescape(encodeURIComponent(str))); }
+
+async function load(){
+  try {
+    const r = await fetch('previews/index.json?ts='+Date.now(), {cache:'no-store'});
+    items = r.ok ? await r.json() : [];
+  } catch(e){ items = []; }
+  try {
+    const r = await fetch(`${API}/contents/reviews?ref=${BRANCH}&ts=${Date.now()}`, {headers:headers(), cache:'no-store'});
+    if (r.ok) (await r.json()).forEach(f => reviewed.add(f.name.replace(/\.json$/,'')));
+  } catch(e){}
+  JSON.parse(store.get('local_reviewed')||'[]').forEach(id => reviewed.add(id));
+  render();
+}
+
+function pending(){ return items.filter(i => !reviewed.has(i.id)).sort((a,b)=> (b.created||'').localeCompare(a.created||'')); }
+
+function render(){
+  const list = pending();
+  $('#count').textContent = list.length ? `${list.length} to review` : 'all caught up';
+  if (!list.length){ $('#main').innerHTML = `<div class="empty"><b>All caught up</b>New videos appear here as soon as your PC finishes them.</div>`; return; }
+  current = list[0]; rating = null;
+  $('#main').innerHTML = `
+    <div class="video"><video id="v" src="${current.mp4}" poster="${current.poster||''}" playsinline autoplay muted loop></video>
+      <button class="sound" id="sound">🔇 Tap for sound</button></div>
+    <h1>${current.title||current.id}</h1>
+    <p class="cap">${current.id} · ${(current.caption||'')}</p>
+    <div class="label">Overall</div>
+    <div class="rating">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}">${n}</button>`).join('')}</div>
+    <div class="tags">${POS.map(x=>`<button class="tag pos" data-t="+${x}">${x}</button>`).join('')}${NEG.map(x=>`<button class="tag neg" data-t="-${x}">${x}</button>`).join('')}</div>
+    <button class="more" id="more">More detail ▸</button>
+    <div class="dims" id="dims">${DIMS.map(([k,l])=>`<div class="dim"><span>${l}</span><input type="range" min="1" max="10" step="1" value="5" data-k="${k}"><output id="o_${k}">–</output></div>`).join('')}</div>
+    <textarea id="note" placeholder="Note in your own words (optional)"></textarea>
+    <div class="actions"><button class="reject" id="rej">Reject</button><button class="approve" id="app">Approve</button></div>
+    <button class="skip" id="skip">Decide later</button>`;
+  const v = $('#v');
+  $('#sound').onclick = () => { v.muted = !v.muted; $('#sound').textContent = v.muted ? '🔇 Tap for sound' : '🔊 Sound on'; v.play(); };
+  document.querySelectorAll('.rating button').forEach(b => b.onclick = () => {
+    rating = +b.dataset.n; document.querySelectorAll('.rating button').forEach(x => x.classList.toggle('on', +x.dataset.n === rating)); });
+  tags = new Set(); dims = {};
+  document.querySelectorAll('.tag').forEach(b => b.onclick = () => { const k=b.dataset.t; tags.has(k)?tags.delete(k):tags.add(k); b.classList.toggle('on'); });
+  $('#more').onclick = () => { const d=$('#dims'); d.classList.toggle('open'); $('#more').textContent = d.classList.contains('open') ? 'Less detail ▾' : 'More detail ▸'; };
+  document.querySelectorAll('.dim input').forEach(inp => inp.oninput = () => { inp.classList.add('set'); dims[inp.dataset.k] = +inp.value; $('#o_'+inp.dataset.k).textContent = inp.value; });
+  $('#app').onclick = () => decide('approve');
+  $('#rej').onclick = () => decide('reject');
+  $('#skip').onclick = () => { items.push(items.splice(items.indexOf(current),1)[0]); current.created = '0'; render(); };
+}
+
+async function decide(decision){
+  if (!store.get('gh_token')){ openSettings(); toast('Connect GitHub first'); return; }
+  const row = { id: current.id, decision, overall: rating, rating,
+    dims: Object.keys(dims).length ? dims : null,
+    liked: [...tags].filter(x=>x[0]==='+').map(x=>x.slice(1)),
+    disliked: [...tags].filter(x=>x[0]==='-').map(x=>x.slice(1)),
+    note: ($('#note').value||'').trim() || null, at: new Date().toISOString(), via: 'phone', schema: 2 };
+  const path = `reviews/${current.id}.json`;
+  let sha;
+  try { const g = await fetch(`${API}/contents/${path}?ref=${BRANCH}`, {headers:headers()}); if (g.ok) sha = (await g.json()).sha; } catch(e){}
+  const body = { message: `review: ${current.id} ${decision}${rating?` ${rating}/10`:''}`, content: b64(JSON.stringify(row, null, 2)), branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`${API}/contents/${path}`, {method:'PUT', headers:{...headers(),'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok){ toast(r.status === 401 || r.status === 403 ? 'Token rejected: check its permissions' : 'Could not save, try again'); return; }
+  reviewed.add(current.id);
+  const loc = JSON.parse(store.get('local_reviewed')||'[]'); loc.push(current.id); store.set('local_reviewed', JSON.stringify(loc.slice(-300)));
+  toast(decision === 'approve' ? 'Approved, queued for posting' : 'Rejected');
+  render();
+}
+
+function openSettings(){ $('#token').value = store.get('gh_token')||''; $('#settings').classList.add('open'); }
+$('#openSettings').onclick = openSettings;
+$('#closeSettings').onclick = () => $('#settings').classList.remove('open');
+$('#saveToken').onclick = () => { store.set('gh_token', $('#token').value.trim()); $('#settings').classList.remove('open'); toast('Connected'); load(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+const qs = new URLSearchParams(location.search);
+if (qs.get('code') && (qs.get('state')||'').startsWith('tiktok')) {
+  document.querySelector('#main').innerHTML = `<div class="empty"><b>TikTok code</b>Copy this and paste it into the setup window on your PC.<br><br>
+    <textarea readonly style="height:90px">${qs.get('code')}</textarea><br><br><button class="primary" style="border:0;border-radius:12px;padding:12px 18px;font-weight:600"
+    onclick="navigator.clipboard.writeText('${qs.get('code').replace(/'/g,'')}');this.textContent='Copied'">Copy code</button></div>`;
+} else { load(); }
+</script>
+</body>
+</html>

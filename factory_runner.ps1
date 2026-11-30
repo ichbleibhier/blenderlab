@@ -57,6 +57,7 @@ function Render-Job($job) {
   # free disk: frames and caches are no longer needed once the MP4 exists (scene.blend is kept)
   Remove-Item -Recurse -Force $fdir, (Join-Path $work "cache") -ErrorAction SilentlyContinue
   Say "[$id] DONE -> $mp4"
+  try { & $Py (Join-Path $PSScriptRoot "post\publish.py") $id | ForEach-Object { Write-Host $_ } } catch { Say "[$id] phone publish skipped: $($_.Exception.Message)" }
 }
 
 while ($true) {

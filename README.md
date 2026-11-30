@@ -26,3 +26,14 @@ Expected time on an RTX 3060: about 14 s per frame, so roughly **75–85 min per
 ## Job contract (for new animations)
 `jobs/<ID>/build.py` (bpy, Blender 4.2–5.x, uses `tools/satlib.py`) · `sounds.json` · `job.json` (`frames`, `fps`, `caption`, `hashtags`).
 `build.py` must accept `-- --out <scene.blend> --assets <cache dir>` and write `events.json` next to the .blend. It must print `BUILD_OK`. No Python handlers or drivers: put deformation in point caches. Frame N+1 must equal frame 1.
+
+## Review on your phone + auto-posting (2x/day, YouTube Shorts + TikTok)
+1. **Enable the review site (once):** github.com/ichbleibhier/blenderlab -> Settings -> Pages -> Source: *Deploy from a branch* -> Branch **gh-pages** / root -> Save.
+2. **Recommended:** `winget install Gyan.FFmpeg` (fast phone previews; otherwise Blender is used).
+3. Double-click **`SETUP_POSTING.bat`**: GitHub token, optional phone notifications (ntfy), YouTube, TikTok, background poster. Every step can be skipped and re-run later.
+4. On your phone open **https://ichbleibhier.github.io/blenderlab/**, then Share -> *Add to Home Screen*. Tap the gear icon once and paste the same GitHub token.
+5. Every finished video appears there within minutes. Rate it (overall, tags, optional detail sliders, note) and **Approve** or **Reject**.
+6. Approved videos post at 2 daily slots (starting 12:15 and 19:30). Timing auto-tunes from your YouTube 72 h views (see `post/state/timing_log.jsonl`).
+   - YouTube: uploaded with the "altered/synthetic content" flag. Until Google audits your API project, uploads stay private (setup links the free audit form).
+   - TikTok: the video lands in your TikTok inbox as a draft. The caption is in `output/<ID>/tiktok_caption.txt`; paste it and post.
+`PUBLISH_TO_PHONE.bat` pushes any finished videos to the phone site manually. Secrets live only in `post/secrets/` (git-ignored).

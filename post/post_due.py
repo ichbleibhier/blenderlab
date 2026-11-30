@@ -1,0 +1,150 @@
+"""Posting scheduler. Windows Task Scheduler runs this every 15 minutes (set up by SETUP_POSTING.bat).
+
+Each run:
+ 1. git pull, then read reviews/*.json: every APPROVED video joins the queue (rejected ones never post).
+ 2. For each platform and each daily slot whose time has passed today and has no post yet, post the next queued video:
+       YouTube Shorts: full upload (title, description, hashtags, #Shorts, 'altered or synthetic content' flag).
+       TikTok: upload to your TikTok inbox as a draft; you open TikTok, paste the caption, Post.
+ 3. Collect view stats at ~24 h and ~72 h after each YouTube post (and recent TikTok stats when available).
+ 4. Smart timing: each slot alternates between its current time and a trial time 1 h away. Once both have 4 posts
+    with 72 h views, the better one is kept (>=15 % better, otherwise keep current) and a new trial starts on the other side.
+Never posts more than posts_per_day per platform per day. Every action is logged to post/state/posting.log.
+"""
+import sys, json, os, subprocess, pathlib, datetime, statistics
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import postlib as P
+
+def pull():
+    if P.DRY: return
+    subprocess.run(['git', '-C', str(P.ROOT), 'pull', '-q', '--ff-only', 'origin', 'main'], capture_output=True)
+
+def approved():
+    out = []
+    for f in sorted((P.ROOT / 'reviews').glob('*.json')):
+        try: r = json.loads(f.read_text(encoding='utf-8'))
+        except ValueError: continue
+        if r.get('decision') == 'approve' and (P.OUTPUT / r['id'] / f"{r['id']}.mp4").exists():
+            out.append(r)
+    out.sort(key=lambda r: r.get('at', ''))
+    return out
+
+def hm(s):
+    h, m = s.split(':'); return int(h) * 60 + int(m)
+
+def fmt(mins):
+    mins %= 1440; return f'{mins // 60:02d}:{mins % 60:02d}'
+
+def caption_for(job, platform):
+    meta_p = P.ROOT / 'jobs' / job / 'job.json'
+    meta = json.loads(meta_p.read_text()) if meta_p.exists() else {}
+    tags = meta.get('hashtags', ['#satisfying'])
+    title = (meta.get('caption') or meta.get('title') or job).strip()
+    disc = P.schedule().get('disclosure', '')
+    if platform == 'youtube':
+        return f'{title} #Shorts', f"{title}\n\n{' '.join(tags)} #Shorts\n\n{disc}", [t.lstrip('#') for t in tags] + ['Shorts']
+    return title, f"{title} {' '.join(tags)}\n{disc}", []
+
+def post_due(now=None):
+    now = now or P.now()
+    sched = P.schedule()
+    posts = P.read_jsonl(P.STATE / 'posts.jsonl')
+    today = now.date().isoformat()
+    done = {(p['platform'], p['slot_index'], p['date']) for p in posts}
+    posted_ids = {(p['platform'], p['id']) for p in posts}
+    queue = approved()
+    for platform, slots in sched['slots'].items():
+        if platform == 'youtube' and not (P.SECRETS / 'youtube_token.json').exists() and not P.DRY: continue
+        if platform == 'tiktok' and not (P.SECRETS / 'tiktok_token.json').exists() and not P.DRY: continue
+        count_today = sum(1 for p in posts if p['platform'] == platform and p['date'] == today)
+        for si, slot in enumerate(slots[: sched.get('posts_per_day', 2)]):
+            use_trial = slot.get('trial') is not None and slot.get('alternate', False)
+            t_str = slot['trial'] if use_trial else slot['time']
+            if (platform, si, today) in done or count_today >= sched.get('posts_per_day', 2): continue
+            if now.hour * 60 + now.minute < hm(t_str): continue
+            if now.hour * 60 + now.minute > hm(t_str) + 180: continue      # PC was off: don't dump late posts
+            nxt = next((r for r in queue if (platform, r['id']) not in posted_ids), None)
+            if not nxt:
+                P.log(f'{platform} slot {t_str}: queue empty (approve videos on your phone)'); continue
+            job = nxt['id']; mp4 = str(P.OUTPUT / job / f'{job}.mp4')
+            try:
+                if platform == 'youtube':
+                    title, desc, tags = caption_for(job, 'youtube')
+                    vid = P.yt_upload(mp4, title, desc, tags, sched.get('youtube_privacy', 'public'))
+                    note = 'uploaded'
+                else:
+                    vid = P.tt_inbox_upload(mp4)
+                    note = 'sent to TikTok inbox: open TikTok, paste caption, post'
+                    (P.OUTPUT / job / 'tiktok_caption.txt').write_text(caption_for(job, 'tiktok')[1], encoding='utf-8')
+                row = {'platform': platform, 'id': job, 'video_id': vid, 'slot_index': si, 'slot_time': t_str,
+                       'trial': use_trial, 'date': today, 'at': P.iso(now)}
+                P.append_jsonl(P.STATE / 'posts.jsonl', row); posts.append(row)
+                done.add((platform, si, today)); posted_ids.add((platform, job)); count_today += 1
+                slot['alternate'] = not slot.get('alternate', False) if slot.get('trial') is not None else False
+                P.save_json(P.STATE / 'schedule.json', sched)
+                P.log(f'{platform}: posted {job} at slot {t_str} ({note}) id={vid}')
+                if platform == 'tiktok' and (P.SECRETS / 'ntfy_topic.txt').exists():
+                    P.http('POST', f"https://ntfy.sh/{(P.SECRETS / 'ntfy_topic.txt').read_text().strip()}",
+                           f'{job} is in your TikTok inbox. Caption is in output/{job}/tiktok_caption.txt',
+                           {'Title': 'Ready to post on TikTok', 'Tags': 'iphone'})
+            except Exception as e:
+                P.log(f'{platform}: FAILED to post {job}: {e}')
+
+def collect_stats(now=None):
+    now = now or P.now()
+    posts = [p for p in P.read_jsonl(P.STATE / 'posts.jsonl') if p['platform'] == 'youtube' and p.get('video_id')]
+    have = {(s['video_id'], s['horizon']) for s in P.read_jsonl(P.STATE / 'stats.jsonl')}
+    want = []
+    for p in posts:
+        age_h = (now - datetime.datetime.fromisoformat(p['at'])).total_seconds() / 3600
+        for hz in (24, 72):
+            if age_h >= hz and (p['video_id'], hz) not in have:
+                want.append((p, hz, age_h))
+    if not want or P.DRY and not os.environ.get('POST_FAKE_STATS'): return
+    if os.environ.get('POST_FAKE_STATS'):
+        stats = {p['video_id']: {'views': int(json.loads(os.environ['POST_FAKE_STATS']).get(p['slot_time'], 100))} for p, _, _ in want}
+    else:
+        stats = P.yt_stats(sorted({p['video_id'] for p, _, _ in want}))
+    for p, hz, age_h in want:
+        s = stats.get(p['video_id'])
+        if s:
+            P.append_jsonl(P.STATE / 'stats.jsonl', {'platform': 'youtube', 'id': p['id'], 'video_id': p['video_id'], 'horizon': hz,
+                                                    'age_h': round(age_h, 1), 'slot_time': p['slot_time'], 'slot_index': p['slot_index'], **s,
+                                                    'observed_at': P.iso(now)})
+
+def optimize():
+    """Per slot: compare current vs trial time on 72 h YouTube views; adopt the winner; start a new trial."""
+    sched = P.schedule()
+    st72 = [s for s in P.read_jsonl(P.STATE / 'stats.jsonl') if s['horizon'] == 72]
+    changed = False
+    for si, slot in enumerate(sched['slots']['youtube']):
+        if slot.get('trial') is None:
+            slot['trial'] = fmt(hm(slot['time']) + 60); slot['alternate'] = False; changed = True
+            P.append_jsonl(P.STATE / 'timing_log.jsonl', {'at': P.iso(), 'slot': si, 'action': 'start_trial', 'current': slot['time'], 'trial': slot['trial']})
+            continue
+        cur = [s['views'] for s in st72 if s['slot_index'] == si and s['slot_time'] == slot['time']]
+        tri = [s['views'] for s in st72 if s['slot_index'] == si and s['slot_time'] == slot['trial']]
+        if len(cur) >= 4 and len(tri) >= 4:
+            mc, mt = statistics.median(cur[-6:]), statistics.median(tri[-6:])
+            winner = slot['trial'] if mt >= mc * 1.15 else slot['time']
+            d = 1 if hm(slot['trial']) > hm(slot['time']) else -1
+            # trial won: keep moving the same way; current won: probe the other side
+            new_trial = fmt(hm(winner) + 60 * d) if winner == slot['trial'] else fmt(hm(winner) - 60 * d)
+            P.append_jsonl(P.STATE / 'timing_log.jsonl', {'at': P.iso(), 'slot': si, 'action': 'decide', 'current': slot['time'], 'trial': slot['trial'],
+                                                        'median_current': mc, 'median_trial': mt, 'n': [len(cur), len(tri)], 'winner': winner, 'next_trial': new_trial})
+            P.log(f'smart timing: youtube slot {si + 1}: {slot["time"]} median {mc:.0f} vs {slot["trial"]} median {mt:.0f} -> keep {winner}, next test {new_trial}')
+            slot['time'], slot['trial'], slot['alternate'] = winner, new_trial, False
+            changed = True
+    # TikTok follows YouTube's learned times (its API gives no per-post timing control for drafts)
+    for si, slot in enumerate(sched['slots']['tiktok']):
+        yt = sched['slots']['youtube'][si] if si < len(sched['slots']['youtube']) else None
+        if yt and slot['time'] != yt['time']:
+            slot['time'] = yt['time']; changed = True
+    if changed: P.save_json(P.STATE / 'schedule.json', sched)
+
+if __name__ == '__main__':
+    pull()
+    post_due()
+    try:
+        collect_stats(); optimize()
+    except Exception as e:
+        P.log(f'stats/timing step failed (will retry next run): {e}')
