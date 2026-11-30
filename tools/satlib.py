@@ -9,9 +9,13 @@ Every job's build.py does:
 Units: metres in Blender. Keep all per-frame deformation in point caches (write_pc2 + add_mesh_cache) or
 keyframes: no Python handlers or drivers (renders must work headless with --factory-startup).
 """
-import bpy, bmesh, math, json, os, sys, struct, pathlib, hashlib, urllib.request
+import math, json, os, sys, struct, pathlib, hashlib, urllib.request
 import numpy as np
-from mathutils import Vector, Matrix
+try:
+    import bpy, bmesh
+    from mathutils import Vector, Matrix
+except ImportError:          # outside Blender: the pure-math T1 builders and loop helpers below stay usable (tests, planning)
+    bpy = bmesh = Vector = Matrix = None
 
 # ---------------- context ----------------
 class Ctx:
@@ -505,3 +509,286 @@ def photo_set(c, bench_asset='oak_wood_planks', backdrop_asset='beige_wall_001',
     return bench, wall
 
 PHOTO_CAMERA = dict(lens=75, fstop=6.3)      # photographic defaults: mild telephoto, real depth of field
+
+
+# =====================================================================================================
+# V28: the five remaining named lighting rigs (atlas §20.1). blind-slat sun = rig_blind_sun, single spotlight = rig_theatre_spot.
+# Energies are Cycles watts for a subject ~0.2-0.3 m across at ~0.3-0.6 m from the lights; start here, then expose for the hero.
+# =====================================================================================================
+def _spot(name, energy, loc, target, cone_deg, blend=0.3, radius=0.02, color=(1, 1, 1)):
+    d = bpy.data.lights.new(name, 'SPOT'); d.energy = energy; d.spot_size = math.radians(cone_deg)
+    d.spot_blend = blend; d.shadow_soft_size = radius; d.color = color
+    o = link(name, d); o.location = loc
+    o.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler()
+    return o
+
+def kelvin(k):
+    """Approximate linear RGB tint for a colour temperature (1000-12000 K), normalised to max 1."""
+    t = k / 100.0
+    r = 255 if t <= 66 else 329.698727446 * (t - 60) ** -0.1332047592
+    g = 99.4708025861 * math.log(t) - 161.1195681661 if t <= 66 else 288.1221695283 * (t - 60) ** -0.0755148492
+    b = 255 if t >= 66 else (0 if t <= 19 else 138.5177312231 * math.log(t - 10) - 305.0447927307)
+    rgb = [max(0.0, min(255.0, v)) / 255.0 for v in (r, g, b)]
+    lin = [(v / 12.92) if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in rgb]
+    m = max(lin); return tuple(v / m for v in lin)
+
+def rig_leaf_dapple(c, azim_deg=135, elev_deg=35, sun_energy=9.0, leaves=90, gobo_dist=0.35, gobo_size=0.55, seed=7,
+                    fill=0.5, exposure=-0.4, target=(0, 0, 0), sway_cycles=0, sway_deg=1.5):
+    """Sun (angle 0.6 deg, 5000 K) through an out-of-shot plane of leaf cut-outs: organic dapple on the set.
+    sway_cycles must be an INTEGER number of full sways per loop (0 = still) or the loop breaks."""
+    c.scene.view_settings.exposure = exposure
+    world((0.010, 0.011, 0.012))
+    elev, azim = math.radians(elev_deg), math.radians(azim_deg)
+    d = Vector((math.cos(elev) * math.cos(azim), math.cos(elev) * math.sin(azim), math.sin(elev))).normalized()
+    sd = bpy.data.lights.new('Key_Sun_Dapple', 'SUN'); sd.energy = sun_energy; sd.angle = math.radians(0.6); sd.color = kelvin(5000)
+    sun = link('Key_Sun_Dapple', sd); sun.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
+    leaf_m = mat_simple('Shadow_Leaf', '#20261A', 0.6)
+    gobo = empty('Leaf_Gobo'); gobo.location = Vector(target) + d * gobo_dist
+    gobo.rotation_euler = d.to_track_quat('Z', 'Y').to_euler()
+    import random; rnd = random.Random(seed)
+    for i in range(leaves):
+        lw, ll = rnd.uniform(0.018, 0.032), rnd.uniform(0.04, 0.07)
+        lf = box(f'Shadow_Leaf_{i}', ll, lw, 0.0008, leaf_m)
+        lf.parent = gobo; lf.location = (rnd.uniform(-1, 1) * gobo_size / 2, rnd.uniform(-1, 1) * gobo_size / 2, rnd.uniform(-0.02, 0.02))
+        lf.rotation_euler = (0, 0, rnd.uniform(0, math.pi)); lf.visible_camera = False; lf.visible_glossy = False
+    if sway_cycles:
+        bake_transform(gobo, lambda f: (None, (gobo.rotation_euler[0], gobo.rotation_euler[1],
+                       gobo.rotation_euler[2] + math.radians(sway_deg) * math.sin(2 * math.pi * sway_cycles * (f - 1) / c.frames)), None),
+                       1, c.frames + 1)
+    _area('Fill_Sky', fill, 0.8, kelvin(7500), (-0.3, -0.5, 0.5), target, size_y=0.5)
+    return sun
+
+def rig_softbox_strip(c, key_energy=28.0, key_size=(0.6, 0.45), key_loc=(-0.35, -0.25, 0.45), strip_energy=25.0,
+                      strip_size=(0.5, 0.035), strip_loc=(0.25, -0.30, 0.30), kelvin_key=5600, exposure=-0.3, target=(0, 0, 0)):
+    """Large soft key + a thin rectangular area light placed where mirror steel / liquid metal REFLECTS it toward camera.
+    The strip must be visible in reflections (check a still); otherwise the metal reads flat."""
+    c.scene.view_settings.exposure = exposure
+    world((0.006, 0.006, 0.007))
+    k = _area('Key_Softbox', key_energy, key_size[0], kelvin(kelvin_key), key_loc, target, size_y=key_size[1])
+    s = _area('Strip_Reflection', strip_energy, strip_size[0], kelvin(6500), strip_loc, target, size_y=strip_size[1])
+    try: s.visible_glossy = True
+    except Exception: pass
+    _area('Fill_Neg', 0.0, 0.1, (1, 1, 1), (0.4, 0.4, 0.3), target)
+    return k
+
+def rig_window_bounce(c, window_energy=55.0, window_size=(0.7, 0.9), window_loc=(-0.55, 0.10, 0.45), mullions=True,
+                      bounce_size=(0.35, 0.45), kelvin_key=5200, exposure=-0.35, target=(0, 0, 0)):
+    """Window light: big area light behind a window-frame gobo (cross mullions), white bounce card opposite.
+    Keep key:fill about 3:1 (measure on the hero) so it never looks clinical."""
+    c.scene.view_settings.exposure = exposure
+    world((0.010, 0.010, 0.011))
+    k = _area('Key_Window', window_energy, window_size[0], kelvin(kelvin_key), window_loc, target, size_y=window_size[1])
+    if mullions:
+        frame_m = mat_simple('Shadow_Mullion', '#151515', 0.6)
+        mid = Vector(window_loc) * 0.55 + Vector(target) * 0.45
+        rot = (Vector(target) - Vector(window_loc)).to_track_quat('-Z', 'Y').to_euler()
+        for i, (sx, sy) in enumerate(((0.025, window_size[1]), (window_size[0], 0.025))):
+            m = box(f'Shadow_Mullion_{i}', sx, sy, 0.004, frame_m); m.location = mid; m.rotation_euler = rot
+            m.visible_camera = False; m.visible_glossy = False
+    card = box('Bounce_Card', bounce_size[0], 0.004, bounce_size[1], mat_simple('Bounce_White', '#EDEAE4', 0.9))
+    card.location = (-window_loc[0] * 0.6, -window_loc[1] * 0.6 - 0.05, 0.12)
+    card.rotation_euler = (0, 0, math.atan2(window_loc[1], window_loc[0])); card.visible_camera = False
+    return k
+
+def rig_gallery_spot(c, energy=45.0, cone_deg=24, elev_deg=55, spread_deg=70, kelvin_key=3500, exposure=-0.3,
+                     target=(0, 0, 0), dist=0.65, plinth_hot_guard=True):
+    """Two narrow spots crossing on the subject from high left and high right (museum look) + faint far bounce.
+    Watch for hot spots on polished tops: raise roughness locally or lower one spot by 30%."""
+    c.scene.view_settings.exposure = exposure
+    world((0.004, 0.004, 0.0045))
+    out = []
+    for side in (-1, 1):
+        az = math.radians(-90 + side * spread_deg / 2); el = math.radians(elev_deg)
+        loc = Vector(target) + dist * Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az) + 0.15, math.sin(el)))
+        out.append(_spot(f'Gallery_Spot_{"L" if side < 0 else "R"}', energy * (0.7 if (plinth_hot_guard and side > 0) else 1.0),
+                         loc, target, cone_deg, 0.25, 0.015, kelvin(kelvin_key)))
+    _area('Far_Bounce', 0.4, 1.0, kelvin(4500), (0, 0.9, 0.4), target)
+    return out
+
+def rig_rim_backlight(c, rim_energy=35.0, rim_size=0.18, spread_deg=110, rim_elev_deg=20, fill_energy=1.2,
+                      kelvin_rim=3800, exposure=-0.2, target=(0, 0, 0), dist=0.45):
+    """Two strong rims behind the subject (glass, honey, chains) + a weak frontal fill so the silhouette keeps detail."""
+    c.scene.view_settings.exposure = exposure
+    world((0.003, 0.003, 0.0035))
+    out = []
+    for side in (-1, 1):
+        az = math.radians(90 + side * spread_deg / 2); el = math.radians(rim_elev_deg)
+        loc = Vector(target) + dist * Vector((math.cos(el) * math.cos(az), math.cos(el) * math.sin(az), math.sin(el)))
+        out.append(_area(f'Rim_{"L" if side < 0 else "R"}', rim_energy, rim_size, kelvin(kelvin_rim), tuple(loc), target))
+    _area('Fill_Front_Weak', fill_energy, 0.5, kelvin(5500), (0.05, -0.55, 0.30), target, size_y=0.3)
+    return out
+
+RIGS = {'blind-slat sun': 'rig_blind_sun', 'single spotlight': 'rig_theatre_spot', 'leaf dapple': 'rig_leaf_dapple',
+        'softbox + shaped strip': 'rig_softbox_strip', 'window + bounce card': 'rig_window_bounce',
+        'gallery spot': 'rig_gallery_spot', 'rim + backlight': 'rig_rim_backlight'}
+
+
+# =====================================================================================================
+# V28: loop helpers + cheapest T1 builders. Each has a PURE-MATH core (no bpy; unit-tested) and, where useful, a thin
+# bpy wrapper. Convention: loop length N frames; frame f in 1..N; state(f = N+1) == state(f = 1) exactly.
+# =====================================================================================================
+def loop_phase(f, n):
+    """0..1 phase of frame f in an N-frame loop (frame 1 -> 0, frame N+1 -> 0 again)."""
+    return ((f - 1) % n) / float(n)
+
+def max_loop_error(state_fn, n):
+    """max |state(N+1) - state(1)| over a flat list of numbers. Use it in every build: assert it is ~0."""
+    a, b = state_fn(1), state_fn(n + 1)
+    return max(abs(x - y) for x, y in zip(a, b)) if a else 0.0
+
+# ---- pendulum wave (format 10.1): N0+i full swings per loop -> realigns exactly at the loop point
+def pendulum_wave_angles(f, n_frames, count=18, base_cycles=20, amp_deg=22.0):
+    """Angle (deg) of each pendulum at frame f. Pendulum i makes base_cycles+i full swings per loop."""
+    t = (f - 1) / float(n_frames)
+    return [amp_deg * math.cos(2 * math.pi * (base_cycles + i) * t) for i in range(count)]
+
+def pendulum_lengths(n_frames, fps, count=18, base_cycles=20, g=9.81):
+    """Physical string length (m) for each period, so motion and length agree (T = 2*pi*sqrt(L/g))."""
+    dur = n_frames / float(fps)
+    return [g * (dur / (base_cycles + i) / (2 * math.pi)) ** 2 for i in range(count)]
+
+# ---- polyrhythm arms (format 9.3): arm i turns k_i whole revolutions per loop; events where it crosses the light line
+def polyrhythm_events(n_frames, cycles=(3, 4, 5, 6, 7), line_angle=0.0, kind='chime'):
+    """Event list (frame, arm, type) whenever an arm passes line_angle. Integer cycles -> exact loop."""
+    ev = []
+    for i, k in enumerate(cycles):
+        for j in range(k):
+            fr = 1 + (j + (line_angle / (2 * math.pi)) % 1.0) * n_frames / k
+            ev.append({'frame': round(fr, 3), 'arm': i, 'type': f'{kind}_{i}', 'intensity': 0.6 + 0.08 * i})
+    return sorted(ev, key=lambda e: e['frame'])
+
+def polyrhythm_angle(f, n_frames, k):
+    return 2 * math.pi * k * (f - 1) / float(n_frames)
+
+# ---- marble on a path with energy-correct speed (formats 6.1, 13.x): rolling solid sphere, v = sqrt(10/7 g dh)
+def polyline_lengths(pts):
+    s = [0.0]
+    for a, b in zip(pts, pts[1:]):
+        s.append(s[-1] + math.dist(a, b))
+    return s
+
+def marble_path_positions(pts, n_frames, fps, v0=0.15, g=9.81, rolling=True, lift_frames=0):
+    """Positions along a polyline (metres) using energy conservation for speed (with an optional lift section at
+    the end that carries the marble back to the start at constant speed: conveyor loop). Returns (positions, spin_rad).
+    `scale` = physical descent time / time available for descent. Keep it within 0.9-1.1 by changing the track length,
+    drop height or lift_frames: never time-warp gravity by more than 10 % (it reads floaty or frantic)."""
+    s = polyline_lengths(pts); total = s[-1]; z0 = pts[0][2]
+    k = 10.0 / 7.0 if rolling else 2.0                      # v^2 = v0^2 + k*g*dh (rolling solid sphere: 10/7)
+    def speed(z):
+        return math.sqrt(max(v0 * v0 + k * g * (z0 - z), 1e-8))
+    # integrate time along the path
+    ts = [0.0]
+    for i in range(1, len(pts)):
+        za, zb = pts[i - 1][2], pts[i][2]
+        va, vb = speed(za), speed(zb)
+        ts.append(ts[-1] + (s[i] - s[i - 1]) / max(0.5 * (va + vb), 1e-6))
+    descent_frames = n_frames - lift_frames
+    scale = ts[-1] / (descent_frames / float(fps))          # >1 means we must speed playback; report it
+    out = []
+    for f in range(1, n_frames + 2):
+        fi = (f - 1) % n_frames
+        if fi < descent_frames:
+            t = fi / float(fps) * scale
+            j = max(i for i in range(len(ts)) if ts[i] <= t) if t < ts[-1] else len(ts) - 2
+            j = min(j, len(ts) - 2); u = (t - ts[j]) / max(ts[j + 1] - ts[j], 1e-9)
+            p = [pts[j][a] + (pts[j + 1][a] - pts[j][a]) * u for a in range(3)]
+        else:
+            u = (fi - descent_frames) / float(lift_frames)
+            p = [pts[-1][a] + (pts[0][a] - pts[-1][a]) * u for a in range(3)]
+        out.append(tuple(p))
+    return out, scale
+
+# ---- extrusion press (formats 2.3, 15.3): profile extruded at constant speed, cut every `period` frames (conveyor loop)
+def extrusion_lengths(f, n_frames, cuts=3, max_len=0.06):
+    """Length of the currently extruding piece; resets to 0 at each cut. cuts must divide the loop evenly."""
+    period = n_frames / float(cuts)
+    return max_len * (((f - 1) % period) / period)
+
+def extrusion_mesh(profile, length, rings=12):
+    """Verts/faces for a straight extrusion of a closed 2D profile [(x, y), ...] along -Z by `length`."""
+    n = len(profile); verts = []; faces = []
+    for r in range(rings + 1):
+        z = -length * r / rings
+        verts += [(x, y, z) for x, y in profile]
+    for r in range(rings):
+        for i in range(n):
+            a, b = r * n + i, r * n + (i + 1) % n
+            faces.append((a, b, b + n, a + n))
+    faces.append(tuple(range(n - 1, -1, -1))); faces.append(tuple(rings * n + i for i in range(n)))
+    return verts, faces
+
+# ---- clay emboss via displacement (format 2.1): heightfield grid pressed by a stamp, then healed (reverse-state)
+def stamp_depth_profile(f, n_frames, press=(0.10, 0.35), hold=0.15, heal=(0.60, 0.95), depth=0.004):
+    """Stamp depth (m) over the loop: press in, hold, lift (imprint stays), heal back to flat by the loop point."""
+    t = loop_phase(f, n_frames)
+    def sm(a, b, x):
+        x = min(max((x - a) / (b - a), 0.0), 1.0); return x * x * (3 - 2 * x)
+    pressed = sm(press[0], press[1], t)
+    healed = sm(heal[0], heal[1], t)
+    return depth * pressed * (1.0 - healed)
+
+def emboss_heights(grid_xy, stamp_fn, depth):
+    """Height offsets for each (x, y): -depth * stamp_fn(x, y) with stamp_fn in 0..1 (1 = raised die feature)."""
+    return [-depth * max(0.0, min(1.0, stamp_fn(x, y))) for x, y in grid_xy]
+
+def rosette_stamp(x, y, petals=8, r0=0.02, width=0.0025):
+    """Guilloche-like rosette die feature (0..1), an original motif: rings modulated by petals."""
+    r = math.hypot(x, y); a = math.atan2(y, x)
+    rr = r0 * (1 + 0.18 * math.cos(petals * a))
+    return math.exp(-((r - rr) / width) ** 2) + 0.6 * math.exp(-((r - 0.55 * rr) / (0.8 * width)) ** 2)
+
+# ---- pin field (format 2.6): pins follow a heightfield that moves through the field; periodic in the loop
+def pin_field_heights(f, n_frames, xs, ys, shape_fn, travel=(-0.12, 0.12), lift=0.03):
+    """Height of each pin at frame f while a hidden shape passes under the field along x and returns (periodic)."""
+    t = loop_phase(f, n_frames)
+    cx = travel[0] + (travel[1] - travel[0]) * (0.5 - 0.5 * math.cos(2 * math.pi * t))
+    return [lift * max(0.0, min(1.0, shape_fn(x - cx, y))) for x in xs for y in ys]
+
+# ---- precision fit (format 5.x): approach, doubt, exact seat, conveyor out; key-pose curve in metres
+def precision_drop_z(f, n_frames, z_start=0.06, z_gate=0.012, z_seat=0.0, doubt=(0.25, 0.38), seat=(0.38, 0.55), exit_=(0.80, 1.0)):
+    """Vertical position of the part: descends to just above the gate, hesitates (doubt), seats with ease-out, then
+    leaves with the conveyor (z back to start by the loop point)."""
+    t = loop_phase(f, n_frames)
+    def sm(a, b, x):
+        x = min(max((x - a) / (b - a), 0.0), 1.0); return x * x * (3 - 2 * x)
+    if t < doubt[0]: return z_start + (z_gate - z_start) * sm(0, doubt[0], t)
+    if t < seat[0]: return z_gate + 0.0008 * math.sin(2 * math.pi * 2 * (t - doubt[0]) / (doubt[1] - doubt[0]))
+    if t < exit_[0]: return z_gate + (z_seat - z_gate) * sm(seat[0], seat[1], t)
+    return z_seat + (z_start - z_seat) * sm(exit_[0], exit_[1], t)
+
+# ---- thin bpy wrappers (Blender only) -----------------------------------------------------------------
+def build_pendulum_wave(c, count=18, base_cycles=20, spacing=0.012, bob_r=0.0045, top_z=0.16, bob_mat=None, string_mat=None):
+    """Pendulum wave on a bar: string length is shown at a fixed visual scale (true periods are in the motion);
+    returns the pivot empties. Loop is exact by construction (integer cycles)."""
+    bob_mat = bob_mat or mat_metal('Steel_Bob', '#C8CCD0', rough=(0.05, 0.10), aniso=0.0)
+    string_mat = string_mat or mat_simple('String', '#D8D2C4', 0.7)
+    pivots = []
+    for i in range(count):
+        L = 0.11 - 0.035 * i / max(count - 1, 1)
+        pv = empty(f'Pivot_{i}'); pv.location = ((i - (count - 1) / 2) * spacing, 0, top_z)
+        s = cyl(f'String_{i}', 0.0004, L, 8, string_mat); s.parent = pv; s.location = (0, 0, -L / 2)
+        b = sphere(f'Bob_{i}', bob_r, bob_mat); b.parent = pv; b.location = (0, 0, -L)
+        pivots.append(pv)
+    def fn(i):
+        return lambda f: (None, (math.radians(pendulum_wave_angles(f, c.frames, count, base_cycles)[i]), 0, 0), None)
+    for i, pv in enumerate(pivots):
+        bake_transform(pv, fn(i), 1, c.frames + 1)
+    return pivots
+
+def build_emboss_slab(c, size=(0.12, 0.12, 0.02), res=160, stamp_fn=rosette_stamp, depth=0.004, mat=None, name='Clay_Slab'):
+    """Heightfield clay slab embossed by stamp_fn through a point cache (press -> hold -> lift -> heal). Returns the object."""
+    sx, sy, sz = size
+    xs = [-sx / 2 + sx * i / (res - 1) for i in range(res)]; ys = [-sy / 2 + sy * j / (res - 1) for j in range(res)]
+    verts = [(x, y, sz / 2) for x in xs for y in ys]
+    faces = [(i * res + j, (i + 1) * res + j, (i + 1) * res + j + 1, i * res + j + 1) for i in range(res - 1) for j in range(res - 1)]
+    me = mesh_from_arrays(name, verts, faces); smooth_mesh(me)
+    ob = link(name, me, mat)
+    base = np.array(verts, dtype=np.float32)
+    shape = np.array(emboss_heights([(x, y) for x, y, _ in verts], stamp_fn, 1.0), dtype=np.float32)
+    frames = []
+    for f in range(1, c.frames + 2):
+        p = base.copy(); p[:, 2] += shape * stamp_depth_profile(f, c.frames, depth=depth) / 1.0
+        frames.append(p)
+    add_mesh_cache(c, ob, name, frames)
+    sol = ob.modifiers.new('thickness', 'SOLIDIFY'); sol.thickness = sz; sol.offset = -1
+    return ob
