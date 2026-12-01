@@ -1,0 +1,26 @@
+{
+  "id": "SORTER-01",
+  "decision": "approve",
+  "overall": 7,
+  "rating": 7,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 7,
+    "motion": 7,
+    "payoff": 6,
+    "lighting": 4,
+    "sound": 7
+  },
+  "liked": [
+    "Super satisfying"
+  ],
+  "disliked": [
+    "Weird object"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-01T12:51:23.349Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
