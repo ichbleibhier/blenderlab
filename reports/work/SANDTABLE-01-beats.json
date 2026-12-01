@@ -1,0 +1,108 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "sand_plough",
+  "label": "steel ball already ploughing the first petal through raked rings"
+ },
+ {
+  "frame": 16,
+  "role": "beat",
+  "phase": "main",
+  "sound": "petal_tip",
+  "label": "petal 1: ball turns at the tip"
+ },
+ {
+  "frame": 34,
+  "role": "beat",
+  "phase": "main",
+  "sound": "sand_plough",
+  "label": "petal 1 closes through the centre"
+ },
+ {
+  "frame": 52,
+  "role": "beat",
+  "phase": "main",
+  "sound": "petal_tip",
+  "label": "petal 2: ball turns at the tip"
+ },
+ {
+  "frame": 70,
+  "role": "beat",
+  "phase": "main",
+  "sound": "sand_plough",
+  "label": "petal 2 closes through the centre"
+ },
+ {
+  "frame": 88,
+  "role": "beat",
+  "phase": "main",
+  "sound": "petal_tip",
+  "label": "petal 3: ball turns at the tip"
+ },
+ {
+  "frame": 106,
+  "role": "beat",
+  "phase": "main",
+  "sound": "sand_plough",
+  "label": "petal 3 closes through the centre"
+ },
+ {
+  "frame": 124,
+  "role": "beat",
+  "phase": "main",
+  "sound": "petal_tip",
+  "label": "petal 4: ball turns at the tip"
+ },
+ {
+  "frame": 142,
+  "role": "beat",
+  "phase": "main",
+  "sound": "sand_plough",
+  "label": "petal 4 closes through the centre"
+ },
+ {
+  "frame": 160,
+  "role": "beat",
+  "phase": "main",
+  "sound": "petal_tip",
+  "label": "petal 5: ball turns at the tip"
+ },
+ {
+  "frame": 180,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "rose_complete",
+  "label": "five-petal rose complete, ball rests at the centre",
+  "hold_frames": 42
+ },
+ {
+  "frame": 222,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "comb_down",
+  "label": "brass comb lowers into the sand"
+ },
+ {
+  "frame": 240,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "comb_rake",
+  "label": "dish turns: rose combed away behind the comb"
+ },
+ {
+  "frame": 262,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "comb_rake",
+  "label": "half rose, half fresh rings"
+ },
+ {
+  "frame": 290,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "comb_up",
+  "label": "turn complete, comb lifts; ball sets off (loop)"
+ }
+]

@@ -1,0 +1,80 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "turntable_hum",
+  "label": "turntable already turning; follower wheels riding the rings"
+ },
+ {
+  "frame": 7,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "first domes pressed through"
+ },
+ {
+  "frame": 40,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "quarter turn: cups trail behind the wheels"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "wheels lift over the spiral arms"
+ },
+ {
+  "frame": 120,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "three-quarter turn"
+ },
+ {
+  "frame": 160,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "last domes"
+ },
+ {
+  "frame": 196,
+  "role": "beat",
+  "phase": "main",
+  "sound": "followers_lift",
+  "label": "turn ends, wheels lift"
+ },
+ {
+  "frame": 199,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "spiral_reveal",
+  "label": "raised three-arm pinwheel in a field of cups; tonearm swings aside",
+  "hold_frames": 33
+ },
+ {
+  "frame": 232,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "dome_spring",
+  "label": "cups spring back up in a ripple from the centre"
+ },
+ {
+  "frame": 262,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "arm_swing",
+  "label": "tonearm swings back in over the sheet"
+ },
+ {
+  "frame": 291,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "followers_drop",
+  "label": "wheels drop onto the sheet; the turn begins (loop)"
+ }
+]

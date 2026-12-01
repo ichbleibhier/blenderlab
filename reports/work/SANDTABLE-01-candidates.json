@@ -1,0 +1,87 @@
+[
+ {
+  "name": "SANDTABLE-01: steel ball draws a five-petal rose in raked sand on a walnut table, a brass comb sweeps it back to rings",
+  "format_id": "2.4",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 5,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "Kinetic sand tables are recognised and loved; scanned sand + walnut + leather (real surfaces, not a sweep); a big, clear drawn payoff and a satisfying comb reset; heightfield cache like STRATA (8/10)."
+ },
+ {
+  "name": "BUBBLEWRAP-01: real bubble wrap fed off a roll under a brass pressure roller",
+  "format_id": "16.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "Iconic pop, but clear film is a CGI risk (ROSETTE/FERRO 'Looks CGI') and the conveyor gives no single earned payoff."
+ },
+ {
+  "name": "MEMFOAM-01: brass shapes sink into memory foam and the prints slowly recover",
+  "format_id": "1.4",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "Very tactile, slow recovery is soothing, but needs a believable presser (no hands) and open-cell foam is hard to make photoreal."
+ },
+ {
+  "name": "SPRINGS-01: brass bar sweeps a field of doorstop springs that boing",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 2,
+   "loop_quality": 5,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Fast flicks risk VORTEX 'too fast'; payoff weak."
+ },
+ {
+  "name": "WAXSEAL-01: brass seal stamps red wax on envelopes on a conveyor",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "Crafted and recognisable, but wax pour needs a heat source and a pressing mechanism (ROSETTE stamp got 'Weird object')."
+ }
+]

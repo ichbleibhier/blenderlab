@@ -1,0 +1,29 @@
+{
+ "checks": {
+  "action_on_frame_1": true,
+  "change_every_1.5s": true,
+  "distinct_sound_per_phase": true,
+  "payoff_held_1_to_2s": true,
+  "reset_is_a_beat_with_own_sound": true
+ },
+ "ok": true,
+ "beats": 15,
+ "beats_per_second": 1.5,
+ "max_gap_s": 1.4,
+ "gaps_over_limit": [],
+ "phase_sounds": {
+  "main": [
+   "petal_tip",
+   "sand_plough"
+  ],
+  "payoff": [
+   "rose_complete"
+  ],
+  "reset": [
+   "comb_down",
+   "comb_rake",
+   "comb_up"
+  ]
+ },
+ "verdict": "PASS"
+}
