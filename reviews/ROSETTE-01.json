@@ -1,6 +1,6 @@
 {
   "id": "ROSETTE-01",
-  "decision": "approve",
+  "decision": "reject",
   "overall": 2,
   "rating": 2,
   "dims": {
@@ -19,7 +19,7 @@
   ],
   "note": "Doesn’t look photorealistic at all and the animation itself isn’t satisfying",
   "ai_label": true,
-  "at": "2026-12-01T05:10:48.255Z",
+  "at": "2026-12-01T05:10:49.666Z",
   "edited_at": null,
   "via": "phone",
   "schema": 3
