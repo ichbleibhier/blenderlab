@@ -1,0 +1,26 @@
+{
+  "id": "ROSETTE-01",
+  "decision": "approve",
+  "overall": 2,
+  "rating": 2,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 2,
+    "motion": 4,
+    "lighting": 4
+  },
+  "liked": [],
+  "disliked": [
+    "Boring",
+    "Looks CGI",
+    "Too slow",
+    "Too busy",
+    "Weird object"
+  ],
+  "note": "Doesn’t look photorealistic at all and the animation itself isn’t satisfying",
+  "ai_label": true,
+  "at": "2026-12-01T05:10:48.255Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
