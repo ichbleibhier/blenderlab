@@ -884,8 +884,9 @@ def engrave_brand(c, target, loc, rot, size=0.0035, depth=0.0003, style='engrave
 # reflections only (camera rays see the sweep). Added for the 2026-11-30 afternoon-v28 run; existing jobs don't use it.
 # =====================================================================================================
 def color_sweep(c, hexc='#1F5A63', y_wall=0.42, z_floor=0.0, width=2.2, height=1.2, radius=0.22, front=-0.9,
-                asset='painted_plaster_wall', tex_scale=2.5, rough=0.82, wash=4.0, wash_loc=(0.0, -0.25, 0.55), segs=24):
-    """Returns the sweep object. Floor runs from y=front to the cove, the wall rises at y=y_wall."""
+                asset='painted_plaster_wall', tex_scale=2.5, rough=0.82, wash=4.0, wash_loc=(0.0, -0.25, 0.55), segs=24, neutral=False):
+    """Returns the sweep object. Floor runs from y=front to the cove, the wall rises at y=y_wall.
+    neutral=True: the scanned plaster contributes luminance only (its own warm cast would pull cool hues toward olive)."""
     xs = (-width / 2, width / 2)
     prof = [(front, z_floor), (y_wall - radius, z_floor)]
     for i in range(1, segs + 1):
@@ -902,12 +903,21 @@ def color_sweep(c, hexc='#1F5A63', y_wall=0.42, z_floor=0.0, width=2.2, height=1
     m = mat_pbr(c, 'Sweep_Colour', asset, lambda: mat_simple('Sweep_Colour', hexc, rough, noise_scale=60, bump_s=0.15, var=0.12),
                 scale=tex_scale, tint=hex_lin(hexc), normal=0.35, rough_mul=None)
     b = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    if neutral:
+        nt = m.node_tree
+        imgs = [n for n in nt.nodes if n.type == 'TEX_IMAGE' and n.image and n.image.colorspace_settings.name != 'Non-Color']
+        for im in imgs:
+            for lk in list(im.outputs['Color'].links):
+                bw = nt.nodes.new('ShaderNodeRGBToBW'); nt.links.new(im.outputs['Color'], bw.inputs['Color'])
+                rg = nt.nodes.new('ShaderNodeMapRange'); rg.inputs['From Min'].default_value = 0.2; rg.inputs['From Max'].default_value = 0.9
+                rg.inputs['To Min'].default_value = 0.75; rg.inputs['To Max'].default_value = 1.1
+                nt.links.new(bw.outputs['Val'], rg.inputs['Value']); nt.links.new(rg.outputs['Result'], lk.to_socket)
     if b.inputs['Roughness'].is_linked:
         nt = m.node_tree; src = b.inputs['Roughness'].links[0].from_socket
         mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough - 0.08; mr.inputs['To Max'].default_value = min(1.0, rough + 0.08)
         nt.links.new(src, mr.inputs['Value']); nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
     s = sock(b, 'Specular IOR Level', 'Specular')
-    if s: s.default_value = 0.25
+    if s: s.default_value = 0.04 if neutral else 0.25          # neutral: no grey specular veil over the colour
     ob = link('Sweep', me, m)
     if wash:
         _area('Sweep_Wash', wash, 0.9, (1.0, 0.95, 0.9), wash_loc, (0.0, y_wall, z_floor + 0.12), size_y=0.6)

@@ -1,0 +1,16 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "dough_press",  "label": "platen already pressing the dough cube; strands just breaking out under the grid"},
+ {"frame": 13,  "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "36 strand tips appear under the die"},
+ {"frame": 31,  "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "first pulse ends: strands 27 mm"},
+ {"frame": 69,  "role": "beat",   "phase": "main",   "sound": "dough_press",  "label": "second turn of the screw: the cube squashes further"},
+ {"frame": 85,  "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "strands grow to 54 mm"},
+ {"frame": 103, "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "second pulse ends"},
+ {"frame": 141, "role": "beat",   "phase": "main",   "sound": "dough_press",  "label": "last turn: the cube becomes a 12 mm slab"},
+ {"frame": 157, "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "strands grow to 81 mm"},
+ {"frame": 177, "role": "beat",   "phase": "main",   "sound": "strand_grow",  "label": "strands nearly full length"},
+ {"frame": 197, "role": "payoff", "phase": "payoff", "sound": "press_bottom", "label": "full bundle of 36 strands hanging under the die", "hold_frames": 39},
+ {"frame": 239, "role": "reset",  "phase": "reset",  "sound": "knife_cut",    "label": "brass knife sweeps under the die and cuts the bundle"},
+ {"frame": 248, "role": "beat",   "phase": "reset",  "sound": "bundle_drop",  "label": "bundle drops out of frame; the screw winds up"},
+ {"frame": 272, "role": "beat",   "phase": "reset",  "sound": "cube_push",    "label": "a fresh cube slides in and pushes the slab"},
+ {"frame": 290, "role": "beat",   "phase": "reset",  "sound": "slab_drop",    "label": "pressed slab tips off the die edge; the platen comes down"}
+]

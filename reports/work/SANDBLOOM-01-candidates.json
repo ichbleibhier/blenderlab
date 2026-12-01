@@ -1,0 +1,17 @@
+[
+ {"name": "SANDBLOOM: brass eight-blade flower cutter slices a kinetic-sand puck, a brass iris blooms the wedges open to reveal hidden rings, a brass bell re-forms it", "format_id": "2.2",
+  "scores": {"tactile_empathy": 5, "hook_1s": 5, "beats_per_second": 4, "payoff_phone": 5, "loop_quality": 4, "contrast": 4, "material_richness": 4, "originality": 5, "render_cost": 5},
+  "photoreal_achievability": 4, "why": "Cutting kinetic sand is among the most-felt ASMR actions; the bloom is an original twist that turns the cut into a hidden-pattern reveal; rigid wedges = T1, no simulation; ivory sand on deep plum passes contrast."},
+ {"name": "SAND-SLICE: knife slices a sand block into slabs that tip over like a flip-book", "format_id": "2.2",
+  "scores": {"tactile_empathy": 5, "hook_1s": 5, "beats_per_second": 5, "payoff_phone": 4, "loop_quality": 3, "contrast": 4, "material_richness": 4, "originality": 3, "render_cost": 4},
+  "photoreal_achievability": 3, "why": "Tipped slabs stack and shingle unpredictably; a common format."},
+ {"name": "EXTRUDE-PASTA: rigatoni pushed through a bronze die, fly knife", "format_id": "2.3",
+  "scores": {"tactile_empathy": 5, "hook_1s": 4, "beats_per_second": 4, "payoff_phone": 3, "loop_quality": 4, "contrast": 4, "material_richness": 4, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "No single held payoff."},
+ {"name": "ORIGAMI: gilt-edged paper lotus folds open and closed", "format_id": "11.2",
+  "scores": {"tactile_empathy": 3, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 4, "loop_quality": 5, "contrast": 4, "material_richness": 3, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 3, "why": "Fold geometry is hard to keep crisp; less tactile."},
+ {"name": "JELLY-POKE: brass rod pokes an amber gel cube", "format_id": "1.1",
+  "scores": {"tactile_empathy": 5, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 3, "loop_quality": 4, "contrast": 4, "material_richness": 3, "originality": 2, "render_cost": 3},
+  "photoreal_achievability": 2, "why": "Soft bodies that don't look soft were rejected before (Crescent V1); photoreal gate < 3."}
+]

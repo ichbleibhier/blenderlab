@@ -1,0 +1,14 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "cutter_glide", "label": "brass flower cutter already descending onto the sand puck"},
+ {"frame": 6,   "role": "beat",   "phase": "main",   "sound": "sand_cut",     "label": "blades bite into the sand"},
+ {"frame": 17,  "role": "beat",   "phase": "main",   "sound": "cutter_seat",  "label": "cutter seats on the brass iris: eight cuts"},
+ {"frame": 24,  "role": "beat",   "phase": "main",   "sound": "cutter_lift",  "label": "cutter lifts away, seams visible"},
+ {"frame": 54,  "role": "beat",   "phase": "main",   "sound": "bloom_crack",  "label": "iris sectors crack the wedges apart: first glimpse of colour"},
+ {"frame": 86,  "role": "beat",   "phase": "main",   "sound": "bloom_open",   "label": "full bloom: wedges slide outward"},
+ {"frame": 112, "role": "payoff", "phase": "payoff", "sound": "bloom_settle", "label": "eight petals open, terracotta and sage rings on every cut face", "hold_frames": 38},
+ {"frame": 152, "role": "reset",  "phase": "reset",  "sound": "close_glide",  "label": "iris slides home, wedges close"},
+ {"frame": 194, "role": "beat",   "phase": "reset",  "sound": "close_meet",   "label": "wedges meet"},
+ {"frame": 222, "role": "beat",   "phase": "reset",  "sound": "bell_press",   "label": "brass bell mould comes down and presses"},
+ {"frame": 240, "role": "beat",   "phase": "reset",  "sound": "bell_release", "label": "bell lifts: a fresh uncut puck"},
+ {"frame": 280, "role": "beat",   "phase": "main",   "sound": "cutter_glide", "label": "cutter comes back into frame for the next cut"}
+]
