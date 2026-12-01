@@ -1,0 +1,27 @@
+{
+ "checks": {
+  "action_on_frame_1": true,
+  "change_every_1.5s": true,
+  "distinct_sound_per_phase": true,
+  "payoff_held_1_to_2s": true,
+  "reset_is_a_beat_with_own_sound": true
+ },
+ "ok": true,
+ "beats": 12,
+ "beats_per_second": 1.2,
+ "max_gap_s": 1.3,
+ "gaps_over_limit": [],
+ "phase_sounds": {
+  "main": [
+   "dome_pop"
+  ],
+  "payoff": [
+   "pattern_reveal"
+  ],
+  "reset": [
+   "dome_spring",
+   "roller_roll"
+  ]
+ },
+ "verdict": "PASS"
+}

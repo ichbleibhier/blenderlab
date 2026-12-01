@@ -941,3 +941,34 @@ def mat_marble_nero(name='Marble_Nero', base='#121315', vein='#5E5B56', scale=6.
     rm = nt.nodes.new('ShaderNodeMapRange'); rm.inputs['To Min'].default_value = rough[0]; rm.inputs['To Max'].default_value = rough[1]
     nt.links.new(cl.outputs['Fac'], rm.inputs['Value']); nt.links.new(rm.outputs['Result'], b.inputs['Roughness'])
     return m
+
+
+# =====================================================================================================
+# Colour field backdrop (visual-appeal-rules: warm glossy hero on a flat, saturated cool field). Added for the
+# 2026-11-30 evening run after GALTON/FLIPTILE/GIMBAL were rejected for brown-on-brown. Existing jobs don't use it.
+# =====================================================================================================
+def colour_field(c, hexc, cam_az_deg=-90, dist=0.55, width=2.0, height=1.4, z0=-0.03, curve_r=0.25, wash=4.0, rough=0.85):
+    """Seamless curved cyclorama (floor sweeping up into a wall) in one saturated colour, placed behind the subject as
+    seen from a camera at azimuth cam_az_deg. Keep it out of focus (DOF) so it reads as a calm colour field."""
+    m = mat_simple('Field_' + hexc.strip('#'), hexc, rough, noise_scale=6, var=0.06)
+    az = math.radians(cam_az_deg)
+    back = Vector((-math.cos(az), -math.sin(az), 0))          # direction away from the camera
+    side = Vector((-back.y, back.x, 0))
+    verts, faces = [], []
+    prof = []
+    for k in range(9):                                          # floor -> quarter circle -> wall, along `back`
+        a = math.pi / 2 * k / 8
+        prof.append((dist + curve_r * math.sin(a), z0 + curve_r * (1 - math.cos(a))))
+    prof = [(-0.4, z0)] + prof + [(dist + curve_r, z0 + height)]
+    for (u, z) in prof:
+        for s in (-width / 2, width / 2):
+            p = back * u + side * s
+            verts.append((p.x, p.y, z))
+    for i in range(len(prof) - 1):
+        a, b = 2 * i, 2 * i + 1
+        faces.append((a, b, b + 2, a + 2))
+    me = mesh_from_arrays('Colour_Field', verts, faces); smooth_mesh(me)
+    ob = link('Colour_Field', me, m)
+    tgt = back * (dist + curve_r) + Vector((0, 0, z0 + 0.25))
+    _area('Field_Wash', wash, 0.9, (1.0, 0.97, 0.92), tuple(back * 0.05 + Vector((0, 0, 0.6))), tuple(tgt), size_y=0.6)
+    return ob

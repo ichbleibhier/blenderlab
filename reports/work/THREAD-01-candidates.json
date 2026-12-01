@@ -1,0 +1,70 @@
+[
+ {
+  "name": "THREAD-01: five brass nuts drop onto steel bolts and spin down the threads, seat with a clunk, a magnet bar lifts them away",
+  "format_id": "5.8",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Gravity spin-down is hypnotic and precise, metal is the easiest material to make photoreal, rigid transforms only (cheapest T1); brass on a deep blue field gives real contrast."
+ },
+ {
+  "name": "EXTRUDE-01: brass press pushes coloured clay through a star die, wire cuts each length",
+  "format_id": "2.3",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "Satisfying but a second clay job next to EMBOSS and STRATA; slow single action, payoff small."
+ },
+ {
+  "name": "RIPPLE-01: grid of 400 brass cylinders rises in interference ripples",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Too close to PINART-01 and nothing to feel."
+ },
+ {
+  "name": "PENDULUM-01: 18 steel pendulums on a walnut bar",
+  "format_id": "10.1",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Well-known physics demo, low tactile empathy."
+ }
+]

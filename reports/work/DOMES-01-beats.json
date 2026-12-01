@@ -1,0 +1,87 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "brass roller already pressing the first column; first domes snap through"
+ },
+ {
+  "frame": 12,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "half-column 2 pops"
+ },
+ {
+  "frame": 30,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "column 3 pops; pockets let the outer ring pass"
+ },
+ {
+  "frame": 60,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "roller mid-sheet: left half cups, right half domes"
+ },
+ {
+  "frame": 90,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "centre dome slips into its pocket"
+ },
+ {
+  "frame": 120,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "columns 6-7"
+ },
+ {
+  "frame": 157,
+  "role": "beat",
+  "phase": "main",
+  "sound": "dome_pop",
+  "label": "last column snaps"
+ },
+ {
+  "frame": 185,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "pattern_reveal",
+  "label": "roller gone: raised bullseye stands in a field of cups",
+  "hold_frames": 39
+ },
+ {
+  "frame": 224,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "dome_spring",
+  "label": "centre ripple: cups spring back up, centre outward"
+ },
+ {
+  "frame": 245,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "dome_spring",
+  "label": "ripple reaches the sheet edges"
+ },
+ {
+  "frame": 270,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "roller_roll",
+  "label": "roller rolls in from the left"
+ },
+ {
+  "frame": 292,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "roller_roll",
+  "label": "roller reaches the first column (loop)"
+ }
+]

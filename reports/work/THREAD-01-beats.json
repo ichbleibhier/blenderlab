@@ -1,0 +1,108 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "nut_land",
+  "label": "nut 1 lands on its screw tip and starts spinning down"
+ },
+ {
+  "frame": 29,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_land",
+  "label": "nut 2 released by the magnet, lands"
+ },
+ {
+  "frame": 57,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_land",
+  "label": "nut 3 lands"
+ },
+ {
+  "frame": 61,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_seat",
+  "label": "nut 1 seats on its washer (clunk)"
+ },
+ {
+  "frame": 85,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_land",
+  "label": "nut 4 lands"
+ },
+ {
+  "frame": 89,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_seat",
+  "label": "nut 2 seats"
+ },
+ {
+  "frame": 113,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_land",
+  "label": "nut 5 lands"
+ },
+ {
+  "frame": 117,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_seat",
+  "label": "nut 3 seats"
+ },
+ {
+  "frame": 145,
+  "role": "beat",
+  "phase": "main",
+  "sound": "nut_seat",
+  "label": "nut 4 seats"
+ },
+ {
+  "frame": 173,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "wave_complete",
+  "label": "nut 5 seats: the five engraved segments join into one wave",
+  "hold_frames": 49
+ },
+ {
+  "frame": 222,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "magnet_contact",
+  "label": "magnet bar descends through its bores and grips all five nuts"
+ },
+ {
+  "frame": 244,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "spin_up",
+  "label": "lift: all five spin back up the threads together"
+ },
+ {
+  "frame": 282,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "spin_up",
+  "label": "nuts leave the thread tips, rise to the park height"
+ },
+ {
+  "frame": 292,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "magnet_contact",
+  "label": "magnet parks with the nuts hanging under it"
+ },
+ {
+  "frame": 297,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "magnet_contact",
+  "label": "first nut released again (loop)"
+ }
+]
