@@ -1,0 +1,17 @@
+[
+ {"name": "FERRO: mirror-steel magnet on a brass quill raises a hex crown of ferrofluid spikes, drags it round a brass dish, lets it melt", "format_id": "7.6",
+  "scores": {"tactile_empathy": 4, "hook_1s": 5, "beats_per_second": 4, "payoff_phone": 5, "loop_quality": 5, "contrast": 5, "material_richness": 5, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "Black glossy spikes on a coral field are a strong silhouette (luminance 4.8:1); the field visibly follows a crafted mechanism; heightfield cache = T1; melt-to-mirror reset is a beat of its own."},
+ {"name": "NUTSPIN: brass nuts spin down a threaded rod, the frame flips like an hourglass", "format_id": "5.7",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 4, "payoff_phone": 3, "loop_quality": 5, "contrast": 4, "material_richness": 5, "originality": 4, "render_cost": 5},
+  "photoreal_achievability": 4, "why": "Needs an escapement to release nuts one at a time (fussy machine risk); spin is fast and strobes on a hex."},
+ {"name": "DOMINO: hinged marble domino spiral topples and re-arms", "format_id": "6.3",
+  "scores": {"tactile_empathy": 4, "hook_1s": 5, "beats_per_second": 5, "payoff_phone": 4, "loop_quality": 4, "contrast": 4, "material_richness": 4, "originality": 3, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "A real cascade runs at ~1 m/s: the whole spiral falls in 0.7 s, too fast to read (VORTEX lesson) unless gravity is time-warped."},
+ {"name": "GAUGE: precision steel piston sinks on an air cushion", "format_id": "5.4",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 2, "payoff_phone": 3, "loop_quality": 5, "contrast": 4, "material_richness": 5, "originality": 3, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Slow single action: beats 2 rejects it."},
+ {"name": "EULER: chrome disc spins down on a mirror base", "format_id": "10.2",
+  "scores": {"tactile_empathy": 2, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 3, "loop_quality": 3, "contrast": 4, "material_richness": 4, "originality": 3, "render_cost": 5},
+  "photoreal_achievability": 5, "why": "Nothing to feel: tactile 2 rejects it."}
+]

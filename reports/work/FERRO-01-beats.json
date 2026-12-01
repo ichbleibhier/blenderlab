@@ -1,0 +1,13 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "quill_slide", "label": "magnet descending over the pool, first ring of spikes standing up"},
+ {"frame": 27,  "role": "beat",   "phase": "main",   "sound": "spike_rise",  "label": "second ring of spikes rises"},
+ {"frame": 41,  "role": "beat",   "phase": "main",   "sound": "quill_slide", "label": "quill slides right: the spike field follows it across the dish"},
+ {"frame": 77,  "role": "beat",   "phase": "main",   "sound": "spike_rise",  "label": "spikes pop up ahead and melt behind the magnet"},
+ {"frame": 101, "role": "beat",   "phase": "main",   "sound": "quill_slide", "label": "magnet starts a full circle"},
+ {"frame": 136, "role": "beat",   "phase": "main",   "sound": "quill_slide", "label": "half way round: the crown chases it"},
+ {"frame": 171, "role": "beat",   "phase": "main",   "sound": "quill_slide", "label": "back to the centre, descending to its lowest"},
+ {"frame": 200, "role": "payoff", "phase": "payoff", "sound": "crown_lock",  "label": "full crown: the whole pool stands in a hex lattice of tall spikes", "hold_frames": 40},
+ {"frame": 246, "role": "reset",  "phase": "reset",  "sound": "pool_ripple", "label": "quill pulls away: spikes melt into a mirror pool with one ripple"},
+ {"frame": 254, "role": "beat",   "phase": "reset",  "sound": "spike_melt",  "label": "last spikes sink"},
+ {"frame": 275, "role": "beat",   "phase": "reset",  "sound": "pool_ripple", "label": "ripple fades; magnet comes back down"}
+]

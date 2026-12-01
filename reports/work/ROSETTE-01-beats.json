@@ -1,0 +1,15 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "clay_press",   "label": "die already pressing rosette A, 0.5 mm in and still descending"},
+ {"frame": 26,  "role": "beat",   "phase": "main",   "sound": "die_release",  "label": "die lifts off A: rosette A revealed"},
+ {"frame": 55,  "role": "beat",   "phase": "main",   "sound": "clay_press",   "label": "press B (0.6 s)"},
+ {"frame": 79,  "role": "beat",   "phase": "main",   "sound": "die_release",  "label": "lift B"},
+ {"frame": 111, "role": "beat",   "phase": "main",   "sound": "clay_press",   "label": "press C, slower (0.9 s): escalation"},
+ {"frame": 145, "role": "beat",   "phase": "main",   "sound": "die_release",  "label": "lift C"},
+ {"frame": 175, "role": "beat",   "phase": "main",   "sound": "clay_press",   "label": "press D"},
+ {"frame": 199, "role": "beat",   "phase": "main",   "sound": "die_release",  "label": "lift D: four rosettes complete, die rises out of frame"},
+ {"frame": 215, "role": "payoff", "phase": "payoff", "sound": "payoff_thock", "label": "full 2x2 rosette tile in raking light", "hold_frames": 36},
+ {"frame": 252, "role": "reset",  "phase": "reset",  "sound": "roller_roll",  "label": "wheeled walnut roller rolls in on brass rails, healing the clay"},
+ {"frame": 266, "role": "beat",   "phase": "reset",  "sound": "roller_roll",  "label": "roller mid-pass: half smooth, half patterned"},
+ {"frame": 280, "role": "beat",   "phase": "reset",  "sound": "roller_roll",  "label": "roller leaves; die descends into frame above A"},
+ {"frame": 289, "role": "beat",   "phase": "reset",  "sound": "rail_stop",    "label": "roller clears the rails; die meets the clay at A"}
+]

@@ -1,0 +1,17 @@
+[
+ {"name": "ROSETTE: mirror-steel guilloche die presses four rosettes into terracotta clay, a wheeled walnut roller heals it", "format_id": "2.1",
+  "scores": {"tactile_empathy": 5, "hook_1s": 5, "beats_per_second": 4, "payoff_phone": 5, "loop_quality": 4, "contrast": 4, "material_richness": 5, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "Clay pressing is the user's most-liked family (STRATA-01 8/10, Honeycomb look); a 2x2 tile is a big phone-size payoff; heightfield cache = T1; terracotta on a deep-teal sweep fixes the brown-on-brown rejection."},
+ {"name": "SEAL: brass seal stamps a crest into a bar of sealing wax on leather", "format_id": "2.1",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 3, "loop_quality": 3, "contrast": 4, "material_richness": 4, "originality": 3, "render_cost": 4},
+  "photoreal_achievability": 3, "why": "Wax is close to the rejected 'waxy' look and the crest is small at phone size."},
+ {"name": "PINPRESS: hand pressed into a pin screen", "format_id": "2.6",
+  "scores": {"tactile_empathy": 5, "hook_1s": 5, "beats_per_second": 3, "payoff_phone": 4, "loop_quality": 4, "contrast": 3, "material_richness": 4, "originality": 2, "render_cost": 4},
+  "photoreal_achievability": 3, "why": "Too close to PINART-01 (originality 2) and a hand is hard to make photoreal."},
+ {"name": "SAND-RAKE: brass rake draws a pattern in a zen sand tray, a flat blade wipes it", "format_id": "2.2",
+  "scores": {"tactile_empathy": 4, "hook_1s": 4, "beats_per_second": 3, "payoff_phone": 4, "loop_quality": 4, "contrast": 3, "material_richness": 3, "originality": 3, "render_cost": 4},
+  "photoreal_achievability": 3, "why": "Sand grain realism is harder; a slow single stroke risks 'boring' (VORTEX lesson)."},
+ {"name": "EXTRUDE: clay pushed through a brass star die, cut by a fly knife", "format_id": "2.3",
+  "scores": {"tactile_empathy": 5, "hook_1s": 4, "beats_per_second": 4, "payoff_phone": 3, "loop_quality": 4, "contrast": 4, "material_richness": 4, "originality": 4, "render_cost": 4},
+  "photoreal_achievability": 4, "why": "Strong action, but a conveyor loop has no single held payoff."}
+]

@@ -825,6 +825,12 @@ def brand_text(name, body, size, thickness, mat=None, font=None, tracking=0.04, 
     dg = bpy.context.evaluated_depsgraph_get()
     me = bpy.data.meshes.new_from_object(o.evaluated_get(dg))
     bpy.data.objects.remove(o); bpy.data.curves.remove(cu)
+    # font meshes come out with unwelded caps/sides (non-manifold): weld them, or an EXACT boolean cutter
+    # deletes the target's whole surface (found 2026-11-30: the engraved walnut bat lost its top face)
+    bm = bmesh.new(); bm.from_mesh(me)
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=max(size, 0.001) * 1e-4)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    bm.to_mesh(me); bm.free()
     return link(name, me, mat)
 
 BRAND_STYLES = ('engraved', 'gilt', 'deboss', 'inlay', 'raised')
@@ -852,7 +858,9 @@ def engrave_brand(c, target, loc, rot, size=0.0035, depth=0.0003, style='engrave
     cut.matrix_world = Mx
     cut.hide_render = True; cut.hide_viewport = True; cut.display_type = 'WIRE'
     bo = target.modifiers.new('brand_engrave', 'BOOLEAN'); bo.operation = 'DIFFERENCE'; bo.object = cut
-    try: bo.solver = 'EXACT'
+    try:
+        bo.solver = 'EXACT'
+        bo.use_self = True; bo.use_hole_tolerant = True   # glyphs touch/overlap: without these EXACT deletes the surface
     except Exception: pass
     if parent: cut.parent = parent; cut.matrix_parent_inverse = parent.matrix_world.inverted()
     if style == 'deboss':
@@ -867,3 +875,69 @@ def engrave_brand(c, target, loc, rot, size=0.0035, depth=0.0003, style='engrave
     fill.matrix_world = Matrix.Translation(-nrm * (recess + ft / 2)) @ Mx
     if parent: fill.parent = parent; fill.matrix_parent_inverse = parent.matrix_world.inverted()
     return cut, fill
+
+
+# =====================================================================================================
+# Colour-field set (2026-11-30 directive: "brown-on-brown" was rejected; the hero needs a real colour field behind it).
+# A seamless curved sweep (floor -> cove -> wall) in one saturated, dark colour, with scanned plaster micro-texture,
+# washed by a soft pool of light. The hero sits on its own plinth (stone / walnut) on the sweep. HDRI stays for
+# reflections only (camera rays see the sweep). Added for the 2026-11-30 afternoon-v28 run; existing jobs don't use it.
+# =====================================================================================================
+def color_sweep(c, hexc='#1F5A63', y_wall=0.42, z_floor=0.0, width=2.2, height=1.2, radius=0.22, front=-0.9,
+                asset='painted_plaster_wall', tex_scale=2.5, rough=0.82, wash=4.0, wash_loc=(0.0, -0.25, 0.55), segs=24):
+    """Returns the sweep object. Floor runs from y=front to the cove, the wall rises at y=y_wall."""
+    xs = (-width / 2, width / 2)
+    prof = [(front, z_floor), (y_wall - radius, z_floor)]
+    for i in range(1, segs + 1):
+        a = (math.pi / 2) * i / segs
+        prof.append((y_wall - radius + radius * math.sin(a), z_floor + radius - radius * math.cos(a)))
+    prof.append((y_wall, z_floor + height))
+    verts, faces = [], []
+    for y, z in prof:
+        verts += [(xs[0], y, z), (xs[1], y, z)]
+    for i in range(len(prof) - 1):
+        a = 2 * i; faces.append((a, a + 1, a + 3, a + 2))
+    me = mesh_from_arrays('Sweep', verts, faces); smooth_mesh(me)
+    sol = None
+    m = mat_pbr(c, 'Sweep_Colour', asset, lambda: mat_simple('Sweep_Colour', hexc, rough, noise_scale=60, bump_s=0.15, var=0.12),
+                scale=tex_scale, tint=hex_lin(hexc), normal=0.35, rough_mul=None)
+    b = [n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED'][0]
+    if b.inputs['Roughness'].is_linked:
+        nt = m.node_tree; src = b.inputs['Roughness'].links[0].from_socket
+        mr = nt.nodes.new('ShaderNodeMapRange'); mr.inputs['To Min'].default_value = rough - 0.08; mr.inputs['To Max'].default_value = min(1.0, rough + 0.08)
+        nt.links.new(src, mr.inputs['Value']); nt.links.new(mr.outputs['Result'], b.inputs['Roughness'])
+    s = sock(b, 'Specular IOR Level', 'Specular')
+    if s: s.default_value = 0.25
+    ob = link('Sweep', me, m)
+    if wash:
+        _area('Sweep_Wash', wash, 0.9, (1.0, 0.95, 0.9), wash_loc, (0.0, y_wall, z_floor + 0.12), size_y=0.6)
+    return ob
+
+def mat_marble_nero(name='Marble_Nero', base='#121315', vein='#5E5B56', scale=6.0, rough=(0.10, 0.18), seed=0.0, vein_w=0.004, cloud='#26282B'):
+    """Polished Nero Marquina-style black marble, procedural (no tile seams): warped fine white veins, faint cloudy
+    depth, polished roughness with slight breakup. Object coordinates (3-D, so no projection stretching)."""
+    m, nt, b = nodes_mat(name)
+    tc = nt.nodes.new('ShaderNodeTexCoord')
+    mp = nt.nodes.new('ShaderNodeMapping'); mp.inputs['Location'].default_value = (seed, seed * 0.7, seed * 0.3)
+    nt.links.new(tc.outputs['Object'], mp.inputs['Vector'])
+    warp = nt.nodes.new('ShaderNodeTexNoise'); warp.inputs['Scale'].default_value = scale * 0.6; warp.inputs['Detail'].default_value = 8.0
+    nt.links.new(mp.outputs['Vector'], warp.inputs['Vector'])
+    mix = nt.nodes.new('ShaderNodeMix'); mix.data_type = 'VECTOR'; mix.inputs['Factor'].default_value = 0.35
+    nt.links.new(mp.outputs['Vector'], mix.inputs[4]); nt.links.new(warp.outputs['Color'], mix.inputs[5])
+    wv = nt.nodes.new('ShaderNodeTexWave'); wv.wave_type = 'BANDS'; wv.bands_direction = 'DIAGONAL'
+    wv.inputs['Scale'].default_value = scale; wv.inputs['Distortion'].default_value = 2.2; wv.inputs['Detail'].default_value = 6.0
+    wv.inputs['Detail Scale'].default_value = 1.5
+    nt.links.new(mix.outputs[1], wv.inputs['Vector'])
+    vr = nt.nodes.new('ShaderNodeValToRGB'); cr = vr.color_ramp
+    cr.elements[0].position = 0.0; cr.elements[0].color = (1, 1, 1, 1); cr.elements[1].position = vein_w; cr.elements[1].color = (0, 0, 0, 1)
+    nt.links.new(wv.outputs['Fac'], vr.inputs['Fac'])
+    cl = nt.nodes.new('ShaderNodeTexNoise'); cl.inputs['Scale'].default_value = scale * 1.5; cl.inputs['Detail'].default_value = 4.0
+    nt.links.new(mp.outputs['Vector'], cl.inputs['Vector'])
+    base_mix = mix_rgb(nt, 'MIX'); base_mix.inputs['A'].default_value = hex_lin(base); base_mix.inputs['B'].default_value = hex_lin(cloud)
+    nt.links.new(cl.outputs['Fac'], base_mix.inputs['Factor'])
+    vmix = mix_rgb(nt, 'MIX'); vmix.inputs['B'].default_value = hex_lin(vein)
+    nt.links.new(base_mix.outputs['Result'], vmix.inputs['A']); nt.links.new(vr.outputs['Color'], vmix.inputs['Factor'])
+    nt.links.new(vmix.outputs['Result'], b.inputs['Base Color'])
+    rm = nt.nodes.new('ShaderNodeMapRange'); rm.inputs['To Min'].default_value = rough[0]; rm.inputs['To Max'].default_value = rough[1]
+    nt.links.new(cl.outputs['Fac'], rm.inputs['Value']); nt.links.new(rm.outputs['Result'], b.inputs['Roughness'])
+    return m

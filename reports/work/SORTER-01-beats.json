@@ -1,0 +1,15 @@
+[
+ {"frame": 1,   "role": "hook",   "phase": "main",   "sound": "coin_slide",   "label": "coins already sliding along the brass ramp toward the holes"},
+ {"frame": 19,  "role": "beat",   "phase": "main",   "sound": "coin_drop",    "label": "first coin finds its hole and drops"},
+ {"frame": 29,  "role": "beat",   "phase": "main",   "sound": "land_brass",   "label": "first clink: brass column starts"},
+ {"frame": 41,  "role": "beat",   "phase": "main",   "sound": "land_nickel",  "label": "a big nickel coin rides over two smaller holes and drops in the last one"},
+ {"frame": 76,  "role": "beat",   "phase": "main",   "sound": "land_copper",  "label": "copper column rising"},
+ {"frame": 108, "role": "beat",   "phase": "main",   "sound": "land_copper",  "label": "three columns climbing side by side"},
+ {"frame": 144, "role": "beat",   "phase": "main",   "sound": "land_brass",   "label": "columns two-thirds full"},
+ {"frame": 173, "role": "beat",   "phase": "main",   "sound": "land_brass",   "label": "brass column lands flush with its rim"},
+ {"frame": 199, "role": "beat",   "phase": "main",   "sound": "land_nickel",  "label": "last nickel coin seats flush"},
+ {"frame": 202, "role": "payoff", "phase": "payoff", "sound": "columns_full", "label": "all three columns flush with their brass rims", "hold_frames": 45},
+ {"frame": 249, "role": "reset",  "phase": "reset",  "sound": "gate_slide",   "label": "brass gate slides out under the columns"},
+ {"frame": 258, "role": "beat",   "phase": "reset",  "sound": "columns_drop", "label": "all three columns drop into the base"},
+ {"frame": 276, "role": "beat",   "phase": "reset",  "sound": "gate_lock",    "label": "gate slides back and locks; next coins already on the ramp"}
+]

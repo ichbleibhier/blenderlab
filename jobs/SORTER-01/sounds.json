@@ -1,0 +1,1 @@
+{"coin_slide": ["glide", -22], "hole_tick": ["click", -27, 2], "coin_drop": ["pop", -22, 2], "land_copper": ["click", -17, 2], "land_brass": ["click", -16, 2], "land_nickel": ["click", -15, 2], "columns_full": ["thud", -12], "gate_slide": ["glide", -15], "columns_drop": ["thud", -10], "gate_lock": ["press", -14]}
