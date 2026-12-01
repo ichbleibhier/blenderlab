@@ -1,0 +1,22 @@
+{
+  "id": "THREAD-01",
+  "decision": "reject",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "motion": 6,
+    "lighting": 3,
+    "sound": 1,
+    "payoff": 3
+  },
+  "liked": [],
+  "disliked": [
+    "Boring"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-01T12:50:15.372Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
