@@ -1,0 +1,19 @@
+{
+  "id": "DOMES-01",
+  "decision": "approve",
+  "overall": 8,
+  "rating": 8,
+  "dims": null,
+  "liked": [
+    "Photoreal",
+    "Super satisfying",
+    "Want more like this"
+  ],
+  "disliked": [],
+  "note": null,
+  "ai_label": true,
+  "at": "2026-12-01T12:50:39.938Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
