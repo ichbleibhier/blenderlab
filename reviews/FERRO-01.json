@@ -1,0 +1,25 @@
+{
+  "id": "FERRO-01",
+  "decision": "reject",
+  "overall": 2,
+  "rating": 2,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 3,
+    "payoff": 1,
+    "lighting": 3,
+    "sound": 6
+  },
+  "liked": [],
+  "disliked": [
+    "Looks CGI",
+    "Boring",
+    "Weird object"
+  ],
+  "note": null,
+  "ai_label": true,
+  "at": "2026-12-01T04:23:42.394Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
