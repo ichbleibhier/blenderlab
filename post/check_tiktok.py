@@ -14,7 +14,16 @@ except Exception as e:
 posts = [p for p in P.read_jsonl(P.STATE / 'posts.jsonl') if p['platform'] == 'tiktok']
 if not posts:
     print('\nNo TikTok uploads attempted yet. They happen at the posting slots for APPROVED videos.')
-for p in posts[-8:]:
+from collections import Counter
+sent = Counter(p['id'] for p in posts if p.get('slot_index', 0) != -2)
+dups = {k: v for k, v in sent.items() if v > 1}
+if dups:
+    print('\nSent more than once: ' + ', '.join(f'{k} x{v}' for k, v in dups.items()) + '  (an old draft of these can show "Error occurred"; use the newest one)')
+print('\nLast uploads (newest last):')
+posts = [p for p in posts if p.get('slot_index', 0) != -2]
+for p in posts[-10:]:
+    mp4 = P.OUTPUT / p['id'] / f"{p['id']}.mp4"
+    print(f"  file {p['id']}.mp4: {mp4.stat().st_size / 1e6:.1f} MB" if mp4.exists() else f"  file {p['id']}.mp4: MISSING on this PC")
     try:
         st, r = P.tt_status(p['video_id'])
         d = r.get('data') or {}

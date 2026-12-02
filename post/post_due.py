@@ -80,6 +80,7 @@ def reconcile_tiktok(now=None):
     last, _ = tiktok_state(posts)
     for (jid, vid), p in last.items():
         if p.get('status') in TT_OK or p.get('status') == 'failed' or not vid: continue
+        if p.get('status') is None: continue        # uploads from before status tracking: they reached the inbox, never re-send
         try:
             st_, r_ = P.tt_status(vid)
         except Exception as e:
@@ -91,7 +92,7 @@ def reconcile_tiktok(now=None):
         if stat in TT_OK:
             P.append_jsonl(P.STATE / 'posts.jsonl', {**base, 'status': stat})
             P.log(f'tiktok: {jid} confirmed in your TikTok inbox ({stat})')
-        elif stat == 'FAILED' or age_h > 6 or st_ in (400, 404):
+        elif stat == 'FAILED' or (age_h > 6 and stat not in (None,) and stat != 'SEND_TO_USER_INBOX'):
             reason = d_.get('fail_reason') or (r_ or {}).get('error', {}).get('message', '') or f'still {stat or st_} after {age_h:.0f} h'
             P.append_jsonl(P.STATE / 'posts.jsonl', {**base, 'status': 'failed', 'reason': reason})
             P.log(f'tiktok: {jid} never reached your inbox ({reason}); re-queued for the next TikTok slot')
