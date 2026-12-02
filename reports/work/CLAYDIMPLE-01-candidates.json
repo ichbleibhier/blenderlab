@@ -1,0 +1,70 @@
+[
+ {
+  "name": "CLAYDIMPLE-01: brass pestle presses a flower of dimples into porcelain clay on the sand-table set, scraper smooths it",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "Soft/wet sound test (call-and-answer clay press/lift from built real recordings); SANDTABLE-01's approved set and light (lighting 9) with a new material and action; heightfield T1."
+ },
+ {
+  "name": "SUCTION-01: silicone suction cups pressed onto glass and peeled",
+  "format_id": "1.7",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "Weak payoff."
+ },
+ {
+  "name": "FILMPEEL-01: protective film peeled off a lacquer lid",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 2,
+  "why": "Dropped at the gate on 2026-12-02: the film rendered as a silver mirror."
+ },
+ {
+  "name": "DOMINO-01: domino spiral cascade",
+  "format_id": "6.3",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "Well-worn; reset reads as reversed footage."
+ }
+]

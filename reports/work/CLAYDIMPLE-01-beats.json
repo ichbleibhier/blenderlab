@@ -1,0 +1,101 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "carriage_glide",
+  "label": "dish indexing, pestle carriage moving to the centre"
+ },
+ {
+  "frame": 5,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 1: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 27,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 2: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 49,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 3: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 71,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 4: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 93,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 5: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 115,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 6: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 137,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 7: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 159,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_press",
+  "label": "press 8: pestle sinks into the clay (low wet squish)"
+ },
+ {
+  "frame": 172,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "spiral_bloom",
+  "label": "last lift: the flower of eight dimples is complete, pestle parks; soft bloom at f192 after a 0.5 s breath",
+  "hold_frames": 42
+ },
+ {
+  "frame": 214,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "scraper_slide",
+  "label": "scraper slides in over the clay"
+ },
+ {
+  "frame": 230,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "clay_smooth",
+  "label": "dish turns under the scraper, smoothing"
+ },
+ {
+  "frame": 262,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "clay_smooth",
+  "label": "half smooth, half dimpled"
+ },
+ {
+  "frame": 296,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "scraper_up",
+  "label": "scraper lifts and retracts; next press begins"
+ }
+]

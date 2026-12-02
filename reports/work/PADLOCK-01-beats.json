@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "wheel_tick",
+  "label": "wheel 1 already ticking detent by detent"
+ },
+ {
+  "frame": 14,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_tick",
+  "label": "wheel 1 ticks"
+ },
+ {
+  "frame": 26,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_seat",
+  "label": "wheel 1 seats on 2"
+ },
+ {
+  "frame": 46,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_tick",
+  "label": "wheel 2 ticks"
+ },
+ {
+  "frame": 60,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_seat",
+  "label": "wheel 2 seats on 5"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_tick",
+  "label": "wheel 3 ticks"
+ },
+ {
+  "frame": 100,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_seat",
+  "label": "wheel 3 seats on 8"
+ },
+ {
+  "frame": 120,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_tick",
+  "label": "wheel 4 ticks"
+ },
+ {
+  "frame": 134,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wheel_seat",
+  "label": "wheel 4 seats on 0, then a 0.5 s breath"
+ },
+ {
+  "frame": 152,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "shackle_pop",
+  "label": "shackle springs up and swings open; crotales C6",
+  "hold_frames": 60
+ },
+ {
+  "frame": 213,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "shackle_close",
+  "label": "shackle swings back and is pressed home (magnet clack)"
+ },
+ {
+  "frame": 232,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "scramble_whir",
+  "label": "wheels scramble under a soft whir"
+ },
+ {
+  "frame": 260,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "scramble_whir",
+  "label": "scramble settles on new digits"
+ }
+]

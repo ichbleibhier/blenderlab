@@ -1,0 +1,101 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "tile_slide",
+  "label": "first azulejo tile already sliding down its lane"
+ },
+ {
+  "frame": 24,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 1 seats (marimba note 1 of the pentatonic climb)"
+ },
+ {
+  "frame": 43,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 2 seats (marimba note 2 of the pentatonic climb)"
+ },
+ {
+  "frame": 62,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 3 seats (marimba note 3 of the pentatonic climb)"
+ },
+ {
+  "frame": 81,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 4 seats (marimba note 4 of the pentatonic climb)"
+ },
+ {
+  "frame": 100,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 5 seats (marimba note 5 of the pentatonic climb)"
+ },
+ {
+  "frame": 119,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 6 seats (marimba note 6 of the pentatonic climb)"
+ },
+ {
+  "frame": 138,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 7 seats (marimba note 7 of the pentatonic climb)"
+ },
+ {
+  "frame": 157,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_seat",
+  "label": "tile 8 seats (marimba note 8 of the pentatonic climb)"
+ },
+ {
+  "frame": 185,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "medallion_complete",
+  "label": "ninth tile seats after a silent slide: the medallion completes, celesta C6",
+  "hold_frames": 43
+ },
+ {
+  "frame": 228,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "gate_drop",
+  "label": "brass gate drops"
+ },
+ {
+  "frame": 238,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "tiles_exit",
+  "label": "all nine slide out of frame (soft whoosh)"
+ },
+ {
+  "frame": 267,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "gate_rise",
+  "label": "gate swings back up"
+ },
+ {
+  "frame": 276,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "gate_latch",
+  "label": "gate latches; next tile enters"
+ }
+]

@@ -1,0 +1,70 @@
+{
+ "clay_press": {
+  "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+  "gain_db": -11,
+  "pitch_var": 0.05
+ },
+ "clay_lift": {
+  "takes": [
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_0",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_1",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_2",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_4"
+  ],
+  "gain_db": -15,
+  "pitch_var": 0.04,
+  "semitones": [
+   2
+  ]
+ },
+ "carriage_glide": {
+  "takes": "lib:earshot/slide/slide__panel_*",
+  "gain_db": -27,
+  "max_per_100ms": 1
+ },
+ "spiral_bloom": {
+  "takes": "lib:proc/payoff_bloom/*",
+  "gain_db": -19,
+  "layers": [
+   {
+    "takes": [
+     "lib:earshot/notes/felt_piano__05_C5",
+     "lib:earshot/notes/felt_piano__05_C5",
+     "lib:earshot/notes/felt_piano__05_C5"
+    ],
+    "gain_db": -23,
+    "pitch_var": 0.0
+   }
+  ]
+ },
+ "scraper_slide": {
+  "takes": "lib:earshot/whoosh/whoosh__soft_*",
+  "gain_db": -24
+ },
+ "scraper_down": {
+  "takes": [
+   "lib:earshot/thump/thump__soft_2",
+   "lib:earshot/thump/thump__soft_3",
+   "lib:earshot/thump/thump__door_1"
+  ],
+  "gain_db": -15
+ },
+ "clay_smooth": {
+  "takes": [
+   "lib:earshot/built/sand_slice_soft/sand_slice_soft_0",
+   "lib:earshot/built/sand_slice_soft/sand_slice_soft_4",
+   "lib:proc/sand_pour/sand_pour_02",
+   "lib:proc/sand_pour/sand_pour_07"
+  ],
+  "gain_db": -15,
+  "pitch_var": 0.05,
+  "max_per_100ms": 1
+ },
+ "scraper_up": {
+  "takes": "lib:earshot/whoosh/whoosh__airy_*",
+  "gain_db": -26
+ },
+ "_mix": {
+  "room": 0.09
+ }
+}

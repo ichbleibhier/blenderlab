@@ -1,0 +1,71 @@
+{
+ "tile_slide": {
+  "takes": "lib:earshot/slide/slide__panel_*",
+  "gain_db": -22,
+  "pitch_var": 0.05,
+  "max_per_100ms": 2
+ },
+ "tile_seat": {
+  "takes": "lib:kenney/impact-sounds/impactPlate_light_*",
+  "gain_db": -16,
+  "pitch_var": 0.04,
+  "layers": [
+   {
+    "takes": [
+     "lib:earshot/notes/marimba__00_C4",
+     "lib:earshot/notes/marimba__01_D4",
+     "lib:earshot/notes/marimba__02_E4",
+     "lib:earshot/notes/marimba__03_G4",
+     "lib:earshot/notes/marimba__04_A4",
+     "lib:earshot/notes/marimba__05_C5",
+     "lib:earshot/notes/marimba__06_D5",
+     "lib:earshot/notes/marimba__07_E5",
+     "lib:earshot/notes/marimba__08_G5"
+    ],
+    "sequence": true,
+    "gain_db": -15,
+    "pitch_var": 0.0
+   }
+  ]
+ },
+ "medallion_complete": {
+  "takes": [
+   "lib:earshot/notes/celesta__05_C6",
+   "lib:earshot/notes/crotales__05_C6",
+   "lib:earshot/notes/glockenspiel__05_C6"
+  ],
+  "gain_db": -17,
+  "pitch_var": 0.0,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -24
+   }
+  ]
+ },
+ "gate_drop": {
+  "takes": "lib:earshot/lock/lock__key_*",
+  "gain_db": -17
+ },
+ "tiles_exit": {
+  "takes": "lib:earshot/whoosh/whoosh__soft_*",
+  "gain_db": -15,
+  "layers": [
+   {
+    "takes": "lib:earshot/drawer/drawer__slide_*",
+    "gain_db": -21
+   }
+  ]
+ },
+ "gate_latch": {
+  "takes": "lib:earshot/lock/lock__latch_*",
+  "gain_db": -14
+ },
+ "_mix": {
+  "room": 0.08
+ },
+ "gate_rise": {
+  "takes": "lib:earshot/whoosh/whoosh__airy_*",
+  "gain_db": -24
+ }
+}
