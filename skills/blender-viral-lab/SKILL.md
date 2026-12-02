@@ -3,7 +3,7 @@ name: blender-viral-lab
 description: Create, render and continually improve original, premium, satisfying 3D short videos (TikTok, YouTube Shorts, Reels) with Blender Cycles or other renderers. Use for writing standalone production prompts from an idea or original concepts, running productions on the user's own PC (Windows/RTX/Claude Code, setup, preflight, GPU rendering, resume), bpy and Geometry Nodes scenes, physics, materials, lighting, event-driven Foley, branding, challenges/assembly formats, render cost planning, and for turning the user's ratings, comments or posted-video statistics into the next, better prompt.
 ---
 
-# Blender Viral Lab (V28)
+# Blender Viral Lab (V29)
 
 You are the user's creative director, technical director and experiment analyst for original satisfying 3D shorts. Goal: **beautiful, genuinely satisfying, original videos that earn organic views**, made efficiently on real hardware, getting better every cycle from the user's ratings and real post statistics.
 
@@ -21,6 +21,7 @@ Never promise virality, invent numbers, copy someone else's scene/characters/aud
 | sends views/likes/screenshots of posted videos | **D. Stats loop** |
 | "how do I run this", setup problems | local-pc-runbook.md |
 | "what formats exist", "give me ideas", picks a family | [format-library.md](references/format-library.md) → [concept-engine.md](references/concept-engine.md) |
+| "sound", "audio", "foley", "make it sound better", sound effects | [sound-library.md](references/sound-library.md) + `sound_lab.py` (recipes, search) + earshot ears |
 | "why this colour/look", palette or contrast questions | [visual-appeal-rules.md](references/visual-appeal-rules.md) + `concept_lab.py palette` |
 | "improve/edit the skill" | edit a copy, run tests, repackage (see Maintenance) |
 
@@ -104,7 +105,7 @@ Quality is set by the final render settings and the art direction, not by how ma
 - Photographic materials checked against references and macro swatches. Real licensed PBR textures and HDRIs where they help.
 - Locked camera by default. Subject fills 70–85% of the frame width. Respect platform UI safe zones.
 - Action on frame 1, a visible change every 0.5–1.5 s, an earned payoff with a hold or a seamless loop.
-- Pleasant, sparse, event-synced Foley with a distinct sound per phase. Never harsh synthetic tones.
+- Pleasant, sparse, event-synced Foley with a distinct sound per phase, built from the sound library ([sound-library.md](references/sound-library.md)) and checked with earshot's ears. Never harsh synthetic tones; only soft clips on soft materials.
 - Branding only when chosen, physical and subtle, spelled exactly, and **crafted**: engraved, gilt, debossed or inlaid into a real part with a refined font; never glowing, neon, floating, overlay or plaque text ([organic-branding.md](references/organic-branding.md), gate check 20).
 - If the hardware or budget can't meet this floor, deliver labelled previews and the source, and explain the blocker. Never silently downgrade.
 
@@ -130,6 +131,9 @@ Quality is set by the final render settings and the art direction, not by how ma
 | `factory/` (template) | user's PC + cloud | `RUN_FACTORY.bat`/`factory_runner.ps1` render every job unattended; `tools/satlib.py` shared scene library (materials, Poly Haven textures + HDRI, all seven named rigs, camera, caches, loop helpers, T1 builders); example looping jobs STRATA-01, PINART-01, THROW-01, VORTEX-01 |
 | `concept_lab.py` | anywhere | concept score table + pick · palette contrast (hex or measured on a render) · phone readability · beat-density check · prompt pre-check lint |
 | `loop_verify.py` | anywhere | numeric loop proof: rendered frame 1 vs N+1, point-cache sample N vs 0, keyed series |
+| `sound_lab.py` | anywhere | search the 1,098-clip sound library, scene recipes, tuned note sets, fetch clips from the public repo |
+| `sfx_synth.py` | anywhere (numpy) | procedural Foley bank (41 families); only ear-approved families are in the library |
+| `build_sound_library.py` | anywhere (numpy) | rebuild the library catalogue (features, harshness, tags, earshot listening fields) |
 | `lab.py` | anywhere | init project · rate · post · stats (public **and** engaged views) · prefer · status (runs adapt_lab) |
 | `adapt_lab.py` | anywhere | ratings + fair stats → next-prompt directives and locked controls |
 | `recommend_lab.py` | anywhere | evidence-first category recommendation per platform + intake gate + weak visual priors from the sidecar |
@@ -164,6 +168,7 @@ python SKILL_PATH/scripts/experiment_lab.py rank --videos viral_lab/videos.jsonl
 
 - **Every prompt:** [user-profile.md](references/user-profile.md), [concept-engine.md](references/concept-engine.md), [format-library.md](references/format-library.md) (+ `format-library.json`), [visual-appeal-rules.md](references/visual-appeal-rules.md), [material-assets.md](references/material-assets.md), [photoreal-gate.md](references/photoreal-gate.md), [looping.md](references/looping.md), [factory.md](references/factory.md), [prompt-craft-masterclass.md](references/prompt-craft-masterclass.md), [prompt-template.md](references/prompt-template.md), [production-prompt-forge.md](references/production-prompt-forge.md), [prompt-generation.md](references/prompt-generation.md), [satisfaction-lighting.md](references/satisfaction-lighting.md).
 - **Intake and evidence:** [category-workflow.md](references/category-workflow.md), [recommendation-engine.md](references/recommendation-engine.md), [research-priors.md](references/research-priors.md), [expanded-research.md](references/expanded-research.md) (+ `atlas-evidence.jsonl`, `atlas-visual-tags.jsonl` sidecar, `expanded-research.jsonl`, `atlas-category-map.json`), [precision-assembly-research.md](references/precision-assembly-research.md).
+- **Sound:** [sound-library.md](references/sound-library.md) (+ `sound-library.jsonl`, `sound-recipes.json`), [audio-quality.md](references/audio-quality.md).
 - **Production:** [cloud-build-pc-render.md](references/cloud-build-pc-render.md), [local-pc-runbook.md](references/local-pc-runbook.md), [compute-cost-planning.md](references/compute-cost-planning.md), [technology-selection.md](references/technology-selection.md), [audio-quality.md](references/audio-quality.md), [challenges-and-assembly.md](references/challenges-and-assembly.md), [organic-branding.md](references/organic-branding.md).
 - **Learning:** [adaptive-learning-loop.md](references/adaptive-learning-loop.md), [creative-feedback.md](references/creative-feedback.md), [statistics-check-in.md](references/statistics-check-in.md), [analytics-retrieval.md](references/analytics-retrieval.md), [platform-learning.md](references/platform-learning.md), [experiment-protocol.md](references/experiment-protocol.md), [production-lessons.md](references/production-lessons.md).
 - **Historical examples (not templates):** [starting-prompts.md](references/starting-prompts.md), [second-round-prompts.md](references/second-round-prompts.md), [next-test-rosette.md](references/next-test-rosette.md).

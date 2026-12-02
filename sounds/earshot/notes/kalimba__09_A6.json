@@ -1,0 +1,1 @@
+{"design": "note/kalimba", "want": "a kalimba note, tuned A6 (C pentatonic step 09)", "material": "tonal", "action": "note", "roles": "sequence,payoff", "formats": "ascending sequences: each seat/press/stack = next note"}

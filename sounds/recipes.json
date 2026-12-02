@@ -1,0 +1,335 @@
+{
+ "clay": {
+  "use": "clay press / emboss / roller / slice (STRATA, EMBOSS). Low, wet, rounded; nothing bright on the clay itself (THROW-01: \"too harsh, doesn't sound like clay\").",
+  "cues": {
+   "press": {
+    "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+    "gain_db": -9,
+    "pitch_var": 0.06,
+    "layers": [
+     {
+      "takes": "lib:kenney/impact-sounds/impactSoft_medium_*",
+      "gain_db": -20
+     }
+    ]
+   },
+   "lift": {
+    "takes": "lib:earshot/built/clay_lift_soft/clay_lift_soft_*",
+    "gain_db": -11
+   },
+   "roll": {
+    "takes": "lib:earshot/built/dough_slap_soft/dough_slap_soft_*",
+    "gain_db": -15,
+    "pitch_var": 0.08,
+    "max_per_100ms": 1
+   },
+   "slice": {
+    "takes": "lib:earshot/built/sand_slice_soft/sand_slice_soft_*",
+    "gain_db": -14
+   },
+   "mark_punch": {
+    "takes": "lib:earshot/stapler/stapler__press_*",
+    "gain_db": -18
+   },
+   "payoff": {
+    "takes": "lib:proc/payoff_bloom/payoff_bloom_*",
+    "gain_db": -24
+   },
+   "_mix": {
+    "room": 0.08
+   }
+  }
+ },
+ "silicone": {
+  "use": "silicone domes / pop-it / suction (DOMES, POPRING). Every pop slightly different; the reset wave climbs a scale.",
+  "cues": {
+   "dome_pop": {
+    "takes": [
+     "lib:earshot/built/silicone_pop/silicone_pop_*",
+     "lib:earshot/bubblewrap/bubblewrap__pop_*"
+    ],
+    "gain_db": -10,
+    "pitch_var": 0.07,
+    "max_per_100ms": 3
+   },
+   "dome_return": {
+    "takes": "lib:earshot/pop/pop__soft_*",
+    "gain_db": -16,
+    "pitch_var": 0.03,
+    "semitones": [
+     0,
+     2,
+     4,
+     7,
+     9,
+     12,
+     14,
+     16
+    ],
+    "max_per_100ms": 4
+   },
+   "roller_roll": {
+    "takes": "lib:earshot/slide/slide__panel_*",
+    "gain_db": -20,
+    "max_per_100ms": 1
+   },
+   "payoff": {
+    "takes": "lib:earshot/notes/kalimba__*",
+    "sequence": true,
+    "gain_db": -18
+   },
+   "_mix": {
+    "room": 0.1
+   }
+  }
+ },
+ "precision_metal": {
+  "use": "nuts on threads, latches, gauges, precision fits (THREAD). Spin whir, firm seats, ascending bell per seat.",
+  "cues": {
+   "land": {
+    "takes": "lib:earshot/tick/tick__metal_*",
+    "gain_db": -16
+   },
+   "spin": {
+    "takes": "lib:earshot/built/thread_spin_soft/thread_spin_soft_*",
+    "gain_db": -18,
+    "max_per_100ms": 1
+   },
+   "seat": {
+    "takes": "lib:earshot/lock/lock__latch_*",
+    "gain_db": -10,
+    "layers": [
+     {
+      "takes": "lib:earshot/notes/glockenspiel__*",
+      "sequence": true,
+      "gain_db": -22
+     }
+    ]
+   },
+   "magnet": {
+    "takes": "lib:earshot/built/magnet_clack/magnet_clack_*",
+    "gain_db": -10
+   },
+   "payoff": {
+    "takes": "lib:earshot/notes/crotales__0[0-4]*",
+    "sequence": true,
+    "gain_db": -18
+   },
+   "_mix": {
+    "room": 0.12
+   }
+  }
+ },
+ "marbles_pins": {
+  "use": "marbles, bearings, pin fields, Galton boards. Tiny clicks thinned so they never machine-gun.",
+  "cues": {
+   "marble_hit": {
+    "takes": [
+     "lib:kenney/impact-sounds/impactGlass_light_*",
+     "lib:earshot/tock/tock__glass_*"
+    ],
+    "gain_db": -16,
+    "pitch_var": 0.1,
+    "max_per_100ms": 3
+   },
+   "marble_roll": {
+    "takes": "lib:kenney/casino-audio/dice-shake-*",
+    "gain_db": -22,
+    "max_per_100ms": 1
+   },
+   "pin_click": {
+    "takes": "lib:earshot/tick/tick__metal_*",
+    "gain_db": -20,
+    "pitch_var": 0.12,
+    "max_per_100ms": 4
+   },
+   "cascade": {
+    "takes": "lib:proc/pin_cascade/pin_cascade_*",
+    "gain_db": -14
+   },
+   "payoff": {
+    "takes": "lib:proc/glass_chime_note/glass_chime_note_*",
+    "sequence": true,
+    "gain_db": -20
+   },
+   "_mix": {
+    "room": 0.1
+   }
+  }
+ },
+ "stacking": {
+  "use": "coins, chips, tiles, rings stacking or nesting: each piece one note higher.",
+  "cues": {
+   "stack": {
+    "takes": [
+     "lib:kenney/casino-audio/chips-stack-*",
+     "lib:earshot/chips/chips__stack_*"
+    ],
+    "gain_db": -12,
+    "max_per_100ms": 2,
+    "layers": [
+     {
+      "takes": "lib:earshot/notes/marimba__*",
+      "sequence": true,
+      "gain_db": -20
+     }
+    ]
+   },
+   "coin_settle": {
+    "takes": "lib:earshot/coin/coin__drop_*",
+    "gain_db": -12
+   },
+   "slide": {
+    "takes": "lib:kenney/casino-audio/card-slide-*",
+    "gain_db": -18
+   }
+  }
+ },
+ "wood_blocks": {
+  "use": "dominoes, walnut blocks, puzzle boxes, drawers.",
+  "cues": {
+   "knock": {
+    "takes": [
+     "lib:earshot/knock/knock__desk_*",
+     "lib:proc/walnut_tap/walnut_tap_*"
+    ],
+    "gain_db": -12,
+    "pitch_var": 0.08,
+    "max_per_100ms": 3
+   },
+   "heavy": {
+    "takes": "lib:kenney/impact-sounds/impactWood_heavy_*",
+    "gain_db": -12
+   },
+   "drawer": {
+    "takes": [
+     "lib:earshot/open/open__drawer_*",
+     "lib:earshot/close/close__drawer_*"
+    ],
+    "gain_db": -12
+   },
+   "payoff": {
+    "takes": "lib:earshot/notes/marimba__*",
+    "sequence": true,
+    "gain_db": -18
+   }
+  }
+ },
+ "glass_ceramic": {
+  "use": "glass, crystal, ceramic: bright but never piercing (keep gain low, short).",
+  "cues": {
+   "tap": {
+    "takes": [
+     "lib:earshot/glass/glass__tap_*",
+     "lib:earshot/tock/tock__glass_*"
+    ],
+    "gain_db": -16
+   },
+   "set_down": {
+    "takes": [
+     "lib:earshot/glass/glass__set_*",
+     "lib:earshot/cup/cup__set_*"
+    ],
+    "gain_db": -13
+   },
+   "ceramic": {
+    "takes": "lib:earshot/plate/plate__ceramic_*",
+    "gain_db": -14
+   },
+   "payoff": {
+    "takes": "lib:earshot/notes/wine_glass__*",
+    "sequence": true,
+    "gain_db": -20
+   }
+  }
+ },
+ "liquid": {
+  "use": "drips, honey, slime, water.",
+  "cues": {
+   "drip": {
+    "takes": [
+     "lib:earshot/drip/drip__plink_*",
+     "lib:earshot/drip/drip__bloop_*"
+    ],
+    "gain_db": -14,
+    "pitch_var": 0.1
+   },
+   "thick_drip": {
+    "takes": "lib:earshot/built/honey_drip/honey_drip_*",
+    "gain_db": -12
+   },
+   "plop": {
+    "takes": "lib:earshot/water/water__drop_*",
+    "gain_db": -14
+   }
+  }
+ },
+ "sand": {
+  "use": "kinetic sand, grains, gravel.",
+  "cues": {
+   "slice": {
+    "takes": "lib:earshot/built/sand_slice_soft/sand_slice_soft_*",
+    "gain_db": -12
+   },
+   "pour": {
+    "takes": "lib:proc/sand_pour/sand_pour_*",
+    "gain_db": -18,
+    "max_per_100ms": 1
+   },
+   "crunch": {
+    "takes": "lib:earshot/step/step__gravel_*",
+    "gain_db": -16
+   }
+  }
+ },
+ "paper_cards": {
+  "use": "cards, paper, book pages, flip tiles.",
+  "cues": {
+   "flip": {
+    "takes": [
+     "lib:kenney/casino-audio/card-place-*",
+     "lib:earshot/paper/paper__card_*"
+    ],
+    "gain_db": -14,
+    "max_per_100ms": 3
+   },
+   "slide": {
+    "takes": "lib:earshot/slide/slide__paper_*",
+    "gain_db": -16
+   },
+   "page": {
+    "takes": "lib:earshot/paper/paper__page_*",
+    "gain_db": -15
+   }
+  }
+ },
+ "sweeteners": {
+  "use": "payoff and reset sweeteners, always 12-24 dB under the action. Never music, never a riser on every beat.",
+  "cues": {
+   "payoff_bloom": {
+    "takes": "lib:proc/payoff_bloom/payoff_bloom_*",
+    "gain_db": -24
+   },
+   "payoff_chime_seq": {
+    "takes": "lib:earshot/notes/celesta__*",
+    "sequence": true,
+    "gain_db": -20
+   },
+   "build_up": {
+    "takes": "lib:proc/soft_riser/soft_riser_*",
+    "gain_db": -26
+   },
+   "reset_whoosh": {
+    "takes": [
+     "lib:earshot/whoosh/whoosh__soft_*",
+     "lib:earshot/swoosh/swoosh__in_*"
+    ],
+    "gain_db": -22
+   },
+   "reset_breath": {
+    "takes": "lib:earshot/rise/rise__breath_*",
+    "gain_db": -26
+   }
+  }
+ }
+}

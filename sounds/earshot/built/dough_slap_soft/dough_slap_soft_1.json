@@ -1,0 +1,1 @@
+{"design": "earshot build", "want": "soft dough slapped onto wood (soft: low-passed for soft materials)", "material": "clay", "action": "slap", "roles": "beat,reset", "formats": "", "fit_z_build": 1.8, "recipe": "parts: camera/shutter; step/mud (stretched 1.34 times)"}

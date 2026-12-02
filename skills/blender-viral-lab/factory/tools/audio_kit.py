@@ -88,7 +88,10 @@ def thin(events, cues, fps):
     return out
 
 
-def mix(events, cues, fps, duration, seed=7, takes_cache=None):
+def mix(events, cues, fps, duration, seed=7, takes_cache=None, loop=False):
+    """loop=True: a tail that runs past the end wraps to the start (seamless looping soundtrack).
+    cue 'sequence': true plays the takes in order, one per event (tuned notes climbing a scale);
+    event 'pitch' (ratio) and cue 'semitones' (list cycled per event) transpose the take."""
     rng = random.Random(seed)
     n = int(round(duration * SR))
     L = [0.0] * n; R = [0.0] * n
@@ -100,8 +103,11 @@ def mix(events, cues, fps, duration, seed=7, takes_cache=None):
         if not cue:
             report.append({'frame': e['frame'], 'type': e['type'], 'skipped': 'no cue defined'}); continue
         takes = cue['takes']
-        i = rot.get(e['type'], rng.randrange(len(takes)))
-        rot[e['type']] = (i + 1 + rng.randrange(max(1, len(takes) - 1))) % len(takes) if len(takes) > 1 else 0
+        if cue.get('sequence'):
+            occ = rot.get(('seq', e['type']), 0); rot[('seq', e['type'])] = occ + 1; i = occ % len(takes)
+        else:
+            i = rot.get(e['type'], rng.randrange(len(takes)))
+            rot[e['type']] = (i + 1 + rng.randrange(max(1, len(takes) - 1))) % len(takes) if len(takes) > 1 else 0
         path = takes[i]
         if isinstance(path, str):
             if path not in takes_cache:
@@ -110,7 +116,10 @@ def mix(events, cues, fps, duration, seed=7, takes_cache=None):
         else:
             l, r = path
         pv = cue.get('pitch_var', 0.04)
-        ratio = 1.0 + rng.uniform(-pv, pv)
+        ratio = (1.0 + rng.uniform(-pv, pv)) * float(e.get('pitch', 1.0))
+        if cue.get('semitones'):
+            occ = rot.get(('st', e['type']), 0); rot[('st', e['type'])] = occ + 1
+            ratio *= 2 ** (cue['semitones'][occ % len(cue['semitones'])] / 12.0)
         l2, r2 = fade(resample(l, ratio)), fade(resample(r, ratio))
         inten = max(0.0, min(1.0, e.get('intensity', 0.7)))
         g = 10 ** (cue.get('gain_db', -6) / 20) * (0.35 + 0.65 * inten)
@@ -118,11 +127,39 @@ def mix(events, cues, fps, duration, seed=7, takes_cache=None):
         gl, gr = math.cos((pan + 1) * math.pi / 4) * g * math.sqrt(2), math.sin((pan + 1) * math.pi / 4) * g * math.sqrt(2)
         t = e['frame'] / fps + (cue.get('offset_ms', 0) + rng.uniform(-1, 1) * cue.get('jitter_ms', 8)) / 1000
         start = max(0, int(t * SR))
-        for k in range(min(len(l2), n - start)):
-            L[start + k] += l2[k] * gl; R[start + k] += r2[k] * gr
+        if loop:
+            for k in range(len(l2)):
+                j = (start + k) % n
+                L[j] += l2[k] * gl; R[j] += r2[k] * gr
+        else:
+            for k in range(min(len(l2), n - start)):
+                L[start + k] += l2[k] * gl; R[start + k] += r2[k] * gr
         report.append({'frame': e['frame'], 'type': e['type'], 'take': path if isinstance(path, str) else 'synthetic',
                        'time_s': round(t, 4), 'pitch_ratio': round(ratio, 4), 'gain': round(g, 4)})
     return L, R, report
+
+
+def room(L, R, amount=0.12, size=1.0, loop=True):
+    """Small-room reverb (Schroeder: 4 combs + 2 allpasses per channel, decorrelated L/R). With loop=True the
+    signal is run twice and the second pass kept, so the tail at the end flows into frame 1 (seamless loop)."""
+    if amount <= 0:
+        return L, R
+    def rev(x, combs, aps):
+        n = len(x); src = x + x if loop else x
+        out = [0.0] * len(src)
+        for d, g in combs:
+            d = max(1, int(d * size)); buf = [0.0] * d; i = 0; lp = 0.0
+            for t, v in enumerate(src):
+                y = buf[i]; lp = y * 0.7 + lp * 0.3
+                buf[i] = v + lp * g; i = (i + 1) % d; out[t] += y * 0.25
+        for d, g in aps:
+            d = max(1, int(d * size)); buf = [0.0] * d; i = 0
+            for t in range(len(out)):
+                b = buf[i]; v = out[t]; y = -g * v + b; buf[i] = v + g * y; out[t] = y; i = (i + 1) % d
+        return out[n:] if loop else out
+    wl = rev(L, ((1557, 0.80), (1617, 0.79), (1491, 0.78), (1422, 0.77)), ((225, 0.5), (556, 0.5)))
+    wr = rev(R, ((1580, 0.80), (1640, 0.79), (1514, 0.78), (1445, 0.77)), ((248, 0.5), (579, 0.5)))
+    return [a + amount * b for a, b in zip(L, wl)], [a + amount * b for a, b in zip(R, wr)]
 
 
 def limit(L, R, peak_db=-8.0):

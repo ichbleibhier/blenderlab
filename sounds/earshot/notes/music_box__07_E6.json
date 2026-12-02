@@ -1,0 +1,1 @@
+{"design": "note/music_box", "want": "a music box note, tuned E6 (C pentatonic step 07)", "material": "tonal", "action": "note", "roles": "sequence,payoff", "formats": "ascending sequences: each seat/press/stack = next note"}

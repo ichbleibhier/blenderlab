@@ -1,0 +1,1 @@
+{"design": "note/wine_glass", "want": "a wine glass ringing, tuned C6 (C pentatonic step 05)", "material": "tonal", "action": "note", "roles": "sequence,payoff", "formats": "ascending sequences: each seat/press/stack = next note"}
