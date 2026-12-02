@@ -1,0 +1,24 @@
+{
+  "id": "CLAYDIMPLE-01",
+  "decision": "approve",
+  "overall": 7,
+  "rating": 7,
+  "dims": {
+    "photoreal": 7,
+    "motion": 7,
+    "lighting": 8,
+    "sound": 7
+  },
+  "liked": [
+    "Photoreal",
+    "Love the materials",
+    "Great sound"
+  ],
+  "disliked": [],
+  "note": null,
+  "ai_label": true,
+  "at": "2026-12-02T12:36:18.211Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
