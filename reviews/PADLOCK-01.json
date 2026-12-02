@@ -1,0 +1,25 @@
+{
+  "id": "PADLOCK-01",
+  "decision": "approve",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 8,
+    "motion": 6,
+    "payoff": 4,
+    "sound": 8
+  },
+  "liked": [
+    "Photoreal",
+    "Love the materials"
+  ],
+  "disliked": [
+    "Boring"
+  ],
+  "note": "The texture on the lock’s top is messed up",
+  "ai_label": false,
+  "at": "2026-12-02T12:35:19.511Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
