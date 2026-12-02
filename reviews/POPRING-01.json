@@ -1,0 +1,29 @@
+{
+  "id": "POPRING-01",
+  "decision": "approve",
+  "overall": 9,
+  "rating": 9,
+  "dims": {
+    "photoreal": 7,
+    "satisfying": 9,
+    "motion": 6,
+    "payoff": 8,
+    "lighting": 7,
+    "sound": 9,
+    "loop": 7
+  },
+  "liked": [
+    "Super satisfying",
+    "Photoreal",
+    "Want more like this",
+    "Great sound",
+    "Perfect loop"
+  ],
+  "disliked": [],
+  "note": "Loved it just the materials didn’t clash well",
+  "ai_label": false,
+  "at": "2026-12-02T02:41:40.109Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
