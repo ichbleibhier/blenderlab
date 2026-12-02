@@ -1,0 +1,29 @@
+{
+  "id": "SANDTABLE-01",
+  "decision": "approve",
+  "overall": 8,
+  "rating": 8,
+  "dims": {
+    "photoreal": 6,
+    "satisfying": 6,
+    "motion": 4,
+    "originality": 7,
+    "lighting": 9,
+    "sound": 2,
+    "loop": 6
+  },
+  "liked": [
+    "Photoreal",
+    "Super satisfying"
+  ],
+  "disliked": [
+    "Too fast",
+    "Bad sound"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-02T03:55:53.508Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
