@@ -1,0 +1,108 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "port_release",
+  "label": "first rainbow marble rolls out of the brass column port onto the spiral"
+ },
+ {
+  "frame": 23,
+  "role": "beat",
+  "phase": "main",
+  "sound": "port_release",
+  "label": "marble 2 released; marbles roll down three turns of the brass spiral"
+ },
+ {
+  "frame": 45,
+  "role": "beat",
+  "phase": "main",
+  "sound": "port_release",
+  "label": "marble 3 released; marbles roll down three turns of the brass spiral"
+ },
+ {
+  "frame": 67,
+  "role": "beat",
+  "phase": "main",
+  "sound": "port_release",
+  "label": "marble 4 released; marbles roll down three turns of the brass spiral"
+ },
+ {
+  "frame": 87,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 1 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 107,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 2 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 128,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 3 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 148,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 4 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 168,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 5 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 188,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 6 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 208,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_click",
+  "label": "marble 7 clicks into the row on the straight tray (glass clink, pitch climbs)"
+ },
+ {
+  "frame": 224,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "row_chime",
+  "label": "PAYOFF after a 0.4 s hush: the full rainbow row of seven, small-bell chime; hold 1.1 s",
+  "hold_frames": 33
+ },
+ {
+  "frame": 257,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "gate_flip",
+  "label": "RESET beat: the end stop flips down (wood tock)"
+ },
+ {
+  "frame": 266,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "marble_drop",
+  "label": "marbles roll off the end one by one into the drop hole (soft thumps)"
+ },
+ {
+  "frame": 288,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "gate_reset",
+  "label": "end stop swings back up (soft drawer close)"
+ }
+]

@@ -1,0 +1,72 @@
+{
+ "port_release": {
+  "takes": "lib:earshot/tock/tock__wood_*",
+  "gain_db": -26,
+  "pitch_var": 0.06,
+  "max_per_100ms": 1
+ },
+ "marble_roll": {
+  "takes": "lib:kenney/casino-audio/dice-throw-*",
+  "gain_db": -21,
+  "pitch_var": 0.08,
+  "max_per_100ms": 1,
+  "layers": [
+   {
+    "takes": "lib:earshot/slide/slide__panel_*",
+    "gain_db": -29
+   }
+  ]
+ },
+ "marble_click": {
+  "takes": "lib:earshot/bottle/bottle__clink_*",
+  "gain_db": -20,
+  "pitch_var": 0.0,
+  "semitones": [
+   -5,
+   -3,
+   -1,
+   0,
+   2,
+   4,
+   5
+  ],
+  "max_per_100ms": 2
+ },
+ "row_chime": {
+  "takes": [
+   "lib:earshot/notes/crotales__00_C5",
+   "lib:earshot/notes/crotales__02_E5",
+   "lib:earshot/notes/crotales__03_G5"
+  ],
+  "sequence": true,
+  "gain_db": -18,
+  "layers": [
+   {
+    "takes": "lib:earshot/bottle/bottle__clink_*",
+    "gain_db": -23
+   }
+  ]
+ },
+ "gate_flip": {
+  "takes": "lib:earshot/tock/tock__wood_*",
+  "gain_db": -18,
+  "pitch_var": 0.04
+ },
+ "marble_drop": {
+  "takes": "lib:earshot/thump/thump__soft_*",
+  "gain_db": -19,
+  "pitch_var": 0.08,
+  "max_per_100ms": 2
+ },
+ "row_roll": {
+  "takes": "lib:kenney/casino-audio/dice-throw-*",
+  "gain_db": -19
+ },
+ "gate_reset": {
+  "takes": "lib:earshot/close/close__drawer_*",
+  "gain_db": -22
+ },
+ "_mix": {
+  "room": 0.1
+ }
+}

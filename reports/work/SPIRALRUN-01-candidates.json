@@ -1,0 +1,87 @@
+[
+ {
+  "name": "POPBOX-01: pop-it music box, felt hammers pop a 7x7 coral sheet row by row, each pop a note; the popped cups form a heart",
+  "format_id": "16.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "DOMES-01 \"Want more like this\" + POPRING 9/10: same silicone engine, new music-box mechanic (each pop is a note), heart payoff, low rails."
+ },
+ {
+  "name": "SPIRALRUN-01: rainbow glass marbles roll down a brass spiral and click into a row; end stop drops them",
+  "format_id": "3.3",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "A familiar desk toy (marble spiral run), brass + ebonised walnut + rainbow glass, rigid keyframes T1; payoff is a completed rainbow row."
+ },
+ {
+  "name": "BUBBLEWRAP-01: roller pops bubble wrap",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 3,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "clear film is a CGI risk"
+ },
+ {
+  "name": "WAXSEAL-01: wax seal stamped",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "poured wax reads CGI"
+ },
+ {
+  "name": "SPRINGS-01: brass springs compressed",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 3,
+   "beats_per_second": 4,
+   "payoff_phone": 2,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "payoff weak"
+ }
+]

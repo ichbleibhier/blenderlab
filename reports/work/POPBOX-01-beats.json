@@ -1,0 +1,101 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "carriage_return",
+  "label": "brass hammer carriage already gliding in over the coral sheet"
+ },
+ {
+  "frame": 6,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carriage_step",
+  "label": "carriage seats on row 1"
+ },
+ {
+  "frame": 13,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 1: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 32,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 2: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 54,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 3: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 76,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 4: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 101,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 5: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 126,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 6: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 151,
+  "role": "beat",
+  "phase": "main",
+  "sound": "hammer_note",
+  "label": "row 7: felt hammers play the row, each struck dome pops through and plays a music-box note"
+ },
+ {
+  "frame": 160,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carriage_glide",
+  "label": "carriage glides off the far edge"
+ },
+ {
+  "frame": 180,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "heart_chime",
+  "label": "PAYOFF after a 0.35 s breath: the popped cups form a heart framed by raised domes; chime; hold 1.1 s",
+  "hold_frames": 33
+ },
+ {
+  "frame": 213,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "dome_return",
+  "label": "RESET beat: cups spring back in a ripple from the centre, rising pentatonic pops"
+ },
+ {
+  "frame": 236,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "carriage_return",
+  "label": "carriage starts its slow slide home"
+ },
+ {
+  "frame": 268,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "carriage_return",
+  "label": "carriage gliding home"
+ }
+]
