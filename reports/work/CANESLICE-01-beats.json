@@ -1,0 +1,101 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "blade_slice",
+  "label": "steel blade already coming down on the cane"
+ },
+ {
+  "frame": 19,
+  "role": "beat",
+  "phase": "main",
+  "sound": "slice_land",
+  "label": "slice 1 tips over and lands face up: the flower"
+ },
+ {
+  "frame": 38,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slice",
+  "label": "slice 2: blade chops through"
+ },
+ {
+  "frame": 53,
+  "role": "beat",
+  "phase": "main",
+  "sound": "slice_land",
+  "label": "slice 2 tips over and lands face up: the flower"
+ },
+ {
+  "frame": 72,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slice",
+  "label": "slice 3: blade chops through"
+ },
+ {
+  "frame": 87,
+  "role": "beat",
+  "phase": "main",
+  "sound": "slice_land",
+  "label": "slice 3 tips over and lands face up: the flower"
+ },
+ {
+  "frame": 106,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slice",
+  "label": "slice 4: blade chops through"
+ },
+ {
+  "frame": 121,
+  "role": "beat",
+  "phase": "main",
+  "sound": "slice_land",
+  "label": "slice 4 tips over and lands face up: the flower"
+ },
+ {
+  "frame": 140,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slice",
+  "label": "slice 5: blade chops through"
+ },
+ {
+  "frame": 155,
+  "role": "beat",
+  "phase": "main",
+  "sound": "slice_land",
+  "label": "slice 5 tips over and lands face up: the flower"
+ },
+ {
+  "frame": 172,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "row_complete",
+  "label": "row of five flower slices + the cane cut end",
+  "hold_frames": 46
+ },
+ {
+  "frame": 218,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "belt_run",
+  "label": "felt belt carries the row away toward the camera"
+ },
+ {
+  "frame": 245,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "belt_run",
+  "label": "last slices leave the frame"
+ },
+ {
+  "frame": 272,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "cane_push",
+  "label": "cane slides 4 mm forward under the blade (loop)"
+ }
+]

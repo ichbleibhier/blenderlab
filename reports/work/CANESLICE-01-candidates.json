@@ -1,0 +1,87 @@
+[
+ {
+  "name": "CANESLICE-01: steel lever blade slices a millefiori polymer-clay cane; each coin tips onto a felt belt showing the hidden flower",
+  "format_id": "3.3",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "Polymer-clay cane slicing is a huge, recognisable satisfying genre; hidden-pattern reveal on every slice (STRATA wire-slice reveal 8/10, DOMES pattern 8/10); soft clay sounds; rigid motion only (cheapest T1, exact loop)."
+ },
+ {
+  "name": "DOMINO-01: ivory domino spiral cascade on green felt, rising back in a rewind wave",
+  "format_id": "6.3",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "Classic, but well-worn; the reset is unmotivated (reads as reversed footage) and domino clacks are click sounds (THREAD sound 1)."
+ },
+ {
+  "name": "LATTICE-01: dough sheet cut by a lattice roller and stretched open into a net",
+  "format_id": "2.4",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "Viral tool, but dough read as CGI in GRATE-01 and the kirigami opening needs a convincing analytic deformation."
+ },
+ {
+  "name": "SUCTION-01: silicone suction cups pressed onto glass and peeled off",
+  "format_id": "1.7",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "Tactile, but a weak payoff and a third silicone job in a row next to DOMES/POPRING."
+ },
+ {
+  "name": "BUBBLEWRAP-01: bubble wrap fed off a roll under a brass pressure roller",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "Clear film is a CGI risk; no single earned payoff."
+ }
+]
