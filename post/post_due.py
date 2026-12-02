@@ -49,13 +49,68 @@ def caption_for(job, platform):
         return f'{title} #Shorts', f"{title}\n\n{' '.join(tags)} #Shorts" + (f"\n\n{disc}" if disc else ''), [t.lstrip('#') for t in tags] + ['Shorts']
     return title, f"{title} {' '.join(tags)}" + (f"\n{disc}" if disc else ''), []
 
+TT_OK = ('SEND_TO_USER_INBOX', 'PUBLISH_COMPLETE')
+TT_PENDING_LIMIT_HINT = ('TikTok only allows a few unposted drafts in your inbox per 24 h. Open TikTok -> Inbox, post (or delete) '
+                         'the waiting drafts; the missing videos are re-sent automatically at the next slots.')
+
+def tiktok_state(posts):
+    """Latest known status per TikTok upload, and the set of jobs that are really in TikTok (or still processing)."""
+    last = {}
+    for p in posts:
+        if p['platform'] != 'tiktok': continue
+        last[(p['id'], p.get('video_id'))] = p
+    delivered = {jid for (jid, _), p in last.items() if p.get('status') != 'failed'}
+    return last, delivered
+
+def notify(title, msg):
+    try:
+        if (P.SECRETS / 'ntfy_topic.txt').exists() and not P.DRY:
+            P.http('POST', f"https://ntfy.sh/{(P.SECRETS / 'ntfy_topic.txt').read_text().strip()}", msg, {'Title': title, 'Tags': 'iphone'})
+    except Exception:
+        pass
+
+def reconcile_tiktok(now=None):
+    """Re-check every TikTok upload that was never confirmed in the inbox. FAILED, or still not confirmed 6 h later,
+    is marked failed so the video goes back in the queue and is re-sent at the next TikTok slot (max 3 tries per video).
+    Before this, an upload still 'processing' after the 1-minute check was counted as posted forever, even when TikTok
+    later dropped it: that is how videos went missing."""
+    if P.DRY or not (P.SECRETS / 'tiktok_token.json').exists(): return
+    now = now or P.now()
+    posts = P.read_jsonl(P.STATE / 'posts.jsonl')
+    last, _ = tiktok_state(posts)
+    for (jid, vid), p in last.items():
+        if p.get('status') in TT_OK or p.get('status') == 'failed' or not vid: continue
+        try:
+            st_, r_ = P.tt_status(vid)
+        except Exception as e:
+            P.log(f'tiktok: status check for {jid} failed ({e}); will retry'); continue
+        d_ = (r_ or {}).get('data') or {}; stat = d_.get('status')
+        age_h = (now - datetime.datetime.fromisoformat(p['at'])).total_seconds() / 3600 if p.get('at') else 99
+        base = {'platform': 'tiktok', 'id': jid, 'video_id': vid, 'slot_index': -2, 'slot_time': 'reconcile', 'trial': False,
+                'date': '', 'at': P.iso(now)}
+        if stat in TT_OK:
+            P.append_jsonl(P.STATE / 'posts.jsonl', {**base, 'status': stat})
+            P.log(f'tiktok: {jid} confirmed in your TikTok inbox ({stat})')
+        elif stat == 'FAILED' or age_h > 6 or st_ in (400, 404):
+            reason = d_.get('fail_reason') or (r_ or {}).get('error', {}).get('message', '') or f'still {stat or st_} after {age_h:.0f} h'
+            P.append_jsonl(P.STATE / 'posts.jsonl', {**base, 'status': 'failed', 'reason': reason})
+            P.log(f'tiktok: {jid} never reached your inbox ({reason}); re-queued for the next TikTok slot')
+            if 'pending' in reason.lower() or 'spam' in reason.lower():
+                P.log('tiktok: ' + TT_PENDING_LIMIT_HINT); notify('TikTok inbox is full', TT_PENDING_LIMIT_HINT)
+
+def tiktok_tries(posts, jid):
+    return sum(1 for p in posts if p['platform'] == 'tiktok' and p['id'] == jid and p.get('status') == 'failed')
+
+
 def post_due(now=None):
     now = now or P.now()
     sched = P.schedule()
     posts = P.read_jsonl(P.STATE / 'posts.jsonl')
     today = now.date().isoformat()
     done = {(p['platform'], p['slot_index'], p['date']) for p in posts}
-    posted_ids = {(p['platform'], p['id']) for p in posts}
+    posted_ids = {(p['platform'], p['id']) for p in posts if p['platform'] != 'tiktok'}
+    posted_ids |= {('tiktok', j) for j in tiktok_state(posts)[1]}
+    posted_ids |= {('tiktok', r['id']) for r in approved() if tiktok_tries(posts, r['id']) >= 3}   # give up after 3 failed tries
     queue = approved()
     for platform, slots in sched['slots'].items():
         if platform == 'youtube' and not (P.SECRETS / 'youtube_token.json').exists() and not P.DRY: continue
@@ -69,7 +124,8 @@ def post_due(now=None):
             t_str = slot['trial'] if use_trial else slot['time']
             if (platform, si, today) in done or count_today >= sched.get('posts_per_day', 2): continue
             if now.hour * 60 + now.minute < hm(t_str): continue
-            if now.hour * 60 + now.minute > hm(t_str) + 180: continue      # PC was off: don't dump late posts
+            if platform == 'youtube' and now.hour * 60 + now.minute > hm(t_str) + 180: continue   # PC was off: don't dump late public posts
+            # TikTok only receives a draft in your inbox, so a late slot is still sent (the PC was asleep at slot time)
             nxt = next((r for r in queue if (platform, r['id']) not in posted_ids), None)
             if not nxt:
                 P.log(f'{platform} slot {t_str}: queue empty (approve videos on your phone)'); continue
@@ -80,6 +136,7 @@ def post_due(now=None):
                     vid = P.yt_upload(mp4, title, desc, tags, sched.get('youtube_privacy', 'public'), synthetic=ai_label(job))
                     note = 'uploaded'
                 else:
+                    stat = None
                     vid = P.tt_inbox_upload(mp4)
                     note = 'sent to TikTok inbox: open TikTok, paste caption, post'
                     if not P.DRY:
@@ -96,6 +153,8 @@ def post_due(now=None):
                     (P.OUTPUT / job / 'tiktok_caption.txt').write_text(caption_for(job, 'tiktok')[1], encoding='utf-8')
                 row = {'platform': platform, 'id': job, 'video_id': vid, 'slot_index': si, 'slot_time': t_str,
                        'trial': use_trial, 'date': today, 'at': P.iso(now)}
+                if platform == 'tiktok':
+                    row['status'] = (stat if not P.DRY else 'SEND_TO_USER_INBOX') or 'PROCESSING_UPLOAD'
                 P.append_jsonl(P.STATE / 'posts.jsonl', row); posts.append(row)
                 done.add((platform, si, today)); posted_ids.add((platform, job)); count_today += 1
                 slot['alternate'] = not slot.get('alternate', False) if slot.get('trial') is not None else False
@@ -106,7 +165,9 @@ def post_due(now=None):
                            f'{job} is in your TikTok inbox. Caption is in output/{job}/tiktok_caption.txt',
                            {'Title': 'Ready to post on TikTok', 'Tags': 'iphone'})
             except Exception as e:
-                P.log(f'{platform}: FAILED to post {job}: {e}')
+                P.log(f'{platform}: FAILED to post {job}: {e} (retried at the next run)')
+                if platform == 'tiktok' and any(k in str(e).lower() for k in ('pending', 'spam', 'too many')):
+                    P.log('tiktok: ' + TT_PENDING_LIMIT_HINT); notify('TikTok inbox is full', TT_PENDING_LIMIT_HINT)
 
 def collect_stats(now=None):
     now = now or P.now()
@@ -166,6 +227,10 @@ if __name__ == '__main__':
         import publish; publish.main([])
     except Exception as e:
         P.log(f'phone publish catch-up failed (will retry next run): {e}')
+    try:
+        reconcile_tiktok()
+    except Exception as e:
+        P.log(f'tiktok reconcile failed (will retry next run): {e}')
     post_due()
     try:
         collect_stats(); optimize()
