@@ -202,7 +202,10 @@ for k, (row, col) in enumerate(ORDER):
 events.append({'frame': SEAT[-1] + 3, 'type': 'medallion_complete', 'intensity': 0.8})
 events.append({'frame': GATE_DN0 + 2, 'type': 'gate_drop', 'intensity': 0.55})
 events.append({'frame': EXIT0 + 4, 'type': 'tiles_exit', 'intensity': 0.6})
-events.append({'frame': GATE_UP0 + 1, 'type': 'gate_rise', 'intensity': 0.4})
+events.append({'frame': 254, 'type': 'tiles_exit', 'intensity': 0.4})
+events.append({'frame': GATE_UP0 - 1, 'type': 'gate_rise', 'intensity': 0.45})
+for fs in (281, 293, 6):                         # the next set's first tile is already sliding in across the loop point
+    events.append({'frame': fs, 'type': 'tile_slide', 'intensity': 0.45, 'pan': COLS[0] / PITCH * 0.55})
 events.append({'frame': GATE_UP1, 'type': 'gate_latch', 'intensity': 0.55})
 events = [e for e in events if 1 <= e['frame'] <= F]
 

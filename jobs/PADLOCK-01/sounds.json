@@ -1,13 +1,13 @@
 {
  "wheel_tick": {
-  "takes": "lib:earshot/tick/tick__metal_*",
-  "gain_db": -17,
+  "takes": "lib:earshot/toggle/toggle__rocker_off_*",
+  "gain_db": -13,
   "pitch_var": 0.05,
   "max_per_100ms": 2,
   "layers": [
    {
-    "takes": "lib:earshot/toggle/toggle__rocker_off_*",
-    "gain_db": -26
+    "takes": "lib:earshot/tick/tick__metal_*",
+    "gain_db": -27
    }
   ]
  },
@@ -24,7 +24,7 @@
  },
  "wheel_whir": {
   "takes": "lib:earshot/built/thread_spin_soft/thread_spin_soft_*",
-  "gain_db": -14,
+  "gain_db": -12,
   "pitch_var": 0.04,
   "max_per_100ms": 1
  },
@@ -55,17 +55,18 @@
  },
  "scramble_whir": {
   "takes": "lib:earshot/built/thread_spin_soft/thread_spin_soft_*",
-  "gain_db": -15,
+  "gain_db": -13,
   "max_per_100ms": 1
  },
  "scramble_tick": {
-  "takes": "lib:earshot/tick/tick__metal_*",
-  "gain_db": -24,
+  "takes": "lib:earshot/toggle/toggle__rocker_off_*",
+  "gain_db": -23,
   "pitch_var": 0.08,
   "max_per_100ms": 2
  },
  "_mix": {
-  "room": 0.1
+  "room": 0.1,
+  "lufs": -15.0
  },
  "shackle_swing": {
   "takes": "lib:earshot/whoosh/whoosh__airy_*",
@@ -77,7 +78,7 @@
    "lib:earshot/notes/glockenspiel__07_E6",
    "lib:earshot/notes/celesta__07_E6"
   ],
-  "gain_db": -28,
+  "gain_db": -25,
   "pitch_var": 0.0
  }
 }
