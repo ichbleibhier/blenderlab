@@ -1,15 +1,29 @@
 {
   "id": "POPBOX-01",
   "decision": "approve",
-  "overall": null,
-  "rating": null,
-  "dims": null,
-  "liked": [],
+  "overall": 9,
+  "rating": 9,
+  "dims": {
+    "photoreal": 6,
+    "satisfying": 8,
+    "motion": 6,
+    "hook": 5,
+    "lighting": 7,
+    "sound": 9,
+    "loop": 7
+  },
+  "liked": [
+    "Photoreal",
+    "Super satisfying",
+    "Great lighting",
+    "Perfect loop",
+    "Great sound"
+  ],
   "disliked": [],
-  "note": null,
-  "ai_label": true,
+  "note": "Looked good but background didn’t really match everything and was a bit off putting like it didn’t fill the scene.",
+  "ai_label": false,
   "at": "2026-12-03T00:25:12.542Z",
-  "edited_at": null,
+  "edited_at": "2026-12-03T00:26:45.242Z",
   "via": "phone",
   "schema": 3
 }
