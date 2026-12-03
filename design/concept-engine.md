@@ -13,7 +13,7 @@ Inputs: [format-library.md](format-library.md) (+ `format-library.json`), [user-
 | Dimension | 5 means | 1 means |
 |---|---|---|
 | tactile_empathy | the viewer's hands feel the press/squish/cut/seat | nothing to feel; pure display |
-| hook_1s | a stranger says what will happen within 1 s, action on frame 1 | needs explanation or a slow start |
+| hook_1s | a stranger says what will happen within 1 s, action on frame 1 (score 5 only if frame 1 shows big, obvious, high-contrast motion and a taste of the payoff lands by 2 s: real TikTok data shows most viewers leave at 0:01) | needs explanation, a slow or subtle start (PINART's gentle wave held 34 %) |
 | beats_per_second | a visible change every 0.5–1.0 s | gaps > 2 s |
 | payoff_phone | earned payoff clearly visible on a phone, held 1–2 s | tiny, hidden or unearned |
 | loop_quality | the reset is itself a satisfying beat, exact numeric loop | jump cut or crossfade |

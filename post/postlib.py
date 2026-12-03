@@ -194,7 +194,7 @@ def tt_inbox_upload(mp4):
 
 def tt_recent_videos():
     tokn = tt_token()
-    st, r, _ = http('POST', 'https://open.tiktokapis.com/v2/video/list/?fields=id,title,create_time,view_count,like_count,share_count',
+    st, r, _ = http('POST', 'https://open.tiktokapis.com/v2/video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count',
                     {'max_count': 20}, {'Authorization': f'Bearer {tokn}'})
     return (r.get('data') or {}).get('videos', [])
 

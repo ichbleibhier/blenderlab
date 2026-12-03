@@ -170,3 +170,10 @@ Goal (user): "a very large library, hundreds of copyright-free high-quality soun
 - Mixer (`factory/tools/make_audio.py`, `audio_kit.py`): `lib:` takes and globs, layers, ordered sequences, semitone steps, loop-wrapped tails, loop-aware room reverb, BS.1770 loudness (checked against ffmpeg ebur128 within 0.1 LU) to -16 LUFS with a 3 ms look-ahead limiter (max 6 dB, ceiling -2 dBFS). Legacy `["press", -9]` cues still work.
 - `references/sound-library.md`: the method (11 steps) and creative moves; SKILL.md routing, quality floor and tools table updated; DESIGN_BRIEF sound rule rewritten.
 - Tests: `tests/test_v29.py` (catalogue size and licences, recipes resolve, soft recipes stay soft, search filter, sequence + loop wrap, semitones, loudness meter vs BS.1770, limiter ceiling). All suites pass.
+
+## V29.1 (2026-12-03): first audience data
+
+- `references/platform-learning.md`: Audience log with the first week of TikTok analytics (n = 3, low confidence): most viewers leave at 0:01, avg watch 3.2-4.5 s of 10 s, full watch ~9 %, ~190 views per video (first test batch only), 70 % female viewers, only search "asmr", peak hour 18:00. Hypotheses and three one-variable experiments (hook-first opening, 7-8 s loops, rotated loop start).
+- `references/concept-engine.md`: hook_1s scores 5 only with big obvious motion on frame 1 and a taste of the payoff by 2 s.
+- SKILL.md stats loop step 0: read `analytics/tiktok_manual.jsonl` and the PC-published `analytics.json` first.
+- blenderlab (not in the skill): `post/analytics_sync.py` publishes YouTube + TikTok per-video counts to the phone site every 6 h; DESIGN_BRIEF "Audience directives".

@@ -224,6 +224,10 @@ def optimize():
 
 if __name__ == '__main__':
     pull()
+    try:                                   # audience stats for the design runs (every 6 h, published with the phone site)
+        import analytics_sync; analytics_sync.run()
+    except Exception as e:
+        P.log(f'analytics sync failed (will retry): {e}')
     try:                                   # self-healing: any finished video missing from the phone site gets published
         import publish; publish.main([])
     except Exception as e:

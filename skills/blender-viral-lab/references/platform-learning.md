@@ -47,3 +47,23 @@ From sufficiently precise local upload timestamps, derive weekday and local hour
 **User:** Next is Reels. Previous TikTok posted Monday at 8pm Arizona time, 4,200 views after 24h, 42 shares.
 
 **Claude:** The TikTok share/view ratio is 1%. I don't have comparable TikTok posts or Reels data, so this is an exploratory baseline, not an established platform trend. I'll keep the liked mechanical concept and create a Reels-ready prompt with a prominent first contact and legible final transformation. We will record the actual Reels posting time and assess it separately at 24h/72h. [Full prompt follows.]
+
+## Audience log (real account data; append, never overwrite)
+
+What to collect from each TikTok "Video analysis" screen (transcribe exactly, unknown = null) into `analytics/tiktok_manual.jsonl`: views, likes, comments, shares, saves, total play time, average watch time (s), watched full video (%), average retention (%), the second where most viewers stopped, the second where most liked, traffic sources (For You / profile / search), search queries; from Analytics → Viewers: gender, active hours, total vs new viewers. YouTube numbers arrive automatically from the PC as `analytics.json` on the phone site (views, likes, comments per video; retention needs YouTube Studio screenshots).
+
+### 2026-12-03, first week, TikTok (n = 3 videos, one new account: LOW confidence, hypotheses only)
+| Video | Views | Avg watch | Full watch | Avg retention | Biggest drop | Likes peak |
+|---|---|---|---|---|---|---|
+| Hex roller over gradient slab (pre-factory, 9.07 s) | 512 | 3.2 s | 8.6 % | ~35 % | – | 0:02 |
+| PINART-01 (10 s) | 190 | 3.5 s | 9.1 % | 34 % | 0:01 | 0:01 |
+| VORTEX-01 (10 s) | 186 | 4.5 s | 9.8 % | 44 % | 0:01 | 0:03, 0:07 |
+Account: 805 post views, 97.9 % from For You, 0 shares/saves/follows, viewers 70 % female, only search term "asmr", most active Tuesday 18:00-19:00.
+
+What it suggests (to test, not proven):
+1. **The first second is the bottleneck.** Every video loses most viewers at 0:01 and ~190 views is TikTok's first test batch that was not extended. A slow or ambiguous opening (PINART's gentle wave) loses people before the satisfying part. Rule for new jobs: at frame 1 the hero is already in big, obvious, high-contrast motion toward a visible goal, and the most satisfying moment (or a taste of it) lands inside the first 2 s, not only at the payoff.
+2. **Audience taste and the user's taste differ.** The user rated VORTEX 5/10 ("too fast, boring") and loves PINART, but VORTEX held viewers best (44 % vs 34 %). Constant readable motion with colourful moving parts from frame 1 may hold strangers better. Keep ratings and stats separate (priority: user instruction > quality floor > ratings > stats), but feed both into the next batch.
+3. **Completion is low (~9 %).** Test 7-8 s loops against 10 s, and choose the loop's start frame so frame 1 is the most active moment (a seamless loop can start anywhere: rotate the start, don't re-render).
+4. **Sound matters to this audience** ("asmr" is the only search; 70 % female viewers): soft, crisp, ASMR-style Foley (sound-library.md), #asmr in hashtags.
+5. **Timing:** post TikTok drafts so they go live around 18:00 local on weekdays (viewers peak 18:00-19:00); one week of data, re-check weekly.
+Next experiments (one variable each, compare at matched age, n ≥ 3 per arm before deciding): A) hook-first opening vs build-up opening; B) 7-8 s vs 10 s; C) rotated start frame on an existing loop.

@@ -21,6 +21,14 @@ Each `reviews/<ID>.json` holds: `decision` (approve/reject), `overall` 1-10, `di
 
 Standing taste (from conversation): PINART-01 is the favourite ("looks amazing"); STRATA-01 (clay press + wire slice) 8/10 "super satisfying, love the materials". Rejected: soap curls and waxy shavings, fussy machines, cheap or empty backgrounds, plastic-looking materials, stretched textures. Wanted: premium, fancy sets; intriguing crafted objects; visible imperfections; every video looping.
 
+**Audience directives (TikTok analytics 2026-12-03, n = 3, low confidence; details in skills/blender-viral-lab/references/platform-learning.md "Audience log"):**
+- Read `analytics/*.jsonl` (transcribed screenshots) and `https://ichbleibhier.github.io/blenderlab/analytics.json` (YouTube + TikTok numbers the PC publishes every 6 h) before choosing ideas; quote the numbers you used in the report under "What the audience data changed".
+- Most viewers leave at 0:01 (avg watch 3.2-4.5 s of 10 s, full watch ~9 %): **frame 1 must already show big, obvious, high-contrast motion toward a visible goal, and a taste of the satisfying moment must land within the first 2 s.** No slow build-ups, no subtle openings.
+- Choose each loop's start frame so frame 1 is its most active moment (a seamless loop can start anywhere).
+- Make at least one job per run 7-8 s long (210-240 frames) so we can compare completion against 10 s.
+- VORTEX-01 (constant readable motion, colourful moving parts) held viewers best (44 %) even though the user rated it 5/10; PINART-01 (gentle opening) held 34 %. Satisfy the user's taste AND this audience: crafted premium look plus immediate, readable, colourful motion.
+- The audience searches "asmr" and is 70 % female: crisp, soft ASMR Foley from the sound library matters.
+
 **Current directives (2026-11-30 reviews):**
 - THROW-01 sound 2/10, "doesn't sound like clay, too harsh" → clay/soft sounds are low, wet and rounded (`press`, `pop`, `thud`, `glide` at modest gain); no bright clicks on soft materials.
 - VORTEX-01 motion 3, payoff 1, "too fast, you can barely see them", "boring" → every action readable at phone speed (a contact or press ≥ 0.6 s); a big, earned payoff held 1-2 s.

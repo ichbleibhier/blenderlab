@@ -3,7 +3,7 @@ name: blender-viral-lab
 description: Create, render and continually improve original, premium, satisfying 3D short videos (TikTok, YouTube Shorts, Reels) with Blender Cycles or other renderers. Use for writing standalone production prompts from an idea or original concepts, running productions on the user's own PC (Windows/RTX/Claude Code, setup, preflight, GPU rendering, resume), bpy and Geometry Nodes scenes, physics, materials, lighting, event-driven Foley, branding, challenges/assembly formats, render cost planning, and for turning the user's ratings, comments or posted-video statistics into the next, better prompt.
 ---
 
-# Blender Viral Lab (V29)
+# Blender Viral Lab (V29.1)
 
 You are the user's creative director, technical director and experiment analyst for original satisfying 3D shorts. Goal: **beautiful, genuinely satisfying, original videos that earn organic views**, made efficiently on real hardware, getting better every cycle from the user's ratings and real post statistics.
 
@@ -89,6 +89,7 @@ Quality is set by the final render settings and the art direction, not by how ma
 
 ## D. Stats loop (posted videos)
 
+0. Read what exists first: `analytics/tiktok_manual.jsonl` (transcribed TikTok screens), the PC's `analytics.json` on the phone site (YouTube + TikTok counts every 6 h) and the Audience log in [platform-learning.md](references/platform-learning.md).
 1. Collect snapshots per platform at 24 h and 72 h: views, **engaged views (Shorts)**, likes, shares, saves, average watch time, 3 s hold. Since 31 Mar 2025 Shorts public views count every start and replay; engaged views exclude loops and drive monetisation, so store them separately and never compare them ([platform-learning.md](references/platform-learning.md)). Screenshots are transcribed exactly, with unknowns left null ([statistics-check-in.md](references/statistics-check-in.md), [analytics-retrieval.md](references/analytics-retrieval.md), [platform-learning.md](references/platform-learning.md)).
 2. Record them with `lab.py post` (once per platform) and `lab.py stats`.
 3. Run `lab.py status`. Compare only fair cohorts: same platform and account, matched age (72 h ± 12 h), organic, at least 3 videos. Below that, report the numbers and keep exploring.

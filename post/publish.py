@@ -66,7 +66,9 @@ def main(jobs):
     on_site = {i['id'] for i in index}
     if not jobs:
         jobs = sorted(d.name for d in P.OUTPUT.glob('*') if (d / f'{d.name}.mp4').exists() and d.name not in on_site)
-    if not jobs:
+    a_src = P.STATE / 'analytics.json'; a_dst = WORK / 'analytics.json'
+    stats_changed = a_src.exists() and (not a_dst.exists() or a_src.read_text(encoding='utf-8') != a_dst.read_text(encoding='utf-8'))
+    if not jobs and not stats_changed:
         P.log('publish: nothing new'); return 0
     # refresh site shell from the repo
     for f in SITE_SRC.glob('*'):
@@ -94,6 +96,9 @@ def main(jobs):
     index_p.write_text(json.dumps(index, indent=1))
     (WORK / '.nojekyll').touch()
     # single-commit branch: no history growth
+    a = P.STATE / 'analytics.json'
+    if a.exists():                          # audience stats for the cloud design runs
+        (WORK / 'analytics.json').write_text(a.read_text(encoding='utf-8'), encoding='utf-8')
     git('checkout', '-q', '--orphan', 'tmp_pages'); git('add', '-A')
     git('-c', 'user.name=satisfy-factory', '-c', 'user.email=factory@localhost', 'commit', '-q', '-m', 'review site update')
     git('branch', '-q', '-D', 'gh-pages', check=False); git('branch', '-q', '-m', 'gh-pages')
