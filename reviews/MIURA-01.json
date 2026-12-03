@@ -1,0 +1,23 @@
+{
+  "id": "MIURA-01",
+  "decision": "reject",
+  "overall": 4,
+  "rating": 4,
+  "dims": {
+    "photoreal": 5,
+    "satisfying": 3,
+    "motion": 6,
+    "lighting": 7,
+    "sound": 7
+  },
+  "liked": [
+    "Great sound"
+  ],
+  "disliked": [],
+  "note": "Doesn’t look like it’s actually squeezing, not realistic at all.",
+  "ai_label": true,
+  "at": "2026-12-03T03:33:02.421Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
