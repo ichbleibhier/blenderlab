@@ -1,0 +1,28 @@
+{
+  "id": "TRUCHET-01",
+  "decision": "approve",
+  "overall": 8,
+  "rating": 8,
+  "dims": {
+    "photoreal": 8,
+    "satisfying": 6,
+    "motion": 7,
+    "payoff": 7,
+    "lighting": 5,
+    "sound": 7
+  },
+  "liked": [
+    "Photoreal",
+    "Love the materials",
+    "Great lighting",
+    "Great sound",
+    "Perfect loop"
+  ],
+  "disliked": [],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-03T04:24:28.405Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
