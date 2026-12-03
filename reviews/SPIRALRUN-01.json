@@ -1,0 +1,27 @@
+{
+  "id": "SPIRALRUN-01",
+  "decision": "approve",
+  "overall": 7,
+  "rating": 7,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 6,
+    "motion": 7,
+    "payoff": 4,
+    "lighting": 3,
+    "sound": 7,
+    "loop": 2
+  },
+  "liked": [
+    "Great sound"
+  ],
+  "disliked": [
+    "Looks CGI"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-03T00:25:10.448Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
