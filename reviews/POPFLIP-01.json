@@ -1,0 +1,25 @@
+{
+  "id": "POPFLIP-01",
+  "decision": "reject",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 3,
+    "motion": 4,
+    "payoff": 6,
+    "originality": 5,
+    "lighting": 4,
+    "sound": 6
+  },
+  "liked": [],
+  "disliked": [
+    "Looks CGI",
+    "Boring"
+  ],
+  "note": "The wood doesn’t look real at all and the pop toy doesn’t look realistic either.",
+  "ai_label": true,
+  "at": "2026-12-03T04:26:08.093Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
