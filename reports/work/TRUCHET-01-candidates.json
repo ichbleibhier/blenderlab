@@ -1,0 +1,87 @@
+[
+ {
+  "name": "TRUCHET-01: marquetry Truchet tiles (maple, walnut ribbon, brass stringing) pop up on pivots and turn until the ribbons close into rings",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Rigid T1 with real wood scans (photoreal 5: wood is what our renders do best; \"Love the materials\" x4). Payoff is a big pattern (avg payoff 3.9 is our weakest dimension). Loop is forward-only by tile symmetry."
+ },
+ {
+  "name": "CLAYGRID-01: layered clay pressed up through a brass grid into striped noodles",
+  "format_id": "1.2",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "the reset (removing the noodles) needs a conveyor or cut-and-drop: \"Loop jumps\" risk"
+ },
+ {
+  "name": "SLIDEPUZZLE-01: marquetry sliding puzzle",
+  "format_id": "11.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "close cousin of TILESLIDE-01; few tiles move per loop"
+ },
+ {
+  "name": "RINGSTACK-01: stoneware rings drop onto a spindle with an Euler-disc wobble",
+  "format_id": "5.6",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 2,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: rings must leave and return each loop"
+ },
+ {
+  "name": "SANDSTAMP-01: brass star moulds stamped into kinetic sand",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: same mechanic and set as CLAYDIMPLE-01"
+ }
+]

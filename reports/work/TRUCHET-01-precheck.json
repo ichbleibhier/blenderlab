@@ -1,0 +1,49 @@
+{
+ "label": "heuristic text lint, not a render check; manual review still required",
+ "checks": {
+  "01_hook_frame_1": true,
+  "02_tactile_verb_causality": true,
+  "03_beat_density_<=1.5s": true,
+  "04_payoff_held_1_2s": true,
+  "05_distinct_sound_per_phase": true,
+  "06_reset_is_a_beat_and_numeric_loop": true,
+  "07_palette_contrast_pass": true,
+  "08_numbers_everywhere": true,
+  "09_named_light": true,
+  "10_feasible_tier_benchmark": true,
+  "11_carried_forward_learning": true,
+  "12_original_and_honest": true,
+  "13_brand_crafted": true
+ },
+ "quality_floor_mentioned": {
+  "1080x1920": true,
+  "30fps": true,
+  "cycles": true,
+  "denoise": true,
+  "locked_camera": true
+ },
+ "beat_frames": [
+  1,
+  17,
+  31,
+  45,
+  59,
+  73,
+  87,
+  101,
+  115,
+  129,
+  143,
+  157,
+  171,
+  183,
+  217,
+  242,
+  262,
+  280
+ ],
+ "max_gap_s": 1.13,
+ "fps": 30,
+ "ok": true,
+ "verdict": "PASS"
+}

@@ -1,0 +1,87 @@
+[
+ {
+  "name": "POPFLIP-01: rainbow pop-it in a walnut frame; a rolling pin pops every row, the frame flips over to a fresh side, the pin pops it back, flips home",
+  "format_id": "16.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "Pop-it family (POPBOX 9, POPRING 9, DOMES 8 \"Want more like this\") with the one thing every pop-it owner does: flip it over. The loop is the real physics of a pop-it, seen on screen (no hidden teleport: SPIRALRUN loop 2)."
+ },
+ {
+  "name": "CLAYROLL-01: carved walnut rolling pin embosses a pattern into porcelain clay",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "clay family (STRATA 8, CLAYDIMPLE 7)"
+ },
+ {
+  "name": "BUBBLEWRAP-01: roller pops bubble wrap",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 3,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "clear film is a CGI risk"
+ },
+ {
+  "name": "WAXSEAL-01: wax seal stamped",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "poured wax reads CGI"
+ },
+ {
+  "name": "MARBLEDROP-01: marbles in a brass track",
+  "format_id": "3.3",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "SPIRALRUN photoreal 3 / loop 2: polished metal + hidden teleport"
+ }
+]

@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "fold_slide",
+  "label": "slider bar already moving: the coral sheet starts folding along its zig-zag creases"
+ },
+ {
+  "frame": 23,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 1: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 53,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 2: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 83,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 3: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 113,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 4: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 143,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 5: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 173,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 6: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 203,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent",
+  "label": "step 7: the bar catches its detent, the sheet a notch more compact (paper whisper + wooden tock)"
+ },
+ {
+  "frame": 206,
+  "role": "beat",
+  "phase": "main",
+  "sound": "latch",
+  "label": "brass hook drops over the bar: soft box-lid thunk"
+ },
+ {
+  "frame": 216,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "block_chime",
+  "label": "PAYOFF: a crisp compact chevron block, small bell; hold 1.1 s",
+  "hold_frames": 33
+ },
+ {
+  "frame": 251,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "spring_open",
+  "label": "RESET beat: hook lifts, the sheet springs open with a papery riffle"
+ },
+ {
+  "frame": 261,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "paper_settle",
+  "label": "paper flutters and lies down"
+ },
+ {
+  "frame": 279,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "paper_settle",
+  "label": "last flutter settles; the next fold begins"
+ }
+]

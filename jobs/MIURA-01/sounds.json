@@ -1,0 +1,75 @@
+{
+ "fold_slide": {
+  "takes": [
+   "lib:kenney/casino-audio/card-slide-1",
+   "lib:kenney/casino-audio/card-slide-5",
+   "lib:kenney/casino-audio/card-place-1"
+  ],
+  "gain_db": -20,
+  "pitch_var": 0.06,
+  "max_per_100ms": 2
+ },
+ "detent": {
+  "takes": "lib:earshot/tock/tock__wood_*",
+  "gain_db": -21,
+  "pitch_var": 0.0,
+  "max_per_100ms": 1,
+  "layers": [
+   {
+    "takes": "lib:earshot/thump/thump__soft_*",
+    "gain_db": -27
+   }
+  ]
+ },
+ "latch": {
+  "takes": "lib:earshot/book/book__close_*",
+  "gain_db": -17,
+  "layers": [
+   {
+    "takes": "lib:earshot/toggle/toggle__down_*",
+    "gain_db": -22
+   }
+  ]
+ },
+ "block_chime": {
+  "takes": [
+   "lib:earshot/notes/crotales__00_C5",
+   "lib:earshot/notes/crotales__02_E5",
+   "lib:earshot/notes/crotales__03_G5"
+  ],
+  "gain_db": -18,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -25
+   }
+  ]
+ },
+ "unlatch": {
+  "takes": "lib:earshot/toggle/toggle__up_*",
+  "gain_db": -22
+ },
+ "spring_open": {
+  "takes": [
+   "lib:kenney/casino-audio/card-fan-1"
+  ],
+  "gain_db": -16,
+  "layers": [
+   {
+    "takes": "lib:earshot/whoosh/whoosh__soft_*",
+    "gain_db": -24
+   }
+  ]
+ },
+ "paper_settle": {
+  "takes": [
+   "lib:kenney/casino-audio/card-place-1",
+   "lib:kenney/casino-audio/card-slide-5",
+   "lib:kenney/casino-audio/card-slide-1"
+  ],
+  "gain_db": -25
+ },
+ "_mix": {
+  "room": 0.12
+ }
+}

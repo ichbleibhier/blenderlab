@@ -1,0 +1,129 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "tile_turn",
+  "label": "first wrong tile already rising off its brass pivot pin"
+ },
+ {
+  "frame": 17,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 1 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 31,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 2 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 45,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 3 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 59,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 4 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 73,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 5 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 87,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 6 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 101,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 7 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 115,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 8 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 129,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 9 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 143,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 10 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 157,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 11 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 171,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 12 turns a quarter and drops into its pocket: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 183,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "rings_chime",
+  "label": "PAYOFF after a 0.4 s breath: the ribbons close into a perfect field of rings; chime; hold 1.1 s",
+  "hold_frames": 34
+ },
+ {
+  "frame": 217,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "wave_start",
+  "label": "RESET beat: a soft sweep starts a diagonal wave across the board"
+ },
+ {
+  "frame": 242,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "cascade_click",
+  "label": "cascade: the same twelve tiles turn another quarter, wooden clicks falling in pitch"
+ },
+ {
+  "frame": 262,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "cascade_click",
+  "label": "rings unravel into a new meander"
+ },
+ {
+  "frame": 280,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "cascade_click",
+  "label": "last tile of the wave drops in"
+ }
+]

@@ -1,0 +1,129 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "pin_roll",
+  "label": "walnut rolling pin already rolling onto the rainbow pop-it"
+ },
+ {
+  "frame": 7,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 1 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 16,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 2 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 26,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 3 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 35,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 4 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 45,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 5 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 54,
+  "role": "beat",
+  "phase": "main",
+  "sound": "row_note",
+  "label": "row 6 pressed through: 7 soft pops + one music-box note, climbing"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "flip_swing",
+  "label": "pin parked; the frame flips over on its pins"
+ },
+ {
+  "frame": 114,
+  "role": "beat",
+  "phase": "main",
+  "sound": "flip_land",
+  "label": "frame lands with a soft wooden thunk"
+ },
+ {
+  "frame": 118,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "fresh_chime",
+  "label": "PAYOFF: the far side is a fresh sheet of raised rainbow domes; chime; hold 1.3 s",
+  "hold_frames": 39
+ },
+ {
+  "frame": 157,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 6 popped again, notes climbing"
+ },
+ {
+  "frame": 166,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 5 popped again, notes climbing"
+ },
+ {
+  "frame": 176,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 4 popped again, notes climbing"
+ },
+ {
+  "frame": 185,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 3 popped again, notes climbing"
+ },
+ {
+  "frame": 195,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 2 popped again, notes climbing"
+ },
+ {
+  "frame": 204,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "row_note",
+  "label": "pin rolls back: row 1 popped again, notes climbing"
+ },
+ {
+  "frame": 230,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "flip_swing",
+  "label": "frame flips back"
+ },
+ {
+  "frame": 264,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "reset_land",
+  "label": "RESET beat: frame settles home with a soft box-lid close; the sheet is exactly where it started"
+ }
+]

@@ -1,0 +1,87 @@
+[
+ {
+  "name": "MIURA-01: coral Miura-ori paper folds in seven detents in a walnut press, latches as a chevron block, springs open",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "Exact rigid origami (every facet a planar parallelogram at every frame); paper + walnut + brass are achievable materials; the loop is the paper springing open (fast) vs folding (slow), never reversed."
+ },
+ {
+  "name": "CLAYGRID-01: layered clay pressed up through a brass grid",
+  "format_id": "1.2",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "reset needs a conveyor (CANESLICE \"Loop jumps\")"
+ },
+ {
+  "name": "HONEYCOMB-01: tissue honeycomb ball opening",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "tissue cells are a CGI risk"
+ },
+ {
+  "name": "FAN-01: washi folding fan opening on a pivot",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "tactile 3; reads as reversed footage"
+ },
+ {
+  "name": "SANDSTAMP-01: brass star moulds in kinetic sand",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: duplicate of CLAYDIMPLE-01"
+ }
+]
