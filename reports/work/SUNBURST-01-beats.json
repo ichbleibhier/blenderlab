@@ -1,0 +1,136 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "opens mid-cascade: the finished sunburst breaking up, tiles spinning off on their brass pins"
+ },
+ {
+  "frame": 23,
+  "role": "beat",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "the last tiles land scrambled (wooden clicks)"
+ },
+ {
+  "frame": 45,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_turn",
+  "label": "first wrong tile pops up"
+ },
+ {
+  "frame": 62,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 1 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 75,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 2 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 88,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 3 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 101,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 4 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 114,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 5 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 127,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 6 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 140,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 7 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 153,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 8 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 166,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 9 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 179,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 10 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 192,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 11 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 205,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 12 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 218,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 13 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 231,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 14 turns a quarter into place: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 241,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "sun_chime",
+  "label": "PAYOFF: the rays run unbroken from the cherry medallion to the edge - one sunburst; chime; hold 1.2 s",
+  "hold_frames": 35
+ },
+ {
+  "frame": 276,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "wave_start",
+  "label": "RESET beat: a soft sweep starts the diagonal cascade"
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "SWAPROSE-01: 24 marquetry tiles swap places in pairs until an eight-point compass rose appears; opens mid-burst",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Different motion from SUNBURST (tiles trade places in arcs over each other, not turning on pins), same proven veneers; the payoff is a big single picture (DIALSPIN-01 payoff 2 lesson)."
+ },
+ {
+  "name": "SLIDE15-01: 15-puzzle of marquetry slides to a picture",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 5,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "REJECT: originality 2 (a classic toy) and the blank cannot loop cleanly"
+ },
+ {
+  "name": "STACKROSE-01: veneer rings stack into a rose",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "hook weak: rings look alike until the end"
+ },
+ {
+  "name": "FOLDROSE-01: paper rose folds open",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "paper deformation needs a visible tool (MIURA-01 lesson)"
+ }
+]

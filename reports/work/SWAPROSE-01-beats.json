@@ -1,0 +1,87 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "opens mid-burst: the finished compass rose breaking up, seven tile pairs lifting and swapping places"
+ },
+ {
+  "frame": 23,
+  "role": "beat",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "the last swapped pair lands scrambled (wooden clicks)"
+ },
+ {
+  "frame": 31,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_lift",
+  "label": "first wrong pair lifts"
+ },
+ {
+  "frame": 52,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 1 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 72,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 2 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 92,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 3 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 112,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 4 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 132,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 5 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 152,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 6 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 172,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "pair 7 swaps over each other and drops into place: double wooden click + glockenspiel note, climbing"
+ },
+ {
+  "frame": 182,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "rose_chime",
+  "label": "PAYOFF: one unbroken eight-point compass rose inside its walnut ring; chime; hold 1.1 s",
+  "hold_frames": 33
+ },
+ {
+  "frame": 215,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "wave_start",
+  "label": "RESET beat: a soft sweep, then the pairs swap back out in a stagger"
+ }
+]

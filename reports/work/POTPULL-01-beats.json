@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "clay_pull",
+  "label": "mid-pull: the rib already pinching the wall, the clay collar rolling up ahead of it"
+ },
+ {
+  "frame": 25,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_pull",
+  "label": "pull 1 climbs, the wall thinning behind the rib"
+ },
+ {
+  "frame": 48,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rib_off",
+  "label": "pull 1 done: the rib lifts off with a soft wet release"
+ },
+ {
+  "frame": 66,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rib_on",
+  "label": "pull 2: rib back at the foot"
+ },
+ {
+  "frame": 92,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_pull",
+  "label": "pull 2 climbs higher"
+ },
+ {
+  "frame": 118,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rib_off",
+  "label": "pull 2 done"
+ },
+ {
+  "frame": 136,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rib_on",
+  "label": "pull 3 at the foot"
+ },
+ {
+  "frame": 162,
+  "role": "beat",
+  "phase": "main",
+  "sound": "clay_pull",
+  "label": "pull 3: a tall thin cylinder"
+ },
+ {
+  "frame": 188,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rib_off",
+  "label": "pull 3 done"
+ },
+ {
+  "frame": 210,
+  "role": "beat",
+  "phase": "main",
+  "sound": "belly_swell",
+  "label": "the sponge rides up inside and swells the belly under the rib"
+ },
+ {
+  "frame": 234,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "vase_chime",
+  "label": "PAYOFF: a glossy round-bellied vase, the rib resting on its belly; chime; hold 1.4 s",
+  "hold_frames": 42
+ },
+ {
+  "frame": 276,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "bell_land",
+  "label": "RESET beat: the brass bell press lands and squashes the vase back into the ring"
+ },
+ {
+  "frame": 288,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "clay_squash",
+  "label": "the vase folds down under the bell"
+ }
+]

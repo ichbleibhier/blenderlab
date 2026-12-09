@@ -1,0 +1,87 @@
+[
+ {
+  "name": "SUNBURST-01: 24 marquetry tiles turn into one parquetry sunburst (maple/walnut rays, cherry medallion); opens mid-cascade",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "TRUCHET-01 8/10 mechanic (pop-up quarter turns, photoreal 8) with an unmistakable whole-board picture as the payoff (DIALSPIN-01 payoff 2: alignment of a pattern was too subtle)."
+ },
+ {
+  "name": "ROWSLIDE-01: marquetry rows slide on rails until a picture lines up",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 2,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "REJECT: loop 2 (rows cannot wrap)"
+ },
+ {
+  "name": "CRYPTEX-01: marquetry rings on a cylinder turn to a picture",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "payoff only half visible on a cylinder"
+ },
+ {
+  "name": "FLIPPIC-01: tiles flip over to show a picture",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2 (FLIPTILE-01 rejected on sight)"
+ },
+ {
+  "name": "POPWAVE-01: rainbow pop-it in a felt-lined walnut tray",
+  "format_id": "12.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "POPFLIP-01 \"pop toy doesn't look realistic\""
+ }
+]

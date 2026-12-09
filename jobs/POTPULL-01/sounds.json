@@ -1,0 +1,76 @@
+{
+ "clay_pull": {
+  "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+  "gain_db": -19,
+  "pitch_var": 0.06,
+  "max_per_100ms": 1,
+  "layers": [
+   {
+    "takes": "lib:earshot/slide/slide__sweep_*",
+    "gain_db": -34
+   }
+  ]
+ },
+ "rib_on": {
+  "takes": "lib:earshot/thump/thump__soft_*",
+  "gain_db": -21
+ },
+ "rib_off": {
+  "takes": [
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_0",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_1",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_2",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_4"
+  ],
+  "gain_db": -17
+ },
+ "belly_swell": {
+  "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+  "gain_db": -17,
+  "semitones": [
+   -1,
+   -2,
+   -3,
+   -4,
+   -5,
+   -6
+  ],
+  "max_per_100ms": 1
+ },
+ "vase_chime": {
+  "takes": [
+   "lib:earshot/notes/handpan__05_C5",
+   "lib:earshot/notes/kalimba__05_C6",
+   "lib:earshot/notes/music_box__05_C6"
+  ],
+  "gain_db": -11,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -22
+   }
+  ]
+ },
+ "bell_land": {
+  "takes": "lib:earshot/thump/thump__soft_*",
+  "gain_db": -15
+ },
+ "clay_squash": {
+  "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+  "gain_db": -14,
+  "pitch_var": 0.04,
+  "semitones": [
+   -5,
+   -7,
+   -9
+  ],
+  "max_per_100ms": 1
+ },
+ "bell_lift": {
+  "takes": "lib:earshot/whoosh/whoosh__soft_*",
+  "gain_db": -24
+ },
+ "_mix": {
+  "room": 0.12
+ }
+}
