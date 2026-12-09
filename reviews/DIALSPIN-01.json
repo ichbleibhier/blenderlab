@@ -1,0 +1,27 @@
+{
+  "id": "DIALSPIN-01",
+  "decision": "approve",
+  "overall": 6,
+  "rating": 6,
+  "dims": {
+    "photoreal": 7,
+    "satisfying": 4,
+    "motion": 9,
+    "hook": 4,
+    "payoff": 2,
+    "originality": 7,
+    "lighting": 7,
+    "sound": 9
+  },
+  "liked": [
+    "Photoreal",
+    "Love the materials"
+  ],
+  "disliked": [],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-09T14:43:57.743Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
