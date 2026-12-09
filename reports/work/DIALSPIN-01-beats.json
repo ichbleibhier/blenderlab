@@ -1,0 +1,87 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "spin_whirr",
+  "label": "all six rings already spinning, different speeds, alternating directions"
+ },
+ {
+  "frame": 28,
+  "role": "beat",
+  "phase": "main",
+  "sound": "spin_whirr",
+  "label": "the outer ring slows"
+ },
+ {
+  "frame": 46,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "outer ring seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 66,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 4 seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 86,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 3 seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 106,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 2 seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 126,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 1 seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 146,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "centre disc seats into alignment: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 156,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "spiral_chime",
+  "label": "PAYOFF: every wedge lines up, a four-armed spiral in maple, cherry, walnut and teak; chime; hold 1.4 s",
+  "hold_frames": 42
+ },
+ {
+  "frame": 198,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "spin_up",
+  "label": "RESET beat: the centre spins off first, then each ring in turn"
+ },
+ {
+  "frame": 235,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "spin_whirr",
+  "label": "the whirl returns"
+ },
+ {
+  "frame": 271,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "spin_whirr",
+  "label": "all rings spinning"
+ }
+]

@@ -1,0 +1,74 @@
+{
+ "panel_slide": {
+  "takes": "lib:earshot/drawer/drawer__slide_*",
+  "gain_db": -24,
+  "pitch_var": 0.06,
+  "max_per_100ms": 1
+ },
+ "panel_click": {
+  "takes": "lib:earshot/knock/knock__double_*",
+  "gain_db": -21,
+  "pitch_var": 0.0,
+  "max_per_100ms": 2,
+  "layers": [
+   {
+    "takes": "lib:earshot/tick/tick__wood_*",
+    "gain_db": -25
+   }
+  ]
+ },
+ "lock_click": {
+  "takes": "lib:earshot/toggle/toggle__down_*",
+  "gain_db": -25,
+  "pitch_var": 0.04
+ },
+ "lid_glide": {
+  "takes": "lib:earshot/open/open__drawer_*",
+  "gain_db": -21,
+  "pitch_var": 0.05,
+  "max_per_100ms": 1
+ },
+ "close_glide": {
+  "takes": "lib:earshot/open/open__drawer_*",
+  "gain_db": -22,
+  "pitch_var": 0.05,
+  "max_per_100ms": 1
+ },
+ "lid_stop": {
+  "takes": "lib:earshot/close/close__drawer_*",
+  "gain_db": -19
+ },
+ "lid_shut": {
+  "takes": "lib:earshot/close/close__drawer_*",
+  "gain_db": -16,
+  "layers": [
+   {
+    "takes": "lib:earshot/thump/thump__soft_*",
+    "gain_db": -22
+   }
+  ]
+ },
+ "reveal_chime": {
+  "takes": [
+   "lib:earshot/notes/harp__05_C5",
+   "lib:earshot/notes/harp__07_E5",
+   "lib:earshot/notes/harp__08_G5"
+  ],
+  "sequence": true,
+  "gain_db": -13,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -24
+   }
+  ]
+ },
+ "_mix": {
+  "room": 0.12
+ },
+ "close_start": {
+  "takes": "lib:earshot/slide/slide__panel_*",
+  "gain_db": -21,
+  "pitch_var": 0.05
+ }
+}

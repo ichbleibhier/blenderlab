@@ -1,0 +1,87 @@
+[
+ {
+  "name": "YOSEGI-01: Japanese secret box in yosegi marquetry opens move by move, revealing the maker's mark inside; opens on the lid gliding shut",
+  "format_id": "11.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "A famous crafted object (himitsu-bako) in real veneers (TRUCHET-01 photoreal 8); rigid sliding parts only (MIURA-01 \"not realistic\" deformation avoided); hook-first opening shows the payoff at 0:00."
+ },
+ {
+  "name": "POTCONE-01: wet clay coned up and down on a potter's wheel",
+  "format_id": "2.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "THROW-01 5,066 views, but deformation without a convincing tool is a risk"
+ },
+ {
+  "name": "DOVETAIL-01: dovetail drawer sliding home in a walnut cabinet",
+  "format_id": "5.4",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "one beat, weak payoff"
+ },
+ {
+  "name": "BEADWAVE-01: dyed beads on an abacus in a travelling wave",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "weak payoff"
+ },
+ {
+  "name": "FLIPDISC-01: wooden flip-disc board",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2"
+ }
+]

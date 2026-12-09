@@ -1,0 +1,31 @@
+{
+ "checks": {
+  "action_on_frame_1": true,
+  "change_every_1.5s": true,
+  "distinct_sound_per_phase": true,
+  "payoff_held_1_to_2s": true,
+  "reset_is_a_beat_with_own_sound": true
+ },
+ "ok": true,
+ "beats": 12,
+ "beats_per_second": 1.2,
+ "max_gap_s": 1.73,
+ "gaps_over_limit": [],
+ "phase_sounds": {
+  "main": [
+   "close_glide",
+   "lid_glide",
+   "lid_shut",
+   "lid_stop",
+   "lock_click",
+   "panel_click"
+  ],
+  "payoff": [
+   "reveal_chime"
+  ],
+  "reset": [
+   "close_start"
+  ]
+ },
+ "verdict": "PASS"
+}

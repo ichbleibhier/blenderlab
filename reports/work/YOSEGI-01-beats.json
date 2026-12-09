@@ -1,0 +1,87 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "close_glide",
+  "label": "opens with the lid already gliding shut over the open box, the maker's mark still visible inside"
+ },
+ {
+  "frame": 21,
+  "role": "beat",
+  "phase": "main",
+  "sound": "lid_shut",
+  "label": "lid shuts: soft wooden box-lid close"
+ },
+ {
+  "frame": 39,
+  "role": "beat",
+  "phase": "main",
+  "sound": "lock_click",
+  "label": "lid slides 3 mm home: the lock clicks"
+ },
+ {
+  "frame": 67,
+  "role": "beat",
+  "phase": "main",
+  "sound": "panel_click",
+  "label": "front panel slides home (wooden click)"
+ },
+ {
+  "frame": 95,
+  "role": "beat",
+  "phase": "main",
+  "sound": "panel_click",
+  "label": "near end panel slides home: the box is sealed"
+ },
+ {
+  "frame": 129,
+  "role": "beat",
+  "phase": "main",
+  "sound": "panel_click",
+  "label": "opening: the near end panel slides aside 12 mm"
+ },
+ {
+  "frame": 155,
+  "role": "beat",
+  "phase": "main",
+  "sound": "panel_click",
+  "label": "the front panel slides 12 mm"
+ },
+ {
+  "frame": 175,
+  "role": "beat",
+  "phase": "main",
+  "sound": "lock_click",
+  "label": "the lid nudges 3 mm to unlock"
+ },
+ {
+  "frame": 191,
+  "role": "beat",
+  "phase": "main",
+  "sound": "lid_glide",
+  "label": "the lid glides open"
+ },
+ {
+  "frame": 229,
+  "role": "beat",
+  "phase": "main",
+  "sound": "lid_stop",
+  "label": "the lid stops against its end"
+ },
+ {
+  "frame": 235,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "reveal_chime",
+  "label": "PAYOFF: maple-lined compartment with the holly-inlaid maker's mark, harp chime; hold 1.7 s",
+  "hold_frames": 50
+ },
+ {
+  "frame": 287,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "close_start",
+  "label": "RESET beat: the lid starts gliding shut"
+ }
+]

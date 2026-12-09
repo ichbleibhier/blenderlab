@@ -1,0 +1,136 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "opens mid-cascade: seven hex tiles already lifted and spinning on their brass pins"
+ },
+ {
+  "frame": 14,
+  "role": "beat",
+  "phase": "main",
+  "sound": "cascade_click",
+  "label": "the cascade lands tile after tile (wooden clicks)"
+ },
+ {
+  "frame": 48,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 1 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 56,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 2 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 64,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 3 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 72,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 4 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 5 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 88,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 6 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 96,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 7 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 104,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 8 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 112,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 9 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 120,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 10 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 128,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 11 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 136,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 12 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 144,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 13 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 152,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tile_note",
+  "label": "tile 14 turns 120 deg into line: wooden click + kalimba note, climbing"
+ },
+ {
+  "frame": 162,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "blocks_chime",
+  "label": "PAYOFF after a 0.3 s breath: every cube faces the same way, a perfect field of tumbling blocks; chime; hold 1.1 s",
+  "hold_frames": 33
+ },
+ {
+  "frame": 195,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "wave_start",
+  "label": "RESET beat: a soft sweep starts a diagonal wave"
+ },
+ {
+  "frame": 215,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "cascade_click",
+  "label": "cascade: the same tiles spin twice, the blocks tumble apart"
+ }
+]

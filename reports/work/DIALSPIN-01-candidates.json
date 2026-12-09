@@ -1,0 +1,87 @@
+[
+ {
+  "name": "DIALSPIN-01: concentric marquetry rings spinning on a walnut dial seat one by one into a four-armed spiral",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Audience directive: constant, colourful, readable motion from frame 1 (VORTEX-01 held 44 %), in the materials the user rated 8 (TRUCHET-01 woods, clicks, climbing notes); payoff = alignment."
+ },
+ {
+  "name": "POTCONE-01: wet clay coned up and down on a potter's wheel",
+  "format_id": "2.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "deformation without a convincing tool (MIURA-01 \"not realistic\")"
+ },
+ {
+  "name": "PENDWAVE-01: dyed wooden balls in a pendulum wave",
+  "format_id": "10.1",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: tactile 2"
+ },
+ {
+  "name": "BEADWAVE-01: dyed beads on an abacus in a travelling wave",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "weak payoff"
+ },
+ {
+  "name": "FLIPDISC-01: wooden flip-disc board",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2"
+ }
+]

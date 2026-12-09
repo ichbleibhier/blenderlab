@@ -1,0 +1,87 @@
+[
+ {
+  "name": "HEXCUBE-01: hex marquetry tiles (maple, cherry, walnut) spin on pins into a tumbling-blocks cube illusion, 8 s, opens mid-cascade",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 5,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "TRUCHET-01 8/10 (photoreal 8, \"Love the materials\", \"Perfect loop\") with a new pattern (3-wood cube illusion), 120-degree turns and a hook-first opening; 8 s for the completion test."
+ },
+ {
+  "name": "POTCONE-01: wet clay coned up and down on a potter's wheel",
+  "format_id": "2.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "THROW-01 5,066 views, but MIURA-01 \"doesn't look like it's actually squeezing\": deformation without a convincing tool is a risk"
+ },
+ {
+  "name": "FLIPDISC-01: wooden flip-disc board",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2 (FLIPTILE-01 rejected on sight)"
+ },
+ {
+  "name": "PENDWAVE-01: dyed wooden balls in a pendulum wave",
+  "format_id": "10.1",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: tactile 2"
+ },
+ {
+  "name": "BEADWAVE-01: dyed beads on an abacus in a travelling wave",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "weak payoff"
+ }
+]
