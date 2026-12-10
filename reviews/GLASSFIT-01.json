@@ -1,0 +1,29 @@
+{
+  "id": "GLASSFIT-01",
+  "decision": "reject",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "satisfying": 3,
+    "hook": 4,
+    "photoreal": 2,
+    "motion": 6,
+    "payoff": 2,
+    "lighting": 3,
+    "sound": 2,
+    "loop": 3
+  },
+  "liked": [],
+  "disliked": [
+    "Looks CGI",
+    "Boring",
+    "Loop jumps",
+    "Bad sound"
+  ],
+  "note": null,
+  "ai_label": true,
+  "at": "2026-12-10T03:46:26.484Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
