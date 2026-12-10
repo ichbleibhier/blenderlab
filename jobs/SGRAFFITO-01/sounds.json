@@ -1,0 +1,80 @@
+{
+ "carve_scrape": {
+  "takes": [
+   "lib:proc/sand_pour/sand_pour_01",
+   "lib:proc/sand_pour/sand_pour_04",
+   "lib:proc/sand_pour/sand_pour_05",
+   "lib:proc/sand_pour/sand_pour_08"
+  ],
+  "gain_db": -20,
+  "pitch_var": 0.05,
+  "max_per_100ms": 1,
+  "layers": []
+ },
+ "tool_touch": {
+  "takes": "lib:earshot/thump/thump__soft_*",
+  "gain_db": -21
+ },
+ "tool_lift": {
+  "takes": [
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_0",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_1",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_2",
+   "lib:earshot/built/clay_lift_soft/clay_lift_soft_4"
+  ],
+  "gain_db": -19
+ },
+ "ring_note": {
+  "takes": [
+   "lib:earshot/notes/handpan__05_C5",
+   "lib:earshot/notes/marimba__05_C5",
+   "lib:earshot/notes/felt_piano__05_C5"
+  ],
+  "gain_db": -18,
+  "pitch_var": 0.0
+ },
+ "plate_chime": {
+  "takes": [
+   "lib:earshot/notes/handpan__05_C5",
+   "lib:earshot/notes/kalimba__05_C6",
+   "lib:earshot/notes/music_box__05_C6"
+  ],
+  "gain_db": -12,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -22
+   }
+  ]
+ },
+ "brush_down": {
+  "takes": "lib:earshot/built/clay_squish_soft/clay_squish_soft_*",
+  "gain_db": -18,
+  "semitones": [
+   -3,
+   -4,
+   -5
+  ]
+ },
+ "brush_swish": {
+  "takes": "lib:earshot/whoosh/whoosh__soft_*",
+  "gain_db": -22,
+  "layers": [
+   {
+    "takes": [
+     "lib:earshot/built/honey_drip/honey_drip_0",
+     "lib:earshot/built/honey_drip/honey_drip_2",
+     "lib:earshot/built/honey_drip/honey_drip_4"
+    ],
+    "gain_db": -30
+   }
+  ]
+ },
+ "_mix": {
+  "room": 0.12
+ },
+ "brush_rest": {
+  "takes": "lib:earshot/knock/knock__soft_*",
+  "gain_db": -24
+ }
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "MARBLEPIX-01: 108 glass marbles roll down nine grooves and stack into a pixel tulip; the gate drops and it pours out",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 5,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Colourful readable motion (VORTEX-01 held 44 %, the best) but as a picture with a hard payoff (DIALSPIN lesson); real rolling physics; T1 analytic."
+ },
+ {
+  "name": "BEADLOOM-01: beads threaded onto a loom row by row",
+  "format_id": "12.6",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 3,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 4,
+  "why": "thread physics, fiddly"
+ },
+ {
+  "name": "COINPIX-01: coins stacked into a picture",
+  "format_id": "6.6",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 3,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "too close to SORTER-01"
+ },
+ {
+  "name": "MARBLE-RUN-02: a new marble run",
+  "format_id": "6.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 2,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2, payoff 2"
+ }
+]

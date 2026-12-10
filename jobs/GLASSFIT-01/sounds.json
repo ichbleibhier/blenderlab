@@ -1,0 +1,66 @@
+{
+ "glass_set": {
+  "takes": "lib:earshot/glass/glass__set_*",
+  "gain_db": -15,
+  "pitch_var": 0.06,
+  "max_per_100ms": 2,
+  "layers": [
+   {
+    "takes": "lib:kenney/impact-sounds/impactGlass_light_*",
+    "gain_db": -27
+   }
+  ]
+ },
+ "glass_note": {
+  "takes": [
+   "lib:earshot/notes/celesta__00_C5",
+   "lib:earshot/notes/crotales__00_C5",
+   "lib:earshot/notes/glockenspiel__00_C5"
+  ],
+  "gain_db": -22,
+  "pitch_var": 0.0,
+  "max_per_100ms": 2
+ },
+ "lift_tink": {
+  "takes": "lib:proc/ceramic_tink/ceramic_tink_0*",
+  "gain_db": -26,
+  "pitch_var": 0.08,
+  "semitones": [
+   12,
+   9,
+   7,
+   4,
+   2,
+   0,
+   -3,
+   -5,
+   -8
+  ],
+  "max_per_100ms": 3
+ },
+ "window_chime": {
+  "takes": [
+   "lib:earshot/notes/wine_glass__05_C6",
+   "lib:earshot/notes/celesta__05_C6",
+   "lib:earshot/notes/crotales__05_C6"
+  ],
+  "gain_db": -15,
+  "layers": [
+   {
+    "takes": "lib:earshot/notes/wine_glass__00_C5",
+    "gain_db": -21
+   }
+  ]
+ },
+ "burst_whoosh": {
+  "takes": "lib:earshot/swoosh/swoosh__out_*",
+  "gain_db": -24
+ },
+ "_mix": {
+  "room": 0.14
+ },
+ "fly_in": {
+  "takes": "lib:earshot/swoosh/swoosh__in_*",
+  "gain_db": -25
+ }
+}

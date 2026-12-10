@@ -1,0 +1,28 @@
+{
+ "checks": {
+  "action_on_frame_1": true,
+  "change_every_1.5s": true,
+  "distinct_sound_per_phase": true,
+  "payoff_held_1_to_2s": true,
+  "reset_is_a_beat_with_own_sound": true
+ },
+ "ok": true,
+ "beats": 16,
+ "beats_per_second": 1.6,
+ "max_gap_s": 1.77,
+ "gaps_over_limit": [],
+ "phase_sounds": {
+  "main": [
+   "gate_click",
+   "marble_clack",
+   "roll_out"
+  ],
+  "payoff": [
+   "picture_chime"
+  ],
+  "reset": [
+   "lever_tick"
+  ]
+ },
+ "verdict": "PASS"
+}

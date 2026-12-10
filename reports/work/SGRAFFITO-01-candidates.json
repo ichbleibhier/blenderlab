@@ -1,0 +1,87 @@
+[
+ {
+  "name": "SGRAFFITO-01: a loop tool cuts a double petal chain through black slip on a turning terracotta plate; a hake brush paints it over",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "Pottery (THROW-01 5,109 views) with a visible tool at every change (MIURA lesson); a bold orange-on-black picture as the payoff; analytic reveal, T1."
+ },
+ {
+  "name": "SPIROPLATE-01: one continuous spirograph spiral carved through slip",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "built first: at phone size the dense spiral read as a scribble, and real carving cannot run that fast"
+ },
+ {
+  "name": "KINTSUGI-01: gold lacquer brushed along the cracks of a bowl",
+  "format_id": "8.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 5,
+   "loop_quality": 3,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "too close to this batch (another line reveal on ceramic); reset unclear"
+ },
+ {
+  "name": "POTTRIM-01: trimming a foot ring (clay ribbons)",
+  "format_id": "2.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "shavings were rejected before"
+ },
+ {
+  "name": "GLAZEDIP-01: a bowl dipped in glaze",
+  "format_id": "8.5",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 3,
+   "beats_per_second": 2,
+   "payoff_phone": 4,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "REJECT: fluid, beats 2"
+ }
+]

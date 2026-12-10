@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "brush_swish",
+  "label": "opens mid-brush: a wide hake brush half way round the turning plate, painting black slip over the finished flower"
+ },
+ {
+  "frame": 32,
+  "role": "beat",
+  "phase": "main",
+  "sound": "tool_touch",
+  "label": "the loop tool touches down at the rim"
+ },
+ {
+  "frame": 45,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carve_scrape",
+  "label": "the first ring is cut: orange clay appears in the groove behind the tool as it rocks in and out"
+ },
+ {
+  "frame": 56,
+  "role": "beat",
+  "phase": "main",
+  "sound": "brush_rest",
+  "label": "the brush is laid on the bench, mark up"
+ },
+ {
+  "frame": 74,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 1 closes on itself (note climbs); the tool steps in to the next radius"
+ },
+ {
+  "frame": 94,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carve_scrape",
+  "label": "ring 2 half cut: the second line of each pair crosses the first into petals"
+ },
+ {
+  "frame": 124,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 2 closes on itself (note climbs); the tool steps in to the next radius"
+ },
+ {
+  "frame": 144,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carve_scrape",
+  "label": "ring 3 half cut: the second line of each pair crosses the first into petals"
+ },
+ {
+  "frame": 173,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 3 closes on itself (note climbs); the tool steps in to the next radius"
+ },
+ {
+  "frame": 193,
+  "role": "beat",
+  "phase": "main",
+  "sound": "carve_scrape",
+  "label": "ring 4 half cut: the second line of each pair crosses the first into petals"
+ },
+ {
+  "frame": 223,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_note",
+  "label": "ring 4 closes on itself (note climbs); the tool steps in to the next radius"
+ },
+ {
+  "frame": 236,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "plate_chime",
+  "label": "PAYOFF: the tool lifts away: two chains of five petals carved through black slip into orange clay; hold 1.5 s",
+  "hold_frames": 46
+ },
+ {
+  "frame": 282,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "brush_down",
+  "label": "RESET beat: the loaded brush touches down on the left of the plate (wet squish)"
+ }
+]

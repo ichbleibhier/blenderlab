@@ -1,0 +1,115 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "roll_out",
+  "label": "opens just after the gate drops: all 108 marbles roll out of the board together into the trough"
+ },
+ {
+  "frame": 24,
+  "role": "beat",
+  "phase": "main",
+  "sound": "gate_click",
+  "label": "the brass gate rises and clicks shut"
+ },
+ {
+  "frame": 29,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 1: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 46,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 2: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 63,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 3: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 4: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 97,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 5: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 114,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 6: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 131,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 7: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 148,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 8: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 165,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 9: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 182,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 10: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 199,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 11: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 216,
+  "role": "beat",
+  "phase": "main",
+  "sound": "marble_clack",
+  "label": "row 12: nine marbles roll in from above and clack onto the stacks, left to right"
+ },
+ {
+  "frame": 235,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "picture_chime",
+  "label": "PAYOFF: the last marble lands: a red tulip with a yellow heart and green leaves on milk glass; hold 1.8 s",
+  "hold_frames": 53
+ },
+ {
+  "frame": 288,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "lever_tick",
+  "label": "RESET beat: the gate lever ticks, then the gate drops and the picture pours out"
+ }
+]

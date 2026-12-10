@@ -1,0 +1,206 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "lift_tink",
+  "label": "opens mid-burst: the finished window lifting apart, 25 glass pieces spiralling up and out"
+ },
+ {
+  "frame": 14,
+  "role": "beat",
+  "phase": "main",
+  "sound": "fly_in",
+  "label": "the first piece floats back in over the empty, glowing came"
+ },
+ {
+  "frame": 32,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 1 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 38,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 2 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 44,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 3 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 50,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 4 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 56,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 5 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 62,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 6 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 68,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 7 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 74,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 8 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 80,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 9 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 86,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 10 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 92,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 11 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 98,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 12 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 104,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 13 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 110,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 14 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 116,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 15 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 122,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 16 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 128,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 17 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 134,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 18 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 140,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 19 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 146,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 20 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 152,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 21 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 158,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 22 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 164,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 23 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 170,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 24 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 176,
+  "role": "beat",
+  "phase": "main",
+  "sound": "glass_set",
+  "label": "piece 25 settles into its cell: glassy set + climbing chime"
+ },
+ {
+  "frame": 188,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "window_chime",
+  "label": "PAYOFF: the last piece seats, the backlight swells: one glowing stained-glass window; hold 1.3 s",
+  "hold_frames": 39
+ },
+ {
+  "frame": 227,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "burst_whoosh",
+  "label": "RESET beat: a soft swoosh as the pieces lift and spiral out"
+ }
+]

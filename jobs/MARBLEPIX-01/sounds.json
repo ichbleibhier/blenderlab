@@ -1,0 +1,73 @@
+{
+ "marble_clack": {
+  "takes": "lib:earshot/bottle/bottle__clink_*",
+  "gain_db": -21,
+  "pitch_var": 0.08,
+  "max_per_100ms": 3,
+  "layers": [
+   {
+    "takes": "lib:earshot/chips/chips__stack_*",
+    "gain_db": -27
+   }
+  ]
+ },
+ "marble_roll": {
+  "takes": "lib:kenney/casino-audio/dice-throw-*",
+  "gain_db": -27,
+  "pitch_var": 0.08,
+  "max_per_100ms": 1
+ },
+ "row_note": {
+  "takes": [
+   "lib:earshot/notes/celesta__00_C5",
+   "lib:earshot/notes/glockenspiel__00_C5",
+   "lib:earshot/notes/music_box__00_C5"
+  ],
+  "gain_db": -19,
+  "pitch_var": 0.0
+ },
+ "picture_chime": {
+  "takes": [
+   "lib:earshot/notes/celesta__05_C6",
+   "lib:earshot/notes/music_box__05_C6",
+   "lib:earshot/notes/crotales__05_C6"
+  ],
+  "gain_db": -13,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -22
+   }
+  ]
+ },
+ "gate_click": {
+  "takes": "lib:earshot/lock/lock__latch_*",
+  "gain_db": -28
+ },
+ "roll_out": {
+  "takes": "lib:kenney/casino-audio/dice-shake-*",
+  "gain_db": -21,
+  "layers": [
+   {
+    "takes": "lib:earshot/bottle/bottle__clink_*",
+    "gain_db": -22,
+    "semitones": [
+     -2,
+     0,
+     3
+    ]
+   },
+   {
+    "takes": "lib:earshot/whoosh/whoosh__soft_*",
+    "gain_db": -26
+   }
+  ]
+ },
+ "_mix": {
+  "room": 0.12
+ },
+ "lever_tick": {
+  "takes": "lib:earshot/toggle/toggle__down_*",
+  "gain_db": -24
+ }
+}
