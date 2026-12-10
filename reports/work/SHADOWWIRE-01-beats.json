@@ -1,0 +1,80 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "opens mid-spin: a brass wire tangle turning fast on a walnut turntable, its shadow churning on the wall"
+ },
+ {
+  "frame": 16,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "detent ticks slow down as the turntable loses speed"
+ },
+ {
+  "frame": 39,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "the shadow starts to look like something"
+ },
+ {
+  "frame": 54,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "the last detent: the turntable creeps the final 10 degrees (hush)"
+ },
+ {
+  "frame": 87,
+  "role": "beat",
+  "phase": "main",
+  "sound": "stop_click",
+  "label": "the turntable stops with a soft wooden click"
+ },
+ {
+  "frame": 95,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "shadow_chime",
+  "label": "PAYOFF: the shadow on the wall is a clean line drawing of a bicycle; hold 1.2 s",
+  "hold_frames": 37
+ },
+ {
+  "frame": 133,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "release",
+  "label": "RESET beat: the turntable releases and eases back into its spin; the drawing dissolves"
+ },
+ {
+  "frame": 166,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "ticks speed up"
+ },
+ {
+  "frame": 200,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "full spin"
+ },
+ {
+  "frame": 240,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "full spin"
+ },
+ {
+  "frame": 280,
+  "role": "beat",
+  "phase": "main",
+  "sound": "detent_tick",
+  "label": "full spin"
+ }
+]

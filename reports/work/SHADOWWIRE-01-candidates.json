@@ -1,0 +1,70 @@
+[
+ {
+  "name": "SHADOWWIRE-01: a brass wire tangle on a turntable throws a scribble shadow that resolves into a bicycle drawing at one angle",
+  "format_id": "10.5",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 5,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "A physical cause you can see (sun + rotation) and a picture payoff that is genuinely surprising; one brass sculpture on walnut, no glass, no levitation."
+ },
+ {
+  "name": "SHADOWBLOCKS-01: wooden blocks whose shadow forms a cat",
+  "format_id": "10.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "blocks need visible supports; wire is cleaner"
+ },
+ {
+  "name": "ANAMORPH-01: a mirror cylinder un-distorts a painting",
+  "format_id": "10.5",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: tactile 2"
+ },
+ {
+  "name": "SUNDIAL-01: a sundial shadow sweeps the hours",
+  "format_id": "10.5",
+  "scores": {
+   "tactile_empathy": 2,
+   "hook_1s": 2,
+   "beats_per_second": 2,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: hook 2, beats 2"
+ }
+]

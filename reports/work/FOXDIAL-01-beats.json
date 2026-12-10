@@ -1,0 +1,87 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "spin_whirr",
+  "label": "opens mid-spin: six marquetry rings spinning in alternating directions, the fox shredded into a whirl of wood"
+ },
+ {
+  "frame": 16,
+  "role": "beat",
+  "phase": "main",
+  "sound": "spin_whirr",
+  "label": "the rings are still spinning; the outer ring begins to slow"
+ },
+ {
+  "frame": 34,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 1 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 50,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 2 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 66,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 3 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 82,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 4 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 98,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 5 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 114,
+  "role": "beat",
+  "phase": "main",
+  "sound": "ring_seat",
+  "label": "ring 6 (outside in) slows and seats with a wooden click + kalimba note: another band of the fox lines up"
+ },
+ {
+  "frame": 124,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "fox_chime",
+  "label": "PAYOFF: the centre seats: one whole low-poly fox in cherry, teak, maple and walnut; hold 1.2 s",
+  "hold_frames": 36
+ },
+ {
+  "frame": 162,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "spin_up",
+  "label": "RESET beat: the rings ease back into their spin one after another (gradual spin-up, no cut)"
+ },
+ {
+  "frame": 192,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "spin_up",
+  "label": "the centre disc is the last to spin up"
+ },
+ {
+  "frame": 213,
+  "role": "beat",
+  "phase": "main",
+  "sound": "spin_whirr",
+  "label": "all six spinning again, the fox shredded"
+ }
+]

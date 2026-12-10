@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "paper_roll",
+  "label": "opens mid-change: the last rosette rolling away on the paper while the hinged rig swings down onto fresh paper"
+ },
+ {
+  "frame": 27,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rig_down",
+  "label": "the rig lands on the paper with a wooden knock"
+ },
+ {
+  "frame": 29,
+  "role": "beat",
+  "phase": "main",
+  "sound": "pen_touch",
+  "label": "the pen touches down; the arm starts to drive the gear"
+ },
+ {
+  "frame": 55,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 1 complete: the line has drawn 2 more loops (note climbs)"
+ },
+ {
+  "frame": 81,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 2 complete: the line has drawn 4 more loops (note climbs)"
+ },
+ {
+  "frame": 107,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 3 complete: the line has drawn 6 more loops (note climbs)"
+ },
+ {
+  "frame": 133,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 4 complete: the line has drawn 8 more loops (note climbs)"
+ },
+ {
+  "frame": 159,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 5 complete: the line has drawn 10 more loops (note climbs)"
+ },
+ {
+  "frame": 185,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 6 complete: the line has drawn 12 more loops (note climbs)"
+ },
+ {
+  "frame": 211,
+  "role": "beat",
+  "phase": "main",
+  "sound": "turn_note",
+  "label": "arm turn 7 complete: the line has drawn 14 more loops (note climbs)"
+ },
+ {
+  "frame": 215,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rig_lift",
+  "label": "the rig swings up and back on its hinge, uncovering the drawing"
+ },
+ {
+  "frame": 237,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "rosette_chime",
+  "label": "PAYOFF: a sixteen-loop spirograph rosette in deep blue ink, uncovered; hold 1.7 s",
+  "hold_frames": 50
+ },
+ {
+  "frame": 277,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "roller_click",
+  "label": "RESET beat: the roller pawl clicks and the paper starts to wind on"
+ }
+]

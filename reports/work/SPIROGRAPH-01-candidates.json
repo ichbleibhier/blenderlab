@@ -1,0 +1,70 @@
+[
+ {
+  "name": "SPIROGRAPH-01: a maple gear driven round a walnut ring draws a 16-loop rosette on a paper scroll; the rig swings up, the paper winds on",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Every motion has a visible mechanism (arm, gear teeth, hinge, rollers) after GLASSFIT's \"Looks CGI\"; a big drawing as the payoff; wood + brass + paper, no glass."
+ },
+ {
+  "name": "HARMONOGRAPH-01: a pendulum table draws a decaying figure",
+  "format_id": "10.4",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "the decay cannot loop without a cut"
+ },
+ {
+  "name": "PLOTTER-01: a pen plotter draws a portrait",
+  "format_id": "15.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "a machine on rails; fussy machines were rejected"
+ },
+ {
+  "name": "INKSTAMP-01: rubber stamps print a pattern",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2 (close to ROSETTE/CLAYDIMPLE)"
+ }
+]

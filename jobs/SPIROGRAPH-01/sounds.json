@@ -1,0 +1,60 @@
+{
+ "gear_tick": {
+  "takes": "lib:earshot/tick/tick__wood_*",
+  "gain_db": -27,
+  "pitch_var": 0.08,
+  "max_per_100ms": 2
+ },
+ "pen_scratch": {
+  "takes": "lib:earshot/paper/paper__card_*",
+  "gain_db": -27,
+  "pitch_var": 0.1,
+  "max_per_100ms": 1
+ },
+ "pen_touch": {
+  "takes": "lib:earshot/knock/knock__soft_*",
+  "gain_db": -24
+ },
+ "turn_note": {
+  "takes": [
+   "lib:earshot/notes/kalimba__00_C5",
+   "lib:earshot/notes/music_box__00_C5",
+   "lib:earshot/notes/celesta__00_C5"
+  ],
+  "gain_db": -17,
+  "pitch_var": 0.0,
+  "max_per_100ms": 2
+ },
+ "rosette_chime": {
+  "takes": [
+   "lib:earshot/notes/kalimba__05_C6",
+   "lib:earshot/notes/music_box__05_C6",
+   "lib:earshot/notes/celesta__05_C6"
+  ],
+  "gain_db": -11,
+  "layers": [
+   {"takes": "lib:proc/payoff_bloom/*", "gain_db": -23}
+  ]
+ },
+ "rig_lift": {
+  "takes": "lib:earshot/drawer/drawer__slide_*",
+  "gain_db": -22
+ },
+ "roller_click": {
+  "takes": "lib:earshot/toggle/toggle__down_*",
+  "gain_db": -24
+ },
+ "paper_roll": {
+  "takes": ["lib:kenney/casino-audio/card-slide-1", "lib:kenney/casino-audio/card-slide-2", "lib:kenney/casino-audio/card-slide-3",
+            "lib:kenney/casino-audio/card-slide-5", "lib:kenney/casino-audio/card-slide-8"],
+  "gain_db": -21
+ },
+ "rig_down": {
+  "takes": "lib:earshot/knock/knock__double_*",
+  "gain_db": -20,
+  "layers": [{"takes": "lib:earshot/tick/tick__wood_*", "gain_db": -26}]
+ },
+ "_mix": {
+  "room": 0.12
+ }
+}
