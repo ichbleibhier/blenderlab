@@ -1,0 +1,70 @@
+[
+ {
+  "name": "LABYRINTH-01: a tilting walnut-and-maple maze; a steel ball rolls corner to corner past holes into the goal; brass knobs turn the board",
+  "format_id": "5.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "A classic hands-free toy driven by visible knobs; real rolling physics on each straight; tension (holes) and a clear solved payoff; the reset is a visible gutter return and plunger."
+ },
+ {
+  "name": "PEGSOLITAIRE-01: pegs jump to solve the board",
+  "format_id": "6.5",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 3,
+  "why": "pegs that move themselves read as CGI"
+ },
+ {
+  "name": "MARBLEMAZE-02: a 3-D marble maze cube",
+  "format_id": "6.1",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 3,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "hard to read on a phone"
+ },
+ {
+  "name": "SOKOBAN-01: wooden blocks pushed into slots",
+  "format_id": "6.5",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 3,
+  "why": "nothing pushes them"
+ }
+]

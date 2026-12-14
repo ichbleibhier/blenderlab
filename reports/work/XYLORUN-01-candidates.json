@@ -1,0 +1,70 @@
+[
+ {
+  "name": "XYLORUN-01: seven glazed beech balls bounce down maple xylophone bars in a round, queue into a rainbow, and ride an Archimedes screw back up",
+  "format_id": "9.5",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "SPIRALRUN-01 has the best like rate of any video (27/526) and \"Great sound\", but \"Looks CGI\" and loop 2: same appeal, solid wood and brass, a visible lift and a slow escapement reset."
+ },
+ {
+  "name": "MARBLERUN-03: glass marbles on a brass spiral",
+  "format_id": "6.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 3,
+  "why": "REJECT: originality 2, photoreal 3 (SPIRALRUN \"Looks CGI\")"
+ },
+ {
+  "name": "BELLTREE-01: a ball falls through a tree of brass bells",
+  "format_id": "9.6",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "bells on wires are hard to make read as real"
+ },
+ {
+  "name": "MARIMBA-WHEEL-01: a wheel of beaters plays marimba bars",
+  "format_id": "9.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "a machine with no single payoff"
+ }
+]

@@ -1,0 +1,108 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "bar_note",
+  "label": "opens mid-round: three balls bouncing down the maple bars at once, three phrases overlapping"
+ },
+ {
+  "frame": 10,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 1 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 24,
+  "role": "beat",
+  "phase": "main",
+  "sound": "bar_note",
+  "label": "the next ball starts its phrase"
+ },
+ {
+  "frame": 34,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 2 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 48,
+  "role": "beat",
+  "phase": "main",
+  "sound": "bar_note",
+  "label": "canon continues"
+ },
+ {
+  "frame": 58,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 3 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 82,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 4 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 106,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 5 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 130,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 6 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 154,
+  "role": "beat",
+  "phase": "main",
+  "sound": "rail_land",
+  "label": "ball 7 lands on the brass rail and rolls to the queue (rainbow grows)"
+ },
+ {
+  "frame": 162,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "rainbow_chime",
+  "label": "PAYOFF: the seventh ball clacks into place: a full rainbow on the rail; hold 1.4 s",
+  "hold_frames": 41
+ },
+ {
+  "frame": 203,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "escape_tick",
+  "label": "RESET beat: the escapement lets the first ball go into the screw"
+ },
+ {
+  "frame": 227,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "escape_tick",
+  "label": "one by one, the next ball goes"
+ },
+ {
+  "frame": 251,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "escape_tick",
+  "label": "and the next"
+ },
+ {
+  "frame": 275,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "escape_tick",
+  "label": "and the next, while the screw lifts the first back to the top"
+ }
+]

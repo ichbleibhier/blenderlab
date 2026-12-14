@@ -1,0 +1,129 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "ball_roll",
+  "label": "opens mid-run: the steel ball rolling down the longest straight, past a hole"
+ },
+ {
+  "frame": 11,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "click against the wall; the knobs turn and the board re-tilts"
+ },
+ {
+  "frame": 30,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 48,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 65,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 79,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 93,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 107,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner: click + a climbing note; the board re-tilts"
+ },
+ {
+  "frame": 113,
+  "role": "beat",
+  "phase": "main",
+  "sound": "goal_drop",
+  "label": "the ball drops into the brass-lined goal hole"
+ },
+ {
+  "frame": 119,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "goal_bell",
+  "label": "PAYOFF: solved: a bell, the board levels; hold 1.3 s",
+  "hold_frames": 40
+ },
+ {
+  "frame": 159,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "gutter_roll",
+  "label": "RESET beat: the ball reappears in the front gutter and rolls back to the start"
+ },
+ {
+  "frame": 183,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "gutter_roll",
+  "label": "still rolling"
+ },
+ {
+  "frame": 214,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "plunger_pop",
+  "label": "the brass plunger pushes it up through the start hole"
+ },
+ {
+  "frame": 223,
+  "role": "beat",
+  "phase": "main",
+  "sound": "knob_turn",
+  "label": "the knobs turn: the first run begins"
+ },
+ {
+  "frame": 236,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner"
+ },
+ {
+  "frame": 256,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner"
+ },
+ {
+  "frame": 270,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner"
+ },
+ {
+  "frame": 287,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wall_click",
+  "label": "corner"
+ }
+]

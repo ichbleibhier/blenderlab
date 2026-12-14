@@ -1,0 +1,70 @@
+[
+ {
+  "name": "TRIPANEL-01: ten triangular marquetry prisms turned by a passing brass rack change between three pictures (sunrise, sailboat, fox)",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "Three picture payoffs per loop from a real billboard mechanism; marquetry woods (TRUCHET 8, \"Love the materials\"); every reset is a visible rack stroke."
+ },
+ {
+  "name": "FLIPDOT-01: wooden flip-dots form pictures",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2 (FLIPTILE-01 rejected on sight)"
+ },
+ {
+  "name": "ROLLERBLIND-01: a scrolling picture blind",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "one slow movement, weak beats"
+ },
+ {
+  "name": "SLATCLOCK-01: slats rotate to show the time",
+  "format_id": "6.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "digits are not a picture"
+ }
+]

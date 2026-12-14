@@ -1,0 +1,76 @@
+{
+ "wall_click": {
+  "takes": "lib:earshot/knock/knock__double_*",
+  "gain_db": -18,
+  "pitch_var": 0.05,
+  "max_per_100ms": 2,
+  "layers": [
+   {
+    "takes": "lib:earshot/tick/tick__wood_*",
+    "gain_db": -23
+   }
+  ]
+ },
+ "ball_roll": {
+  "takes": "lib:kenney/casino-audio/dice-throw-*",
+  "gain_db": -26,
+  "pitch_var": 0.08,
+  "layers": [
+   {
+    "takes": "lib:earshot/slide/slide__panel_*",
+    "gain_db": -31
+   }
+  ]
+ },
+ "knob_turn": {
+  "takes": "lib:earshot/ratchet/ratchet__*",
+  "gain_db": -29,
+  "pitch_var": 0.08
+ },
+ "goal_drop": {
+  "takes": "lib:earshot/knock/knock__hollow_*",
+  "gain_db": -16
+ },
+ "goal_bell": {
+  "takes": [
+   "lib:earshot/notes/kalimba__05_C6",
+   "lib:earshot/notes/music_box__05_C6",
+   "lib:earshot/notes/handpan__05_C5"
+  ],
+  "gain_db": -12,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -23
+   }
+  ]
+ },
+ "gutter_roll": {
+  "takes": "lib:kenney/casino-audio/dice-throw-*",
+  "gain_db": -24,
+  "pitch_var": 0.06
+ },
+ "plunger_pop": {
+  "takes": "lib:earshot/toggle/toggle__up_*",
+  "gain_db": -20,
+  "layers": [
+   {
+    "takes": "lib:earshot/knock/knock__soft_*",
+    "gain_db": -26
+   }
+  ]
+ },
+ "_mix": {
+  "room": 0.12
+ },
+ "corner_note": {
+  "takes": [
+   "lib:earshot/notes/kalimba__00_C5",
+   "lib:earshot/notes/music_box__00_C5",
+   "lib:earshot/notes/marimba__05_C5"
+  ],
+  "gain_db": -22,
+  "pitch_var": 0.0,
+  "max_per_100ms": 2
+ }
+}

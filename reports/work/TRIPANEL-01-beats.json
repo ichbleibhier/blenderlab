@@ -1,0 +1,115 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "prism_click",
+  "label": "opens mid-wave: the sunrise turning into the sailboat, prism by prism"
+ },
+ {
+  "frame": 26,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "picture_note",
+  "label": "PAYOFF: the sailboat, whole; hold 1.5 s (the sign holds each of its three pictures this long)",
+  "hold_frames": 45
+ },
+ {
+  "frame": 31,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_drop",
+  "label": "the rack drops off the pinions"
+ },
+ {
+  "frame": 52,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_return",
+  "label": "the rack slides back"
+ },
+ {
+  "frame": 69,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_rise",
+  "label": "the rack rises onto the first pinion"
+ },
+ {
+  "frame": 83,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_engage",
+  "label": "the rack engages"
+ },
+ {
+  "frame": 95,
+  "role": "beat",
+  "phase": "main",
+  "sound": "prism_click",
+  "label": "wave 2: prisms click round one after another"
+ },
+ {
+  "frame": 126,
+  "role": "beat",
+  "phase": "main",
+  "sound": "picture_note",
+  "label": "the fox, whole"
+ },
+ {
+  "frame": 131,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_drop",
+  "label": "rack drops"
+ },
+ {
+  "frame": 152,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_return",
+  "label": "rack slides back"
+ },
+ {
+  "frame": 169,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_rise",
+  "label": "rack rises"
+ },
+ {
+  "frame": 195,
+  "role": "beat",
+  "phase": "main",
+  "sound": "prism_click",
+  "label": "wave 3"
+ },
+ {
+  "frame": 226,
+  "role": "beat",
+  "phase": "main",
+  "sound": "picture_note",
+  "label": "the mountain sunrise, whole"
+ },
+ {
+  "frame": 252,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "rack_return",
+  "label": "RESET beat: the rack slides back for the next wave"
+ },
+ {
+  "frame": 269,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_rise",
+  "label": "rack rises"
+ },
+ {
+  "frame": 283,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "rack_engage",
+  "label": "rack engages"
+ }
+]
