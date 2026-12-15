@@ -1,0 +1,74 @@
+{
+ "paper_rustle": {
+  "takes": "lib:earshot/paper/paper__page_*",
+  "gain_db": -20,
+  "pitch_var": 0.08,
+  "max_per_100ms": 1,
+  "layers": [
+   {
+    "takes": [
+     "lib:kenney/casino-audio/card-slide-1",
+     "lib:kenney/casino-audio/card-slide-2",
+     "lib:kenney/casino-audio/card-slide-3"
+    ],
+    "gain_db": -28
+   }
+  ]
+ },
+ "layer_snap": {
+  "takes": [
+   "lib:earshot/paper/paper__card_1",
+   "lib:earshot/paper/paper__card_2",
+   "lib:earshot/paper/paper__card_3"
+  ],
+  "gain_db": -18,
+  "pitch_var": 0.0,
+  "layers": [
+   {
+    "takes": "lib:earshot/tick/tick__soft_*",
+    "gain_db": -26
+   }
+  ]
+ },
+ "page_stop": {
+  "takes": "lib:earshot/knock/knock__soft_*",
+  "gain_db": -20
+ },
+ "castle_chime": {
+  "takes": [
+   "lib:earshot/notes/kalimba__05_C6",
+   "lib:earshot/notes/music_box__05_C6",
+   "lib:earshot/notes/handpan__05_C5"
+  ],
+  "gain_db": -12,
+  "layers": [
+   {
+    "takes": "lib:proc/payoff_bloom/*",
+    "gain_db": -23
+   }
+  ]
+ },
+ "paper_fold": {
+  "takes": "lib:earshot/paper/paper__page_*",
+  "gain_db": -23,
+  "pitch_var": 0.08,
+  "semitones": [
+   0,
+   -2,
+   -3,
+   -5,
+   -7
+  ]
+ },
+ "card_close": {
+  "takes": "lib:earshot/book/book__close_*",
+  "gain_db": -18
+ },
+ "lifter_tick": {
+  "takes": "lib:earshot/toggle/toggle__down_*",
+  "gain_db": -24
+ },
+ "_mix": {
+  "room": 0.12
+ }
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "name": "POPUPCARD-01: a pop-up card lifted open by a brass arm; four parallel-fold paper layers stand up into a castle",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 5,
+   "material_richness": 4,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "A big new object as the payoff (DIALSPIN lesson); real paper fold geometry; a visible lifter; paper and walnut, no glass."
+ },
+ {
+  "name": "ORIGAMI-01: a paper crane folds itself",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "self-folding paper with nothing touching it reads as CGI (MIURA)"
+ },
+ {
+  "name": "FLIPBOOK-01: a flipbook riffles on a stand",
+  "format_id": "11.4",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 5,
+   "payoff_phone": 3,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "payoff weak: an animation, not a thing"
+ },
+ {
+  "name": "PAPERLANTERN-01: a folded lantern expands",
+  "format_id": "11.2",
+  "scores": {
+   "tactile_empathy": 3,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 3,
+  "why": "thin, translucent paper is hard to make read real"
+ }
+]

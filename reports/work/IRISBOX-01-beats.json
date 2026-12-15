@@ -1,0 +1,122 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "blade_slide",
+  "label": "opens mid-swirl: the maple blades already moving back, the rose appearing"
+ },
+ {
+  "frame": 12,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slide",
+  "label": "the blades sweep round"
+ },
+ {
+  "frame": 24,
+  "role": "beat",
+  "phase": "main",
+  "sound": "iris_stop",
+  "label": "the iris stops fully open with a wooden click"
+ },
+ {
+  "frame": 30,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "reveal_chime",
+  "label": "PAYOFF: the struck brass medallion, whole; hold 1.1 s",
+  "hold_frames": 34
+ },
+ {
+  "frame": 66,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "blade_close",
+  "label": "RESET beat: the lever swings back, the blades swirl shut"
+ },
+ {
+  "frame": 98,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "blade_close",
+  "label": "closing"
+ },
+ {
+  "frame": 114,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "iris_shut",
+  "label": "shut, with a soft knock"
+ },
+ {
+  "frame": 125,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "lever_tick",
+  "label": "the lever clicks"
+ },
+ {
+  "frame": 130,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slide",
+  "label": "the second opening begins"
+ },
+ {
+  "frame": 162,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slide",
+  "label": "swirling open"
+ },
+ {
+  "frame": 174,
+  "role": "beat",
+  "phase": "main",
+  "sound": "iris_stop",
+  "label": "open"
+ },
+ {
+  "frame": 180,
+  "role": "beat",
+  "phase": "payoff",
+  "sound": "reveal_chime",
+  "label": "the medallion again"
+ },
+ {
+  "frame": 216,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "blade_close",
+  "label": "closing"
+ },
+ {
+  "frame": 248,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "blade_close",
+  "label": "closing"
+ },
+ {
+  "frame": 264,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "iris_shut",
+  "label": "shut"
+ },
+ {
+  "frame": 275,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "lever_tick",
+  "label": "lever"
+ },
+ {
+  "frame": 288,
+  "role": "beat",
+  "phase": "main",
+  "sound": "blade_slide",
+  "label": "opening again"
+ }
+]

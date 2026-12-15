@@ -1,0 +1,70 @@
+[
+ {
+  "name": "WAXSEAL-01: a brass seal presses red sealing wax into a crest; a felt belt carries the sealed cards on",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 5,
+   "hook_1s": 5,
+   "beats_per_second": 4,
+   "payoff_phone": 5,
+   "loop_quality": 5,
+   "contrast": 4,
+   "material_richness": 5,
+   "originality": 4,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 5,
+  "why": "A tool you can see making every change (MIURA lesson); a crisp new object as the payoff; soft, wet ASMR sound from the library (clay_squish_soft, clay_lift_soft)."
+ },
+ {
+  "name": "WAXPOUR-01: wax poured from a spoon",
+  "format_id": "8.5",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 3,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 3
+  },
+  "photoreal_achievability": 3,
+  "why": "liquid wax is a fluid simulation (T3) and hard to loop"
+ },
+ {
+  "name": "STAMPCARD-01: rubber stamps print a pattern",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 4,
+   "beats_per_second": 4,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 3,
+   "originality": 2,
+   "render_cost": 5
+  },
+  "photoreal_achievability": 4,
+  "why": "REJECT: originality 2 (ROSETTE/CLAYDIMPLE)"
+ },
+ {
+  "name": "LETTERPRESS-01: a platen press prints a card",
+  "format_id": "2.1",
+  "scores": {
+   "tactile_empathy": 4,
+   "hook_1s": 3,
+   "beats_per_second": 3,
+   "payoff_phone": 4,
+   "loop_quality": 4,
+   "contrast": 4,
+   "material_richness": 4,
+   "originality": 3,
+   "render_cost": 4
+  },
+  "photoreal_achievability": 4,
+  "why": "a fussy machine; slow"
+ }
+]

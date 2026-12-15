@@ -1,0 +1,108 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "wax_press",
+  "label": "opens mid-press: the seal already pressing into the red wax"
+ },
+ {
+  "frame": 9,
+  "role": "beat",
+  "phase": "main",
+  "sound": "seal_bottom",
+  "label": "the seal reaches the bottom of its stroke"
+ },
+ {
+  "frame": 21,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wax_press",
+  "label": "the seal rocks once in the wax"
+ },
+ {
+  "frame": 41,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wax_lift",
+  "label": "the seal lifts with a sticky pull"
+ },
+ {
+  "frame": 61,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "seal_chime",
+  "label": "PAYOFF: the crest standing in the wax: beaded rim, ring and rose; hold 1.2 s",
+  "hold_frames": 35
+ },
+ {
+  "frame": 96,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "card_slide",
+  "label": "RESET beat: the belt carries the sealed card away, the next card slides in"
+ },
+ {
+  "frame": 120,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "card_slide",
+  "label": "sliding"
+ },
+ {
+  "frame": 133,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "belt_stop",
+  "label": "the belt stops: a fresh blob under the seal"
+ },
+ {
+  "frame": 147,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wax_touch",
+  "label": "the seal touches the second blob"
+ },
+ {
+  "frame": 159,
+  "role": "beat",
+  "phase": "main",
+  "sound": "seal_bottom",
+  "label": "pressed"
+ },
+ {
+  "frame": 191,
+  "role": "beat",
+  "phase": "main",
+  "sound": "wax_lift",
+  "label": "lift"
+ },
+ {
+  "frame": 211,
+  "role": "beat",
+  "phase": "payoff",
+  "sound": "seal_chime",
+  "label": "the second seal"
+ },
+ {
+  "frame": 246,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "card_slide",
+  "label": "the belt moves again"
+ },
+ {
+  "frame": 270,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "card_slide",
+  "label": "sliding"
+ },
+ {
+  "frame": 283,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "belt_stop",
+  "label": "stop"
+ }
+]

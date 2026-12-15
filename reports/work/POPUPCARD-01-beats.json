@@ -1,0 +1,94 @@
+[
+ {
+  "frame": 1,
+  "role": "hook",
+  "phase": "main",
+  "sound": "layer_snap",
+  "label": "opens mid-opening: the page rising, the castle layers standing up"
+ },
+ {
+  "frame": 13,
+  "role": "beat",
+  "phase": "main",
+  "sound": "paper_rustle",
+  "label": "paper rustle as the layers unfold"
+ },
+ {
+  "frame": 17,
+  "role": "beat",
+  "phase": "main",
+  "sound": "layer_snap",
+  "label": "the hills layer snaps upright"
+ },
+ {
+  "frame": 31,
+  "role": "beat",
+  "phase": "main",
+  "sound": "layer_snap",
+  "label": "the towers stand"
+ },
+ {
+  "frame": 41,
+  "role": "beat",
+  "phase": "main",
+  "sound": "page_stop",
+  "label": "the page reaches upright and stops"
+ },
+ {
+  "frame": 47,
+  "role": "payoff",
+  "phase": "payoff",
+  "sound": "castle_chime",
+  "label": "PAYOFF: the whole castle standing in front of the dawn sky; hold 1.4 s",
+  "hold_frames": 42
+ },
+ {
+  "frame": 91,
+  "role": "reset",
+  "phase": "reset",
+  "sound": "paper_fold",
+  "label": "RESET beat: the lifter lowers the page; every layer folds flat"
+ },
+ {
+  "frame": 121,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "paper_fold",
+  "label": "folding"
+ },
+ {
+  "frame": 151,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "paper_fold",
+  "label": "almost closed"
+ },
+ {
+  "frame": 177,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "card_close",
+  "label": "the card closes with a soft book clap"
+ },
+ {
+  "frame": 197,
+  "role": "beat",
+  "phase": "reset",
+  "sound": "lifter_tick",
+  "label": "the lifter clicks, ready"
+ },
+ {
+  "frame": 213,
+  "role": "beat",
+  "phase": "main",
+  "sound": "paper_rustle",
+  "label": "the page starts to rise again"
+ },
+ {
+  "frame": 223,
+  "role": "beat",
+  "phase": "main",
+  "sound": "layer_snap",
+  "label": "the hedge snaps up"
+ }
+]
