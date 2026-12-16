@@ -1,0 +1,25 @@
+{
+  "id": "SPIROGRAPH-01",
+  "decision": "approve",
+  "overall": 6,
+  "rating": 6,
+  "dims": {
+    "photoreal": 3,
+    "motion": 6,
+    "lighting": 3,
+    "sound": 6
+  },
+  "liked": [
+    "Super satisfying"
+  ],
+  "disliked": [
+    "Looks CGI",
+    "Bad framing"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-16T22:57:42.282Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
