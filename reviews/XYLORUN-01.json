@@ -1,0 +1,26 @@
+{
+  "id": "XYLORUN-01",
+  "decision": "approve",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 4,
+    "payoff": 6,
+    "motion": 2,
+    "lighting": 3,
+    "sound": 6,
+    "loop": 5
+  },
+  "liked": [],
+  "disliked": [
+    "Bad framing",
+    "Weird object"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-16T22:54:06.113Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
