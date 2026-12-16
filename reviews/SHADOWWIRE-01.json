@@ -1,0 +1,26 @@
+{
+  "id": "SHADOWWIRE-01",
+  "decision": "approve",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 6,
+    "motion": 6,
+    "sound": 8,
+    "lighting": 3
+  },
+  "liked": [
+    "Great sound"
+  ],
+  "disliked": [
+    "Boring",
+    "Weird object"
+  ],
+  "note": "Branding could have been implemented better and very empty non interesting scene.",
+  "ai_label": false,
+  "at": "2026-12-16T22:58:51.162Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
