@@ -1,0 +1,23 @@
+{
+  "id": "FOXDIAL-01",
+  "decision": "approve",
+  "overall": 4,
+  "rating": 4,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 4,
+    "motion": 6,
+    "lighting": 4,
+    "sound": 6
+  },
+  "liked": [],
+  "disliked": [
+    "Boring"
+  ],
+  "note": "Wood again doesn’t look good and brand name isn’t put in naturally.",
+  "ai_label": false,
+  "at": "2026-12-16T23:04:14.611Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
