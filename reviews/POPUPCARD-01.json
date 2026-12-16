@@ -1,0 +1,25 @@
+{
+  "id": "POPUPCARD-01",
+  "decision": "reject",
+  "overall": 2,
+  "rating": 2,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 1,
+    "lighting": 4,
+    "sound": 1
+  },
+  "liked": [],
+  "disliked": [
+    "Looks CGI",
+    "Boring",
+    "Weird object",
+    "Bad sound"
+  ],
+  "note": "Sound is terrible does not look realistic at all.",
+  "ai_label": false,
+  "at": "2026-12-16T23:00:40.162Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
