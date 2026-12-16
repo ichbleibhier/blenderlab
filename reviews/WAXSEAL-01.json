@@ -1,0 +1,22 @@
+{
+  "id": "WAXSEAL-01",
+  "decision": "approve",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 2,
+    "satisfying": 6,
+    "motion": 6,
+    "lighting": 3
+  },
+  "liked": [
+    "Great sound"
+  ],
+  "disliked": [],
+  "note": "Not photorealistic, lighting is bad, stamper looks fake",
+  "ai_label": false,
+  "at": "2026-12-16T22:55:13.091Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
