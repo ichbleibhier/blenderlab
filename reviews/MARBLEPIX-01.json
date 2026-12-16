@@ -1,0 +1,25 @@
+{
+  "id": "MARBLEPIX-01",
+  "decision": "approve",
+  "overall": 7,
+  "rating": 7,
+  "dims": {
+    "satisfying": 7,
+    "motion": 6,
+    "lighting": 5,
+    "sound": 7
+  },
+  "liked": [
+    "Super satisfying",
+    "Great sound"
+  ],
+  "disliked": [
+    "Too fast"
+  ],
+  "note": "Wood does not look real",
+  "ai_label": false,
+  "at": "2026-12-16T23:01:29.110Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
