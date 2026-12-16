@@ -1,0 +1,25 @@
+{
+  "id": "SGRAFFITO-01",
+  "decision": "approve",
+  "overall": 8,
+  "rating": 8,
+  "dims": {
+    "photoreal": 5,
+    "satisfying": 8,
+    "lighting": 5,
+    "sound": 6
+  },
+  "liked": [
+    "Super satisfying",
+    "Great sound"
+  ],
+  "disliked": [
+    "Looks CGI"
+  ],
+  "note": "Som parts specifically the wooden parts look cgi.",
+  "ai_label": false,
+  "at": "2026-12-16T22:59:56.976Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
