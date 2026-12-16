@@ -1,0 +1,27 @@
+{
+  "id": "LABYRINTH-01",
+  "decision": "approve",
+  "overall": 6,
+  "rating": 6,
+  "dims": {
+    "photoreal": 4,
+    "satisfying": 6,
+    "motion": 6,
+    "lighting": 4,
+    "sound": 7
+  },
+  "liked": [
+    "Super satisfying",
+    "Great sound"
+  ],
+  "disliked": [
+    "Looks CGI",
+    "Weird object"
+  ],
+  "note": "Wood doesn’t look real again, and I don’t like how the marble clips through the maze and the beginning, it’s not realistic.",
+  "ai_label": false,
+  "at": "2026-12-16T23:02:44.094Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
