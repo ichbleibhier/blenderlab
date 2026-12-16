@@ -1,0 +1,28 @@
+{
+  "id": "TRIPANEL-01",
+  "decision": "approve",
+  "overall": 5,
+  "rating": 5,
+  "dims": {
+    "photoreal": 6,
+    "satisfying": 7,
+    "motion": 7,
+    "lighting": 8,
+    "sound": 6
+  },
+  "liked": [
+    "Photoreal",
+    "Super satisfying",
+    "Great lighting",
+    "Great sound"
+  ],
+  "disliked": [
+    "Weird object"
+  ],
+  "note": "Brand could have been implemented a lot better, background is very clean though. The weird stick that hits over the signs is bad though it’s not natural.",
+  "ai_label": false,
+  "at": "2026-12-16T22:56:58.542Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
