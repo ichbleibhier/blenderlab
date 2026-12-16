@@ -1,0 +1,25 @@
+{
+  "id": "IRISBOX-01",
+  "decision": "reject",
+  "overall": 2,
+  "rating": 2,
+  "dims": {
+    "photoreal": 3,
+    "satisfying": 1,
+    "motion": 3,
+    "lighting": 3,
+    "sound": 5
+  },
+  "liked": [],
+  "disliked": [
+    "Looks CGI",
+    "Boring",
+    "Bad framing"
+  ],
+  "note": null,
+  "ai_label": false,
+  "at": "2026-12-16T23:03:22.809Z",
+  "edited_at": null,
+  "via": "phone",
+  "schema": 3
+}
