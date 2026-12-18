@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>satisfy.exe review</title>
+<meta name="theme-color" content="#1b2022">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Review">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  /* Direction: a field biologist's specimen kit on a riverbed at dusk.
+     Palette sampled from that place: wet river-stone (bg), birch bark (text), lichen chartreuse (approve/accent),
+     rust lichen (reject). Plex Mono = specimen-tag labels; system sans = reading. */
+  :root { --stone:#1b2022; --stone-2:#232a2c; --stone-3:#2f383a; --bark:#e6e3d9; --bark-dim:#959a90;
+          --lichen:#b9c24a; --lichen-ink:#1d2108; --rust:#c8693c; --rust-bg:#2e2119; --line:#364043; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--stone); color:var(--bark); font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  body { padding:env(safe-area-inset-top) 16px calc(env(safe-area-inset-bottom) + 16px); max-width:520px; margin:0 auto;
+         background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23e6e3d9' stroke-opacity='0.045' stroke-width='1'%3E%3Cpath d='M-10 40 C40 10 80 70 130 40 S220 10 250 45'/%3E%3Cpath d='M-10 80 C45 50 85 110 135 80 S215 55 250 85'/%3E%3Cpath d='M-10 125 C35 100 90 150 140 120 S210 95 250 128'/%3E%3Cpath d='M-10 170 C40 140 95 195 145 165 S220 140 250 172'/%3E%3Cpath d='M-10 212 C45 190 90 235 150 205 S215 185 250 214'/%3E%3C/g%3E%3C/svg%3E");
+         background-attachment:fixed; }
+  .mono { font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; }
+  header { display:flex; align-items:center; justify-content:space-between; padding:10px 0 8px; }
+  .brand { font-family:"IBM Plex Mono",ui-monospace,monospace; font-weight:600; font-size:15px; letter-spacing:.01em; }
+  .brand span { color:var(--lichen); }
+  .pill { font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:12px; color:var(--bark-dim); border:1px solid var(--line); border-radius:4px; padding:4px 8px; }
+  .iconbtn { background:none; border:0; color:var(--bark-dim); padding:6px; display:grid; place-items:center; }
+  .iconbtn svg, .sound svg { width:20px; height:20px; }
+  .video { position:relative; height:min(46vh, 112vw); aspect-ratio:9/16; max-width:100%; margin:0 auto; border-radius:10px; overflow:hidden; background:#000; border:1px solid var(--line); }
+  video { width:100%; height:100%; object-fit:contain; display:block; background:#000; }
+  .sound { position:absolute; right:8px; bottom:8px; background:rgba(16,19,20,.72); color:var(--bark); border:1px solid var(--line); border-radius:6px; padding:7px 10px; font:500 12px "IBM Plex Mono",ui-monospace,monospace; display:flex; gap:6px; align-items:center; }
+  h1 { font-size:18px; margin:12px 0 0; font-weight:600; letter-spacing:-.005em; }
+  .cap { color:var(--bark-dim); font-size:13px; margin:2px 0 4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .cap .mono { color:var(--lichen); font-size:12px; }
+  .label { font:500 11px "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--bark-dim); margin:12px 0 4px; }
+  .rating { display:grid; grid-template-columns:repeat(10,1fr); gap:4px; }
+  .rating button { background:var(--stone-2); border:1px solid var(--line); color:var(--bark); border-radius:6px; padding:9px 0; font:500 14px "IBM Plex Mono",ui-monospace,monospace; }
+  .rating button.on { background:var(--lichen); color:var(--lichen-ink); border-color:var(--lichen); }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0; }
+  .tag { background:transparent; border:1px solid var(--line); color:var(--bark-dim); border-radius:4px; padding:5px 8px; font:11.5px "IBM Plex Mono",ui-monospace,monospace; }
+  .tag.pos::before { content:"+ "; color:var(--lichen); } .tag.neg::before { content:"− "; color:var(--rust); }
+  .tag.pos.on { border-color:var(--lichen); color:var(--bark); background:rgba(185,194,74,.12); }
+  .tag.neg.on { border-color:var(--rust); color:var(--bark); background:rgba(200,105,60,.12); }
+  .more { background:none; border:0; color:var(--lichen); font:500 12px "IBM Plex Mono",ui-monospace,monospace; padding:8px 0 2px; letter-spacing:.04em; }
+  .dims { display:none; margin:4px 0 6px; } .dims.open { display:block; }
+  .dim { display:grid; grid-template-columns:118px 1fr 24px; align-items:center; gap:10px; padding:4px 0; font-size:13px; color:var(--bark-dim); }
+  .dim input { width:100%; accent-color:var(--lichen); opacity:.3; } .dim input.set { opacity:1; }
+  .dim output { text-align:right; color:var(--bark); font:500 13px "IBM Plex Mono",ui-monospace,monospace; }
+  textarea { width:100%; background:var(--stone-2); border:1px solid var(--line); color:var(--bark); border-radius:6px; padding:10px 12px; font:inherit; font-size:15px; resize:none; height:44px; margin-top:8px; }
+  textarea::placeholder { color:#6f756d; }
+  .actions { display:grid; grid-template-columns:1fr 1.4fr; gap:8px; position:sticky; bottom:0; margin:10px -16px 0; padding:10px 16px calc(env(safe-area-inset-bottom) + 10px);
+             background:linear-gradient(to top, var(--stone) 78%, rgba(27,32,34,0)); }
+  .actions button { border-radius:8px; padding:15px; font-size:16px; font-weight:600; }
+  .reject { background:var(--rust-bg); color:var(--rust); border:1px solid #4a3022; }
+  .approve { background:var(--lichen); color:var(--lichen-ink); border:0; }
+  .skip { display:block; margin:10px auto 0; background:none; border:0; color:var(--bark-dim); font:12px "IBM Plex Mono",ui-monospace,monospace; }
+  .empty { text-align:center; color:var(--bark-dim); padding:80px 10px; }
+  .empty b { color:var(--bark); display:block; font-size:18px; margin-bottom:6px; }
+  .sheet { position:fixed; inset:0; background:rgba(8,10,11,.65); display:none; align-items:flex-end; }
+  .sheet.open { display:flex; }
+  .panel { background:var(--stone-2); border-top:1px solid var(--line); width:100%; max-width:520px; margin:0 auto; border-radius:12px 12px 0 0; padding:18px 16px calc(env(safe-area-inset-bottom) + 18px); }
+  .panel h2 { font-size:16px; margin:0 0 6px; }
+  .panel p { color:var(--bark-dim); font-size:14px; margin:6px 0 12px; }
+  .panel input { width:100%; background:var(--stone); border:1px solid var(--line); color:var(--bark); border-radius:6px; padding:12px; font:13px "IBM Plex Mono",ui-monospace,monospace; }
+  .panel .row { display:flex; gap:8px; margin-top:12px; }
+  .panel .row button { flex:1; border:0; border-radius:8px; padding:13px; font-weight:600; }
+  .primary { background:var(--lichen); color:var(--lichen-ink); }
+  .ghost { background:var(--stone-3); color:var(--bark); }
+
+  .tabs { display:flex; gap:4px; }
+  .tabbtn { background:none; border:1px solid transparent; color:var(--bark-dim); border-radius:6px; padding:5px 9px; font:500 12px "IBM Plex Mono",ui-monospace,monospace; }
+  .tabbtn.on { border-color:var(--line); color:var(--bark); background:var(--stone-2); }
+  .tabbtn .n { color:var(--lichen); margin-left:4px; }
+  .capbox { background:var(--stone-2); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0 2px; }
+  .capbox pre { margin:0 0 8px; white-space:pre-wrap; font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--bark); }
+  .copy { background:var(--stone-3); color:var(--bark); border:1px solid var(--line); border-radius:6px; padding:7px 10px; font:500 12px "IBM Plex Mono",ui-monospace,monospace; }
+  .switch { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:10px 0 2px; }
+  .switch small { display:block; color:var(--bark-dim); font-size:12px; }
+  .toggle { position:relative; width:46px; height:26px; flex:none; border-radius:13px; border:1px solid var(--line); background:var(--stone-3); }
+  .toggle::after { content:""; position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--bark-dim); transition:left .15s; }
+  .toggle.on { background:rgba(185,194,74,.25); border-color:var(--lichen); }
+  .toggle.on::after { left:23px; background:var(--lichen); }
+  .hist { list-style:none; margin:4px 0 0; padding:0; }
+  .hist li { display:grid; grid-template-columns:54px 1fr auto; gap:12px; align-items:center; padding:10px 0; border-bottom:1px solid var(--line); }
+  .hist img, .hist .ph { width:54px; height:96px; object-fit:cover; border-radius:6px; background:var(--stone-3); border:1px solid var(--line); }
+  .hist .t { font-weight:600; font-size:15px; } .hist .s { color:var(--bark-dim); font:12px "IBM Plex Mono",ui-monospace,monospace; margin-top:2px; }
+  .badge { font:600 11px "IBM Plex Mono",ui-monospace,monospace; letter-spacing:.05em; padding:4px 7px; border-radius:4px; }
+  .badge.b-approve { color:var(--lichen); border:1px solid var(--lichen); background:none; } .badge.b-reject { color:var(--rust); border:1px solid var(--rust); background:none; }
+  .back { background:none; border:0; color:var(--lichen); font:500 13px "IBM Plex Mono",ui-monospace,monospace; padding:4px 0 8px; }
+  .chosen { outline:2px solid var(--bark); outline-offset:2px; }
+  .nopreview { height:min(46vh,112vw); aspect-ratio:9/16; margin:0 auto; display:grid; place-items:center; color:var(--bark-dim); font:12px "IBM Plex Mono",ui-monospace,monospace; border:1px dashed var(--line); border-radius:10px; }
+  @media (prefers-reduced-motion: reduce) { .toggle::after { transition:none; } }
+  .toast { position:fixed; left:50%; bottom:calc(env(safe-area-inset-bottom) + 24px); transform:translateX(-50%); background:var(--stone-3); color:var(--bark); border:1px solid var(--line); padding:9px 14px; border-radius:6px; font:12px "IBM Plex Mono",ui-monospace,monospace; opacity:0; transition:opacity .2s; pointer-events:none; }
+  .toast.show { opacity:1; }
+  @media (prefers-reduced-motion: reduce) { .toast { transition:none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">satisfy<span>.exe</span></div>
+  <div style="display:flex;gap:6px;align-items:center">
+    <nav class="tabs"><button class="tabbtn on" id="tabReview">Review<span class="n" id="count"></span></button><button class="tabbtn" id="tabHist">History</button></nav>
+    <button class="iconbtn" id="openSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></svg></button>
+  </div>
+</header>
+<main id="main"><div class="empty"><b>Loading…</b></div></main>
+
+<div class="sheet" id="settings">
+  <div class="panel">
+    <h2>Connect</h2>
+    <p>Paste a GitHub fine-grained token with <b>Contents: Read and write</b> on <b>blenderlab</b> only. It stays on this phone.</p>
+    <input id="token" type="password" placeholder="github_pat_…" autocomplete="off">
+    <div class="row"><button class="ghost" id="closeSettings">Close</button><button class="primary" id="saveToken">Save</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const OWNER = 'ichbleibhier', REPO = 'blenderlab', BRANCH = 'main';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}`;
+const DISCLOSURE = 'CGI animation (AI-assisted).';
+const MUTE = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M16 9.5l4.5 5M20.5 9.5l-4.5 5'/></svg>`, LOUD = `<svg viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'><path d='M4 9.5h3.5L12 5.5v13l-4.5-4H4z'/><path d='M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11'/></svg>`;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = { get(k){ try { return localStorage.getItem(k) } catch(e){ return null } }, set(k,v){ try { localStorage.setItem(k,v) } catch(e){} } };
+const POS = ['Photoreal','Super satisfying','Love the materials','Great lighting','Great sound','Perfect loop','Want more like this'];
+const NEG = ['Looks CGI','Boring','Too dark','Too busy','Too slow','Too fast','Weird object','Bad sound','Loop jumps','Bad framing'];
+const QUICK_POS = ['Photoreal','Super satisfying','Want more like this'], QUICK_NEG = ['Looks CGI','Boring','Loop jumps'];
+const DIMS = [['photoreal','Photoreal'],['satisfying','Satisfying'],['motion','Motion'],['hook','Hook (1st sec)'],['payoff','Payoff / ending'],
+              ['originality','Originality'],['lighting','Lighting'],['sound','Sound'],['loop','Loop smoothness']];
+let items = [], reviews = {}, view = 'review', form = null, skipped = new Set();
+
+function toast(msg){ const t=$('#toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),1800); }
+function headers(){ const t=store.get('gh_token'); const h={'Accept':'application/vnd.github+json'}; if(t) h.Authorization='Bearer '+t; return h; }
+function b64(str){ return btoa(unescape(encodeURIComponent(str))); }
+function unb64(str){ return decodeURIComponent(escape(atob(str.replace(/\n/g,'')))); }
+function byId(id){ return items.find(i => i.id === id) || {id, title:id, caption:'', hashtags:[]}; }
+function captionFor(item, ai){ return `${item.caption || item.title || item.id} ${(item.hashtags||[]).join(' ')}`.trim() + (ai ? `\n${DISCLOSURE}` : ''); }
+
+async function loadReviews(){
+  try {
+    const r = await fetch(`${API}/contents/reviews?ref=${BRANCH}&ts=${Date.now()}`, {headers:headers(), cache:'no-store'});
+    if (!r.ok) return;
+    const files = (await r.json()).filter(f => f.name.endsWith('.json'));
+    await Promise.all(files.map(async f => {
+      const id = f.name.replace(/\.json$/,'');
+      if (reviews[id] && reviews[id]._sha === f.sha) return;
+      try {
+        const g = await fetch(`${API}/contents/reviews/${f.name}?ref=${BRANCH}`, {headers:headers(), cache:'no-store'});
+        if (g.ok){ const j = await g.json(); reviews[id] = {...JSON.parse(unb64(j.content)), _sha: j.sha}; }
+      } catch(e){}
+    }));
+  } catch(e){}
+}
+async function load(){
+  try { const r = await fetch('previews/index.json?ts='+Date.now(), {cache:'no-store'}); items = r.ok ? await r.json() : []; } catch(e){ items = []; }
+  await loadReviews();
+  route();
+}
+function pending(){
+  return items.filter(i => !reviews[i.id])
+    .sort((a,b) => (skipped.has(a.id) - skipped.has(b.id)) || (b.created||'').localeCompare(a.created||''));
+}
+function route(){
+  const n = pending().length; $('#count').textContent = n ? n : '';
+  $('#tabReview').classList.toggle('on', view === 'review'); $('#tabHist').classList.toggle('on', view !== 'review');
+  if (view === 'review'){ const p = pending(); p.length ? renderForm(p[0], null) : renderEmpty(); }
+  else if (view === 'history') renderHistory();
+}
+function renderEmpty(){ $('#main').innerHTML = `<div class="empty"><b>All caught up</b>New videos appear here as soon as your PC finishes them.</div>`; }
+
+function renderHistory(){
+  const ids = Object.keys(reviews).sort((a,b) => (reviews[b].edited_at||reviews[b].at||'').localeCompare(reviews[a].edited_at||reviews[a].at||''));
+  if (!ids.length){ $('#main').innerHTML = `<div class="empty"><b>No reviews yet</b>Approved and rejected videos will be listed here.</div>`; return; }
+  $('#main').innerHTML = `<ul class="hist">${ids.map(id => {
+    const r = reviews[id], it = byId(id);
+    const thumb = it.poster ? `<img src="${esc(it.poster)}" alt="">` : `<div class="ph"></div>`;
+    return `<li data-id="${esc(id)}">${thumb}<div><div class="t">${esc(it.title||id)}</div>
+      <div class="s">${esc(id)} · ${r.overall ? r.overall+'/10' : 'no score'} · ${esc((r.at||'').slice(0,10))}${r.ai_label === false ? ' · no AI label' : ''}</div></div>
+      <span class="badge b-${r.decision}">${r.decision === 'approve' ? 'APPROVED' : 'REJECTED'}</span></li>`;
+  }).join('')}</ul>`;
+  document.querySelectorAll('.hist li').forEach(li => li.onclick = () => { view = 'edit'; renderForm(byId(li.dataset.id), reviews[li.dataset.id]); window.scrollTo(0,0); });
+}
+
+function renderForm(item, prev){
+  const editing = !!prev;
+  form = { item, prev, rating: prev?.overall ?? null,
+           tags: new Set([...(prev?.liked||[]).map(x=>'+'+x), ...(prev?.disliked||[]).map(x=>'-'+x)]),
+           dims: {...(prev?.dims||{})}, ai: prev ? prev.ai_label !== false : true };
+  const tagBtn = (x, kind) => { const k = (kind==='pos'?'+':'-') + x;
+    return `<button class="tag ${kind}${form.tags.has(k)?' on':''}" data-t="${esc(k)}">${esc(x)}</button>`; };
+  const media = item.mp4
+    ? `<div class="video"><video id="v" src="${esc(item.mp4)}" poster="${esc(item.poster||'')}" playsinline autoplay muted loop></video>
+       <button class="sound" id="sound">${MUTE}<span>sound off</span></button></div>`
+    : `<div class="nopreview">preview no longer on the site</div>`;
+  $('#main').innerHTML = `
+    ${editing ? `<button class="back" id="back">‹ History</button>` : ''}
+    ${media}
+    <h1>${esc(item.title||item.id)}</h1>
+    <p class="cap"><span class="mono">${esc(item.id)}</span>${editing ? ` · currently ${prev.decision === 'approve' ? 'approved' : 'rejected'}` : ''}</p>
+    <div class="capbox"><pre id="capText">${esc(captionFor(item, form.ai))}</pre><button class="copy" id="copyCap">Copy caption + hashtags</button></div>
+    <div class="switch"><div>AI label<small>Adds the AI disclosure to the caption and YouTube's synthetic-content flag. Platforms require it for realistic AI-made content.</small></div>
+      <button class="toggle${form.ai?' on':''}" id="ai" role="switch" aria-checked="${form.ai}" aria-label="AI label"></button></div>
+    <div class="label">Overall</div>
+    <div class="rating">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button data-n="${n}" class="${form.rating===n?'on':''}">${n}</button>`).join('')}</div>
+    <div class="tags">${QUICK_POS.map(x=>tagBtn(x,'pos')).join('')}${QUICK_NEG.map(x=>tagBtn(x,'neg')).join('')}</div>
+    <button class="more" id="more">More detail ▸</button>
+    <div class="dims" id="dims">
+      <div class="tags">${POS.filter(x=>!QUICK_POS.includes(x)).map(x=>tagBtn(x,'pos')).join('')}${NEG.filter(x=>!QUICK_NEG.includes(x)).map(x=>tagBtn(x,'neg')).join('')}</div>
+      ${DIMS.map(([k,l])=>`<div class="dim"><span>${l}</span><input type="range" min="1" max="10" step="1" value="${form.dims[k]??5}" data-k="${k}" class="${form.dims[k]!=null?'set':''}"><output id="o_${k}">${form.dims[k]??'–'}</output></div>`).join('')}
+    </div>
+    <textarea id="note" placeholder="Note in your own words (optional)">${esc(prev?.note||'')}</textarea>
+    ${editing ? '' : `<button class="skip" id="skip">Decide later</button>`}
+    <div class="actions"><button class="reject${prev?.decision==='reject'?' chosen':''}" id="rej">${editing?'Save: reject':'Reject'}</button><button class="approve${prev?.decision==='approve'?' chosen':''}" id="app">${editing?'Save: approve':'Approve'}</button></div>`;
+  const v = $('#v');
+  if (v) $('#sound').onclick = () => { v.muted = !v.muted; $('#sound').innerHTML = v.muted ? `${MUTE}<span>sound off</span>` : `${LOUD}<span>sound on</span>`; v.play(); };
+  if (editing) $('#back').onclick = () => { view = 'history'; route(); };
+  $('#copyCap').onclick = async () => { try { await navigator.clipboard.writeText($('#capText').textContent); toast('Caption copied'); } catch(e){ toast('Long-press the text to copy'); } };
+  $('#ai').onclick = () => { form.ai = !form.ai; $('#ai').classList.toggle('on', form.ai); $('#ai').setAttribute('aria-checked', form.ai); $('#capText').textContent = captionFor(item, form.ai); };
+  document.querySelectorAll('.rating button').forEach(b => b.onclick = () => { form.rating = +b.dataset.n; document.querySelectorAll('.rating button').forEach(x => x.classList.toggle('on', +x.dataset.n === form.rating)); });
+  document.querySelectorAll('.tag').forEach(b => b.onclick = () => { const k=b.dataset.t; form.tags.has(k)?form.tags.delete(k):form.tags.add(k); b.classList.toggle('on'); });
+  $('#more').onclick = () => { const d=$('#dims'); d.classList.toggle('open'); $('#more').textContent = d.classList.contains('open') ? 'Less detail ▾' : 'More detail ▸'; };
+  document.querySelectorAll('.dim input').forEach(inp => inp.oninput = () => { inp.classList.add('set'); form.dims[inp.dataset.k] = +inp.value; $('#o_'+inp.dataset.k).textContent = inp.value; });
+  $('#app').onclick = () => save('approve');
+  $('#rej').onclick = () => save('reject');
+  if (!editing) $('#skip').onclick = () => { skipped.add(item.id); route(); };
+}
+
+async function save(decision){
+  if (!store.get('gh_token')){ openSettings(); toast('Connect GitHub first'); return; }
+  const {item, prev} = form;
+  const row = { id: item.id, decision, overall: form.rating, rating: form.rating,
+    dims: Object.keys(form.dims).length ? form.dims : null,
+    liked: [...form.tags].filter(x=>x[0]==='+').map(x=>x.slice(1)),
+    disliked: [...form.tags].filter(x=>x[0]==='-').map(x=>x.slice(1)),
+    note: ($('#note').value||'').trim() || null, ai_label: form.ai,
+    at: prev?.at || new Date().toISOString(), edited_at: prev ? new Date().toISOString() : null, via: 'phone', schema: 3 };
+  const path = `reviews/${item.id}.json`;
+  let sha = prev?._sha;
+  try { const g = await fetch(`${API}/contents/${path}?ref=${BRANCH}`, {headers:headers(), cache:'no-store'}); if (g.ok) sha = (await g.json()).sha; } catch(e){}
+  const body = { message: `review${prev?' edit':''}: ${item.id} ${decision}${form.rating?` ${form.rating}/10`:''}`, content: b64(JSON.stringify(row, null, 2)), branch: BRANCH };
+  if (sha) body.sha = sha;
+  const r = await fetch(`${API}/contents/${path}`, {method:'PUT', headers:{...headers(),'Content-Type':'application/json'}, body: JSON.stringify(body)});
+  if (!r.ok){ toast(r.status === 401 || r.status === 403 ? 'Token rejected: check its permissions' : 'Could not save, try again'); return; }
+  const j = await r.json(); reviews[item.id] = {...row, _sha: j.content && j.content.sha};
+  toast(prev ? 'Review updated' : decision === 'approve' ? 'Approved, queued for posting' : 'Rejected');
+  if (prev) view = 'history';
+  route();
+}
+
+function openSettings(){ $('#token').value = store.get('gh_token')||''; $('#settings').classList.add('open'); }
+$('#openSettings').onclick = openSettings;
+$('#closeSettings').onclick = () => $('#settings').classList.remove('open');
+$('#saveToken').onclick = () => { store.set('gh_token', $('#token').value.trim()); $('#settings').classList.remove('open'); toast('Connected'); load(); };
+$('#tabReview').onclick = () => { view = 'review'; route(); };
+$('#tabHist').onclick = () => { view = 'history'; route(); };
+document.addEventListener('visibilitychange', () => { if (!document.hidden && view !== 'edit') load(); });
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+const qs = new URLSearchParams(location.search);
+if (qs.get('code') && (qs.get('state')||'').startsWith('tiktok')) {
+  const code = qs.get('code');
+  $('#main').innerHTML = `<div class="empty"><b>TikTok code</b>Copy this and paste it into the setup window on your PC.<br><br><textarea readonly style="height:90px">${esc(code)}</textarea><br><br><button class="copy" id="cc">Copy code</button></div>`;
+  $('#cc').onclick = () => { navigator.clipboard.writeText(code); $('#cc').textContent = 'Copied'; };
+} else { load(); }
+
+</script>
+</body>
+</html>
